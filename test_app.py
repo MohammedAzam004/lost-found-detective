@@ -131,7 +131,9 @@ def test_opencv_edge_and_blur_unlock():
 def test_home_ui_served():
     res = client.get("/")
     assert res.status_code == 200
-    assert "J.A.R.V.I.S." in res.text
+    assert "Lost &amp; Found Detective" in res.text
+    assert "jarvis" not in res.text.lower()
+    assert "j.a.r.v.i.s" not in res.text.lower()
     assert "scoreRing" in res.text
     assert "campusMarquee" in res.text
     for img_path in [

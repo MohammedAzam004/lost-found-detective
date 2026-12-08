@@ -1,30 +1,33 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="jarvis">
+<html lang="en" data-theme="classic">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>J.A.R.V.I.S. // Lost &amp; Found Detective</title>
+  <title>Lost &amp; Found Detective | Campus AI</title>
   <style>
     :root,
-    [data-theme="jarvis"] {
-      --bg: #030814;
-      --bg-grid: rgba(0, 229, 255, 0.06);
-      --surface: #071224;
-      --surface-soft: #0c1c36;
-      --text: #e6f6ff;
-      --muted: #8ab4d6;
-      --primary: #00e5ff;
-      --primary-dark: #00b4d8;
-      --primary-light: rgba(0, 229, 255, 0.14);
-      --accent: #f59e0b;
-      --ok: #10b981;
-      --ok-bg: rgba(16, 185, 129, 0.16);
-      --err: #fb7185;
-      --err-bg: rgba(251, 113, 133, 0.15);
-      --border: rgba(0, 229, 255, 0.42);
-      --shadow: 0 0 28px rgba(0, 229, 255, 0.14);
-      --btn-text: #020814;
-      --hero-bg: radial-gradient(circle at 78% 28%, rgba(0, 229, 255, 0.2), transparent 52%), linear-gradient(135deg, #020612 0%, #081730 55%, #050d1d 100%);
+    [data-theme="classic"] {
+      --bg: #f4f8fd;
+      --bg-grid: rgba(11, 79, 156, 0.045);
+      --surface: #ffffff;
+      --surface-soft: #eaf2fc;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0b4f9c;
+      --primary-dark: #083b75;
+      --primary-light: #dbeafe;
+      --accent: #d97706;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --border: #0b4f9c;
+      --shadow: 0 10px 24px rgba(11, 79, 156, 0.12);
+      --btn-text: #ffffff;
+      --hero-bg: linear-gradient(125deg, #072d5c 0%, #0b4f9c 55%, #0f172a 100%);
+      --hero-accent: #7dd3fc;
+      --stage-bg: rgba(7, 25, 52, 0.88);
+      --stage-border: #7dd3fc;
     }
 
     [data-theme="academy"] {
@@ -46,27 +49,9 @@
       --shadow: 0 12px 26px rgba(122, 18, 48, 0.12);
       --btn-text: #ffffff;
       --hero-bg: linear-gradient(115deg, #4b091d 0%, #7a1230 52%, #131828 100%);
-    }
-
-    [data-theme="classic"] {
-      --bg: #f4f8fd;
-      --bg-grid: rgba(11, 79, 156, 0.045);
-      --surface: #ffffff;
-      --surface-soft: #eaf2fc;
-      --text: #0f172a;
-      --muted: #475569;
-      --primary: #0b4f9c;
-      --primary-dark: #083b75;
-      --primary-light: #dbeafe;
-      --accent: #d97706;
-      --ok: #15803d;
-      --ok-bg: #dcfce7;
-      --err: #b91c1c;
-      --err-bg: #fee2e2;
-      --border: #0b4f9c;
-      --shadow: 0 10px 24px rgba(11, 79, 156, 0.12);
-      --btn-text: #ffffff;
-      --hero-bg: linear-gradient(125deg, #072d5c 0%, #0b4f9c 55%, #0f172a 100%);
+      --hero-accent: #fbbf24;
+      --stage-bg: rgba(35, 10, 22, 0.88);
+      --stage-border: #fbbf24;
     }
 
     /* Sharp edges everywhere with bold outlines */
@@ -286,9 +271,9 @@
     .hero-eyebrow {
       display: inline-block;
       padding: 0.28rem 0.75rem;
-      background: rgba(0, 229, 255, 0.12);
-      border: 2px solid #00e5ff;
-      color: #67e8f9;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid var(--stage-border);
+      color: var(--hero-accent);
       font-size: 0.74rem;
       font-weight: 800;
       letter-spacing: 0.08em;
@@ -300,10 +285,9 @@
       margin: 0 0 0.9rem;
       font-weight: 800;
     }
-    .hero-title .accent { color: #38bdf8; }
-    [data-theme="academy"] .hero-title .accent { color: #fbbf24; }
+    .hero-title .accent { color: var(--hero-accent); }
 
-    .hero-sub { color: rgba(230, 246, 255, 0.86); max-width: 550px; font-size: 0.96rem; margin: 0 0 1.4rem; }
+    .hero-sub { color: rgba(230, 246, 255, 0.88); max-width: 550px; font-size: 0.96rem; margin: 0 0 1.4rem; }
     .hero-btns { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.35rem; }
 
     .hud-clock-bar {
@@ -313,20 +297,20 @@
       gap: 0.75rem;
       padding: 0.5rem 0.95rem;
       background: rgba(3, 8, 20, 0.65);
-      border: 2px solid rgba(0, 229, 255, 0.45);
+      border: 2px solid var(--stage-border);
       font-size: 0.76rem;
     }
-    .hud-clock-bar strong { color: #f59e0b; }
+    .hud-clock-bar strong { color: var(--hero-accent); }
 
-    /* 3D Holographic Stage */
+    /* 3D Pipeline Stage */
     .holo-stage { perspective: 1200px; display: flex; justify-content: center; }
     .holo-panel {
       width: 100%;
       max-width: 440px;
-      background: rgba(8, 19, 38, 0.88);
-      border: 2px solid #00e5ff;
+      background: var(--stage-bg);
+      border: 2px solid var(--stage-border);
       padding: 1.4rem;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
       transform-style: preserve-3d;
       transition: transform 0.2s ease;
     }
@@ -350,9 +334,9 @@
       position: absolute;
       width: 88px;
       height: 88px;
-      border: 2px solid #00e5ff;
-      background: rgba(3, 12, 28, 0.9);
-      color: #e6f6ff;
+      border: 2px solid var(--stage-border);
+      background: var(--stage-bg);
+      color: #ffffff;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -362,7 +346,7 @@
       text-align: center;
       padding: 0.25rem;
     }
-    .face small { color: #f59e0b; font-size: 0.58rem; }
+    .face small { color: var(--hero-accent); font-size: 0.58rem; }
     .f1 { transform: rotateY(0deg) translateZ(44px); }
     .f2 { transform: rotateY(180deg) translateZ(44px); }
     .f3 { transform: rotateY(90deg) translateZ(44px); }
@@ -621,11 +605,11 @@
   <header class="navbar">
     <a href="#home" class="brand">
       <span class="brand-mark mono" aria-hidden="true">LF</span>
-      <span>J.A.R.V.I.S. <span style="color:var(--primary);">// L&amp;F</span></span>
+      <span>Lost &amp; Found <span style="color:var(--primary);">Detective</span></span>
     </a>
 
-    <nav class="nav-links" aria-label="Primary HUD navigation">
-      <a href="#home" class="nav-link">HUD</a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#home" class="nav-link">Overview</a>
       <a href="#vision" class="nav-link">Vision</a>
       <a href="#scoring" class="nav-link">Scoring</a>
       <a href="#intake-section" class="nav-link">Intake</a>
@@ -636,9 +620,8 @@
 
     <div class="nav-actions">
       <div class="theme-switch" role="group" aria-label="Theme switcher">
-        <button type="button" class="theme-btn active" data-theme-set="jarvis">JARVIS</button>
+        <button type="button" class="theme-btn active" data-theme-set="classic">Classic</button>
         <button type="button" class="theme-btn" data-theme-set="academy">Academy</button>
-        <button type="button" class="theme-btn" data-theme-set="classic">Classic</button>
       </div>
       <span class="pill-status" id="userPill">
         <span class="pill-dot" aria-hidden="true"></span>
@@ -651,17 +634,17 @@
 
   <div class="ticker-bar mono" aria-label="System telemetry ticker">
     <div class="ticker-track">
-      &nbsp;[SYS: ONLINE] &bull; OPENCV CANNY EDGE + 16x16 HSV HISTOGRAM ACTIVE &bull; GEMINI 3.5 FLASH LITE VERIFIER &bull; BLIND 45x45 BLUR LOCK ENGAGED &bull; PW- PICKUP PROTOCOL READY &nbsp;&nbsp;|&nbsp;&nbsp; [SYS: ONLINE] &bull; OPENCV CANNY EDGE + 16x16 HSV HISTOGRAM ACTIVE &bull; GEMINI 3.5 FLASH LITE VERIFIER &bull; BLIND 45x45 BLUR LOCK ENGAGED &bull; PW- PICKUP PROTOCOL READY
+      &nbsp;[STATUS: ONLINE] &bull; OPENCV CANNY EDGE + 16x16 HSV HISTOGRAM ACTIVE &bull; GEMINI 3.5 FLASH LITE VERIFIER &bull; BLIND 45x45 BLUR LOCK ENGAGED &bull; PW- PICKUP PROTOCOL READY &nbsp;&nbsp;|&nbsp;&nbsp; [STATUS: ONLINE] &bull; OPENCV CANNY EDGE + 16x16 HSV HISTOGRAM ACTIVE &bull; GEMINI 3.5 FLASH LITE VERIFIER &bull; BLIND 45x45 BLUR LOCK ENGAGED &bull; PW- PICKUP PROTOCOL READY
     </div>
   </div>
 
-  <!-- Hero HUD -->
+  <!-- Hero Section -->
   <section id="home" class="hero-banner">
     <div class="hero-inner">
       <div>
-        <div class="hero-eyebrow mono">// AUTONOMOUS CAMPUS RECOVERY MATRIX</div>
+        <div class="hero-eyebrow mono">// CAMPUS VISION RECOVERY PORTAL</div>
         <h1 class="hero-title">
-          J.A.R.V.I.S. <span class="accent">Lost &amp; Found Intelligence</span>
+          Lost &amp; Found Detective <span class="accent">Campus AI Recovery</span>
         </h1>
         <p class="hero-sub">
           Zero-token OpenCV visual fingerprinting (Canny edges, HSV color correlation, Laplacian sharpness)
@@ -669,12 +652,12 @@
         </p>
         <div class="hero-btns">
           <a href="#intake-section" class="btn btn-primary">Launch Intake Scan &rarr;</a>
-          <button type="button" class="btn btn-ghost" id="heroDemoBtn" style="color:#e6f6ff;">
+          <button type="button" class="btn btn-ghost" id="heroDemoBtn" style="color:#ffffff; border-color:#ffffff; background:rgba(255,255,255,0.08);">
             Run 1-Click Vision Demo
           </button>
         </div>
         <div class="hud-clock-bar mono">
-          <span>CORE: <strong>ONLINE</strong></span>
+          <span>SYSTEM: <strong>ONLINE</strong></span>
           <span>MODEL: <strong>GEMINI-3.5-FLASH-LITE</strong></span>
           <span>TIME: <strong id="liveClock">00:00:00</strong></span>
         </div>
@@ -685,11 +668,11 @@
           <div class="holo-flex">
             <div class="reactor-svg-wrap" aria-hidden="true">
               <svg viewBox="0 0 124 124">
-                <circle cx="62" cy="62" r="56" fill="none" stroke="rgba(0,229,255,0.28)" stroke-width="2" />
-                <circle class="spin-cw" cx="62" cy="62" r="48" fill="none" stroke="#00e5ff" stroke-width="2.5" stroke-dasharray="18 10 6 10" />
-                <circle class="spin-ccw" cx="62" cy="62" r="36" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="12 8" />
-                <circle cx="62" cy="62" r="22" fill="rgba(0,229,255,0.16)" stroke="#00e5ff" stroke-width="2" />
-                <text x="62" y="66" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#e6f6ff">HUD</text>
+                <circle cx="62" cy="62" r="56" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
+                <circle class="spin-cw" cx="62" cy="62" r="48" fill="none" stroke="#7dd3fc" stroke-width="2.5" stroke-dasharray="18 10 6 10" />
+                <circle class="spin-ccw" cx="62" cy="62" r="36" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="12 8" />
+                <circle cx="62" cy="62" r="22" fill="rgba(255,255,255,0.14)" stroke="#7dd3fc" stroke-width="2" />
+                <text x="62" y="66" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#ffffff">AI</text>
               </svg>
             </div>
             <div class="cube-box" title="Hover to pause 3D pipeline cube">
@@ -703,8 +686,8 @@
               </div>
             </div>
           </div>
-          <div class="mono" style="margin-top:0.85rem; padding-top:0.7rem; border-top:1px solid rgba(0,229,255,0.25); font-size:0.72rem; color:#8ab4d6;">
-            [HOLOGRAM] Move cursor to tilt 3D HUD &bull; Click 1-Click Vision Demo to test real photo recognition end-to-end.
+          <div class="mono" style="margin-top:0.85rem; padding-top:0.7rem; border-top:1px solid rgba(255,255,255,0.22); font-size:0.72rem; color:rgba(255,255,255,0.82);">
+            [3D PIPELINE] Move cursor to tilt 3D card &bull; Click 1-Click Vision Demo to test real photo recognition end-to-end.
           </div>
         </div>
       </div>
@@ -850,7 +833,7 @@
             <img id="capturedPreview" class="preview-thumb" alt="Selected or captured preview" style="display:none;" />
           </div>
 
-          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1rem;">Run J.A.R.V.I.S. Analysis &rarr;</button>
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1rem;">Run Detective Agents &rarr;</button>
         </form>
         <div id="formStatus" class="status-msg" role="status" aria-live="polite"></div>
       </div>
@@ -976,7 +959,8 @@
     document.querySelectorAll(".theme-btn").forEach((b) => {
       b.addEventListener("click", () => applyTheme(b.dataset.themeSet));
     });
-    applyTheme(localStorage.getItem("lf_theme") || "jarvis");
+    const savedTheme = localStorage.getItem("lf_theme");
+    applyTheme(savedTheme === "academy" ? "academy" : "classic");
 
     /* ---- Campus Login ---- */
     const loginModal = document.getElementById("loginModal");
@@ -1346,7 +1330,7 @@
       const status = document.getElementById("formStatus");
       const scanWrap = document.getElementById("scanWrap");
       status.className = "status-msg";
-      status.textContent = "J.A.R.V.I.S. scanning OpenCV + Gemini 3.5 Flash Lite...";
+      status.textContent = "Scanning OpenCV + Gemini 3.5 Flash Lite...";
       scanWrap.classList.add("scanning");
 
       const fd = new FormData(e.target);
