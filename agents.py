@@ -20,7 +20,8 @@ def _is_mock() -> bool:
 
 
 def _get_client() -> genai.Client:
-    return genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+    key = os.getenv("GEMINI_API_KEY", "").strip()
+    return genai.Client(vertexai=key.startswith("AQ."), api_key=key)
 
 
 def shrink_image(image_bytes: bytes, max_size: int = 512) -> bytes:
