@@ -1,7 +1,10 @@
-﻿import os
+﻿import io
+import os
 os.environ["MOCK_AI"] = "true"
 
+import numpy as np
 from fastapi.testclient import TestClient
+from PIL import Image
 from main import AGENT_LOGS, ITEMS, MATCHES, app
 
 client = TestClient(app)
@@ -66,3 +69,55 @@ def test_full_lost_found_verify_flow():
     assert good.status_code == 200
     assert good.json()["verified"] is True
     assert good.json()["recovery"]["pickup_code"].startswith("PW-")
+
+
+def _sample_png_bytes() -> bytes:
+    arr = np.zeros((64, 64, 3), dtype=np.uint8)
+    arr[12:52, 16:48] = [220, 120, 40]
+    buf = io.BytesIO()
+    Image.fromarray(arr).save(buf, format="PNG")
+    return buf.getvalue()
+
+
+def test_opencv_edge_and_blur_unlock():
+    img_bytes = _sample_png_bytes()
+    lost = client.post(
+        "/api/reports",
+        data={
+            "report_type": "lost",
+            "description": "Blue water bottle near desk",
+            "location": "Hall 15",
+            "event_time": "2026-12-08T10:00",
+        },
+        files={"image": ("lost.png", img_bytes, "image/png")},
+    )
+    assert lost.status_code == 200
+    lost_item = lost.json()["item"]
+    assert lost_item["edge_img"].startswith("data:image/png;base64,")
+    assert lost_item["sharpness"] > 0
+
+    found = client.post(
+        "/api/reports",
+        data={
+            "report_type": "found",
+            "description": "Found blue bottle near front desk",
+            "location": "Hall 15",
+            "event_time": "2026-12-08T11:30",
+        },
+        files={"image": ("found.png", img_bytes, "image/png")},
+    )
+    assert found.status_code == 200
+    match = found.json()["matches"][0]
+    blurred_preview = match["preview_img"]
+    assert blurred_preview.startswith("data:image/jpeg;base64,")
+    assert match["edge_img"].startswith("data:image/png;base64,")
+    assert match["sharpness"] > 0
+
+    verified = client.post("/api/verify", json={"match_id": match["id"], "answers": ["Blue cap", "Hall 15 desk"]})
+    assert verified.status_code == 200
+    assert verified.json()["verified"] is True
+
+    state = client.get("/api/state").json()
+    unlocked = state["matches"][0]["preview_img"]
+    assert unlocked.startswith("data:image/jpeg;base64,")
+    assert unlocked != blurred_preview

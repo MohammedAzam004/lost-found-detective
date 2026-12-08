@@ -16,6 +16,8 @@
       --light-blue: #dbeafe;
       --ok: #15803d;
       --ok-bg: #dcfce7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
       --border: #cbd5e1;
     }
     * { box-sizing: border-box; border-radius: 0; }
@@ -36,19 +38,42 @@
       align-items: center;
       gap: 1rem;
     }
-    header h1 { margin: 0; font-size: 1.4rem; color: var(--primary); letter-spacing: -0.01em; }
-    header p { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.9rem; }
-    .demo-btn {
+    header h1 {
+      margin: 0;
+      font-size: 1.4rem;
+      color: var(--primary);
+      letter-spacing: -0.01em;
+    }
+    header p {
+      margin: 0.15rem 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .btn-primary, .btn-outline {
       width: auto;
       margin: 0;
-      padding: 0.55rem 1.1rem;
+      padding: 0.55rem 1.05rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid var(--primary);
+      transition: background 0.15s ease;
+    }
+    .btn-primary {
       background: var(--primary);
       color: #ffffff;
-      border: 1px solid var(--primary);
-      font-weight: 600;
-      cursor: pointer;
     }
-    .demo-btn:hover { background: var(--primary-hover); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--primary);
+    }
+    .btn-outline:hover { background: var(--surface-soft); }
 
     .topnav {
       background: var(--surface-soft);
@@ -61,22 +86,23 @@
     .nav-tab {
       width: auto;
       margin: 0;
-      padding: 0.75rem 1.25rem;
+      padding: 0.75rem 1.2rem;
       background: transparent;
       color: var(--muted);
       border: none;
       border-bottom: 3px solid transparent;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       cursor: pointer;
     }
+    .nav-tab:hover { color: var(--primary); }
     .nav-tab[aria-selected="true"] {
       color: var(--primary);
       background: var(--surface);
       border-bottom-color: var(--primary);
     }
 
-    .container { max-width: 1060px; margin: 1.25rem auto; padding: 0 1rem; }
+    .container { max-width: 1080px; margin: 1.25rem auto; padding: 0 1rem 2rem; }
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -90,7 +116,13 @@
       border-left: 4px solid var(--primary);
       padding: 0.75rem 1rem;
     }
-    .kpi span { display: block; font-size: 0.78rem; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .kpi span {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
     .kpi strong { font-size: 1.5rem; color: var(--primary); }
 
     .pipeline {
@@ -129,6 +161,66 @@
       border-bottom: 1px solid var(--border);
       padding-bottom: 0.5rem;
     }
+    h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    /* Home Hero & Feature Cards */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+      padding: 1.25rem;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      margin-bottom: 1.5rem;
+    }
+    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
+    .hero h2 {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 0.5rem;
+      font-size: 1.45rem;
+    }
+    .hero p {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .hero-diagram {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.75rem;
+    }
+    .hero-diagram svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 820px) { .feature-grid { grid-template-columns: 1fr; } }
+    .feature-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      padding: 1rem 1.1rem;
+    }
+    .feature-card p {
+      margin: 0.35rem 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Forms */
     label { display: block; margin-top: 0.85rem; font-weight: 600; font-size: 0.88rem; }
     input, select, textarea, button {
       width: 100%;
@@ -138,6 +230,7 @@
       background: var(--surface);
       color: var(--text);
       font-size: 0.95rem;
+      font-family: inherit;
     }
     input:focus, select:focus, textarea:focus, button:focus {
       outline: 2px solid var(--primary);
@@ -160,10 +253,20 @@
       cursor: pointer;
       margin-top: 0.5rem;
     }
+    .btn-secondary:hover { background: var(--light-blue); }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+    @media (max-width: 820px) { .report-grid { grid-template-columns: 1fr; } }
+
     .cam-box {
       margin-top: 0.65rem;
       display: none;
-      background: #000;
+      background: #0f172a;
       border: 1px solid var(--primary);
     }
     .cam-box video, .preview-thumb {
@@ -171,14 +274,34 @@
       max-height: 240px;
       object-fit: cover;
       display: block;
-      margin-top: 0.5rem;
       border: 1px solid var(--border);
+      background: var(--surface-soft);
     }
-    .card {
+    .cv-box {
       background: var(--bg);
       border: 1px solid var(--border);
       padding: 1rem;
-      margin-top: 0.85rem;
+    }
+    .cv-box figure { margin: 0.75rem 0 0; }
+    .cv-box figcaption {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+      font-weight: 600;
+    }
+
+    /* Matches & Side-by-side visuals */
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 1.1rem;
+      margin-top: 0.9rem;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.5rem;
     }
     .badge {
       display: inline-block;
@@ -188,37 +311,63 @@
       background: var(--light-blue);
       color: var(--primary);
       border: 1px solid var(--primary);
-      margin-right: 0.4rem;
     }
     .badge.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+    .visual-pair {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin: 0.85rem 0;
+    }
+    @media (max-width: 640px) { .visual-pair { grid-template-columns: 1fr; } }
+    .visual-pair figure {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.5rem;
+    }
+    .visual-pair figcaption {
+      margin-top: 0.4rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
     .log-list { list-style: none; padding: 0; margin: 0; font-size: 0.88rem; color: var(--text); }
     .log-list li { padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
     table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.9rem; }
     th, td { border: 1px solid var(--border); padding: 0.55rem 0.75rem; text-align: left; }
     th { background: var(--surface-soft); color: var(--primary); }
     .status-msg { margin-top: 0.75rem; font-weight: 600; color: var(--ok); font-size: 0.92rem; }
+    .status-msg.err { color: var(--err); background: var(--err-bg); padding: 0.5rem 0.75rem; border: 1px solid var(--err); }
+    .muted-note { color: var(--muted); font-size: 0.88rem; margin: 0.25rem 0 0; }
   </style>
 </head>
 <body>
   <header>
     <div>
       <h1>Lost &amp; Found Detective</h1>
-      <p>Campus Recovery Portal &mdash; OpenCV Visual Fingerprinting &amp; Gemini Multi-Agent Verification</p>
+      <p>Campus Recovery Portal &mdash; OpenCV Canny Fingerprinting &amp; Gemini 3.5 Flash Lite Verification</p>
     </div>
-    <button type="button" class="demo-btn" id="demoBtn" aria-label="Load sample campus lost and found demo">
-      1-Click Campus Demo
-    </button>
+    <div class="header-actions">
+      <button type="button" class="btn-primary" id="demoBtn" aria-label="Load sample campus lost and found demo">
+        1-Click Campus Demo
+      </button>
+    </div>
   </header>
 
   <nav class="topnav" role="tablist" aria-label="Main navigation pages">
-    <button type="button" class="nav-tab" role="tab" aria-selected="true" data-page="page-report">
-      1. Report Item
+    <button type="button" class="nav-tab" id="tab-home" role="tab" aria-selected="true" aria-controls="page-home" data-page="page-home">
+      1. Home
     </button>
-    <button type="button" class="nav-tab" role="tab" aria-selected="false" data-page="page-matches">
-      2. Matches &amp; Verify (<span id="tabMatchCount">0</span>)
+    <button type="button" class="nav-tab" id="tab-report" role="tab" aria-selected="false" aria-controls="page-report" data-page="page-report">
+      2. Report Item
     </button>
-    <button type="button" class="nav-tab" role="tab" aria-selected="false" data-page="page-trace">
-      3. Agent Trace &amp; Registry
+    <button type="button" class="nav-tab" id="tab-matches" role="tab" aria-selected="false" aria-controls="page-matches" data-page="page-matches">
+      3. Matches &amp; Verify (<span id="tabMatchCount">0</span>)
+    </button>
+    <button type="button" class="nav-tab" id="tab-trace" role="tab" aria-selected="false" aria-controls="page-trace" data-page="page-trace">
+      4. Agent Trace &amp; Registry
     </button>
   </nav>
 
@@ -237,52 +386,132 @@
       <div class="step-pill" id="pipe4">4. Recovery Handoff</div>
     </div>
 
-    <!-- PAGE 1: REPORT ITEM -->
-    <section id="page-report" class="panel page active" role="tabpanel" aria-labelledby="report-heading">
-      <h2 id="report-heading">Report Lost or Found Item</h2>
-      <form id="reportForm">
-        <label for="reportType">Report Type</label>
-        <select id="reportType" name="report_type" required>
-          <option value="lost">I Lost Something</option>
-          <option value="found">I Found Something</option>
-        </select>
-
-        <label for="description">Item Description (color, brand, unique marks)</label>
-        <textarea id="description" name="description" rows="3" minlength="3" maxlength="500" required
-          placeholder="e.g., Black leather wallet with a metro card inside"></textarea>
-
-        <label for="location">Campus Location</label>
-        <input id="location" name="location" type="text" minlength="2" maxlength="120" required
-          placeholder="e.g., Hall 15, Cafeteria, Main Library" />
-
-        <label for="eventTime">Date &amp; Time</label>
-        <input id="eventTime" name="event_time" type="datetime-local" required />
-
-        <label for="image">Upload Photo or Capture Live</label>
-        <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" />
-
-        <button type="button" class="btn-secondary" id="openCamBtn">Open Live Camera</button>
-        <div class="cam-box" id="camBox">
-          <video id="camVideo" autoplay playsinline muted></video>
-          <button type="button" id="snapBtn" style="margin:0; background:var(--primary); color:#fff; border:none;">Capture Snapshot</button>
+    <!-- PAGE 1: HOME -->
+    <section id="page-home" class="panel page active" role="tabpanel" aria-labelledby="tab-home">
+      <div class="hero">
+        <div>
+          <h2>Recover Campus Items Without Leaking Private Details</h2>
+          <p>
+            Lost &amp; Found Detective pairs zero-token OpenCV visual fingerprinting (HSV color histograms,
+            Laplacian sharpness, and Canny edge maps) with Gemini 3.5 Flash Lite agents to match lost items
+            and verify rightful owners before unlocking found photos or issuing a pickup code.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn-primary" id="heroReportBtn">Report Lost or Found Item</button>
+            <button type="button" class="btn-outline" id="heroMatchesBtn">Inspect Active Matches</button>
+          </div>
         </div>
-        <img id="capturedPreview" class="preview-thumb" alt="Captured item preview" style="display:none;" />
+        <div class="hero-diagram">
+          <svg viewBox="0 0 420 220" role="img" aria-label="Diagram of 4-step OpenCV and Gemini recovery pipeline">
+            <rect x="4" y="4" width="412" height="212" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+            <rect x="20" y="24" width="170" height="72" fill="#eaf2fc" stroke="#0b4f9c" stroke-width="1.5" />
+            <text x="105" y="52" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#0b4f9c">1. OpenCV Intake</text>
+            <text x="105" y="72" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#475569">Canny Edge + HSV + Blur</text>
 
-        <button type="submit">Run Detective Agents</button>
-      </form>
-      <div id="formStatus" class="status-msg" role="status" aria-live="polite"></div>
-    </section>
+            <line x1="190" y1="60" x2="226" y2="60" stroke="#0b4f9c" stroke-width="2" />
+            <polygon points="226,55 236,60 226,65" fill="#0b4f9c" />
 
-    <!-- PAGE 2: MATCHES & VERIFICATION -->
-    <section id="page-matches" class="panel page" role="tabpanel" aria-labelledby="matches-heading">
-      <h2 id="matches-heading">Matches &amp; Blind Ownership Verification</h2>
-      <div id="matchesList" aria-live="polite">
-        <p style="color: var(--muted);">No matches yet. Submit a Lost &amp; Found report or click 1-Click Campus Demo.</p>
+            <rect x="236" y="24" width="164" height="72" fill="#eaf2fc" stroke="#0b4f9c" stroke-width="1.5" />
+            <text x="318" y="52" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#0b4f9c">2. Gemini Matcher</text>
+            <text x="318" y="72" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#475569">Location, Time &amp; Clues</text>
+
+            <line x1="318" y1="96" x2="318" y2="122" stroke="#0b4f9c" stroke-width="2" />
+            <polygon points="313,122 318,132 323,122" fill="#0b4f9c" />
+
+            <rect x="236" y="132" width="164" height="68" fill="#dbeafe" stroke="#0b4f9c" stroke-width="1.5" />
+            <text x="318" y="159" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#0b4f9c">3. Blind Quiz</text>
+            <text x="318" y="178" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#475569">Photo Locked Until Pass</text>
+
+            <line x1="236" y1="166" x2="200" y2="166" stroke="#15803d" stroke-width="2" />
+            <polygon points="200,161 190,166 200,171" fill="#15803d" />
+
+            <rect x="20" y="132" width="170" height="68" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" />
+            <text x="105" y="159" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#15803d">4. Verified Pickup</text>
+            <text x="105" y="178" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#15803d">Clear Photo + PW- Code</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="feature-grid" aria-label="Core platform capabilities">
+        <article class="feature-card">
+          <h3>OpenCV Canny &amp; Sharpness</h3>
+          <p>Extracts HSV color histograms, Laplacian sharpness scores, Gaussian-blurred previews, and Canny edge maps locally at zero token cost.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Gemini 3.5 Flash Lite Agents</h3>
+          <p>Separates public clues from secret ownership clues, scores candidate matches across campus locations, and grades claimant answers.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Blind Photo Protection</h3>
+          <p>Found item photos stay blurred next to their Canny edge silhouette until verification succeeds, unlocking the clear image and a PW- pickup code.</p>
+        </article>
       </div>
     </section>
 
-    <!-- PAGE 3: AGENT TRACE & REGISTRY -->
-    <section id="page-trace" class="panel page" role="tabpanel" aria-labelledby="trace-heading">
+    <!-- PAGE 2: REPORT ITEM -->
+    <section id="page-report" class="panel page" role="tabpanel" aria-labelledby="tab-report">
+      <h2 id="report-heading">Report Lost or Found Item</h2>
+      <div class="report-grid">
+        <div>
+          <form id="reportForm">
+            <label for="reportType">Report Type</label>
+            <select id="reportType" name="report_type" required>
+              <option value="lost">I Lost Something</option>
+              <option value="found">I Found Something</option>
+            </select>
+
+            <label for="description">Item Description (color, brand, unique marks)</label>
+            <textarea id="description" name="description" rows="3" minlength="3" maxlength="500" required
+              placeholder="e.g., Blue water bottle with white cap and NASA sticker"></textarea>
+
+            <label for="location">Campus Location</label>
+            <input id="location" name="location" type="text" minlength="2" maxlength="120" required
+              placeholder="e.g., Hall 15, Cafeteria, Main Library" />
+
+            <label for="eventTime">Date &amp; Time</label>
+            <input id="eventTime" name="event_time" type="datetime-local" required />
+
+            <label for="image">Upload Photo or Capture Live</label>
+            <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" />
+
+            <button type="button" class="btn-secondary" id="openCamBtn">Open Live Camera</button>
+            <div class="cam-box" id="camBox">
+              <video id="camVideo" autoplay playsinline muted></video>
+              <button type="button" id="snapBtn" class="btn-primary" style="width:100%;">Capture Snapshot</button>
+            </div>
+            <img id="capturedPreview" class="preview-thumb" alt="Selected or captured item preview" style="display:none; margin-top:0.65rem;" />
+
+            <button type="submit">Run Detective Agents</button>
+          </form>
+          <div id="formStatus" class="status-msg" role="status" aria-live="polite"></div>
+        </div>
+
+        <aside class="cv-box" aria-label="OpenCV edge map preview panel">
+          <h3>OpenCV Visual Telemetry</h3>
+          <p class="muted-note" id="cvTelemetryNote">
+            Upload or capture a photo and submit the report to inspect its OpenCV Canny edge map and Laplacian sharpness score.
+          </p>
+          <div class="badge-row" id="cvBadges" style="margin-top:0.6rem; display:none;">
+            <span class="badge" id="cvSharpnessBadge">Sharpness: 0</span>
+          </div>
+          <figure id="edgePreviewFigure" style="display:none;">
+            <img id="edgePreviewImg" class="preview-thumb" alt="OpenCV Canny edge detection map" />
+            <figcaption>OpenCV Canny Edge Map (structural silhouette)</figcaption>
+          </figure>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PAGE 3: MATCHES & VERIFICATION -->
+    <section id="page-matches" class="panel page" role="tabpanel" aria-labelledby="tab-matches">
+      <h2 id="matches-heading">Matches &amp; Blind Ownership Verification</h2>
+      <div id="matchesList" aria-live="polite">
+        <p class="muted-note">No matches yet. Submit a Lost &amp; Found report or click 1-Click Campus Demo.</p>
+      </div>
+    </section>
+
+    <!-- PAGE 4: AGENT TRACE & REGISTRY -->
+    <section id="page-trace" class="panel page" role="tabpanel" aria-labelledby="tab-trace">
       <h2 id="trace-heading">Live Multi-Agent Activity Trace</h2>
       <ul id="agentLogs" class="log-list" aria-live="polite"></ul>
 
@@ -290,11 +519,11 @@
       <table>
         <thead>
           <tr>
-            <th>ID</th>
-            <th>Type</th>
-            <th>Location</th>
-            <th>Public Clues</th>
-            <th>Status</th>
+            <th scope="col">ID</th>
+            <th scope="col">Type</th>
+            <th scope="col">Location</th>
+            <th scope="col">Public Clues</th>
+            <th scope="col">Status</th>
           </tr>
         </thead>
         <tbody id="registryBody"></tbody>
@@ -308,12 +537,17 @@
 
     function switchPage(pageId) {
       document.querySelectorAll(".page").forEach((p) => p.classList.toggle("active", p.id === pageId));
-      document.querySelectorAll(".nav-tab").forEach((t) => t.setAttribute("aria-selected", t.dataset.page === pageId ? "true" : "false"));
+      document.querySelectorAll(".nav-tab").forEach((t) => {
+        t.setAttribute("aria-selected", t.dataset.page === pageId ? "true" : "false");
+      });
     }
 
     document.querySelectorAll(".nav-tab").forEach((tab) => {
       tab.addEventListener("click", () => switchPage(tab.dataset.page));
     });
+
+    document.getElementById("heroReportBtn").addEventListener("click", () => switchPage("page-report"));
+    document.getElementById("heroMatchesBtn").addEventListener("click", () => switchPage("page-matches"));
 
     function setNow() {
       const now = new Date();
@@ -334,6 +568,27 @@
         document.getElementById("pipe" + n).classList.toggle("active", n <= stage);
       });
     }
+
+    async function safeJson(res) {
+      const raw = await res.text();
+      try {
+        return JSON.parse(raw);
+      } catch {
+        return { detail: raw || `HTTP ${res.status}` };
+      }
+    }
+
+    document.getElementById("image").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      const prev = document.getElementById("capturedPreview");
+      if (file) {
+        capturedBlob = null;
+        prev.src = URL.createObjectURL(file);
+        prev.style.display = "block";
+      } else if (!capturedBlob) {
+        prev.style.display = "none";
+      }
+    });
 
     document.getElementById("openCamBtn").addEventListener("click", async () => {
       const camBox = document.getElementById("camBox");
@@ -374,7 +629,9 @@
 
     async function refreshState() {
       const res = await fetch("/api/state");
-      const data = await res.json();
+      if (!res.ok) return;
+      const data = await safeJson(res);
+      if (!data.stats) return;
 
       document.getElementById("statLost").textContent = data.stats.lost;
       document.getElementById("statFound").textContent = data.stats.found;
@@ -389,23 +646,50 @@
       matchesDiv.replaceChildren();
 
       if (!data.matches.length) {
-        matchesDiv.appendChild(el("p", "No matches yet. Submit a Lost & Found report or click 1-Click Campus Demo."));
+        matchesDiv.appendChild(el("p", "No matches yet. Submit a Lost & Found report or click 1-Click Campus Demo.", "muted-note"));
       } else {
         data.matches.forEach((m) => {
-          const card = el("div", undefined, "card");
-          card.appendChild(el("span", `${m.score}% Match`, m.status === "recovered" ? "badge ok" : "badge"));
-          if (m.cv_sim > 0) card.appendChild(el("span", `OpenCV ${m.cv_sim}%`, "badge"));
+          const card = el("article", undefined, "card");
+          const badges = el("div", undefined, "badge-row");
+          badges.appendChild(el("span", `${m.score}% Match`, m.status === "recovered" ? "badge ok" : "badge"));
+          if (m.cv_sim > 0) badges.appendChild(el("span", `OpenCV ${m.cv_sim}%`, "badge"));
+          if (m.sharpness > 0) badges.appendChild(el("span", `Sharpness ${m.sharpness}`, "badge"));
+          card.appendChild(badges);
           card.appendChild(el("p", m.reason));
 
-          if (m.preview_img) {
-            const img = document.createElement("img");
-            img.src = m.preview_img;
-            img.className = "preview-thumb";
-            img.alt = m.status === "recovered" ? "Unlocked found item photo" : "Blurred preview locked until verification";
-            card.appendChild(img);
-            if (m.status !== "recovered") {
-              card.appendChild(el("p", "Photo blurred for security — pass verification to unlock."));
+          if (m.preview_img || m.edge_img) {
+            const pair = el("div", undefined, "visual-pair");
+
+            if (m.preview_img) {
+              const fig1 = document.createElement("figure");
+              const img1 = document.createElement("img");
+              img1.src = m.preview_img;
+              img1.className = "preview-thumb";
+              img1.alt = m.status === "recovered" ? "Unlocked clear found item photo" : "Blurred preview locked until verification";
+              fig1.appendChild(img1);
+              fig1.appendChild(
+                el(
+                  "figcaption",
+                  m.status === "recovered"
+                    ? "Unlocked Clear Photo (Owner Verified)"
+                    : "Blurred Preview — Locked Until Verification"
+                )
+              );
+              pair.appendChild(fig1);
             }
+
+            if (m.edge_img) {
+              const fig2 = document.createElement("figure");
+              const img2 = document.createElement("img");
+              img2.src = m.edge_img;
+              img2.className = "preview-thumb";
+              img2.alt = "OpenCV Canny edge detection map of found item";
+              fig2.appendChild(img2);
+              fig2.appendChild(el("figcaption", "OpenCV Canny Edge Map (Zero-PII Silhouette)"));
+              pair.appendChild(fig2);
+            }
+
+            card.appendChild(pair);
           }
 
           if (m.status === "recovered" && m.recovery) {
@@ -438,8 +722,9 @@
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ match_id: m.id, answers }),
               });
-              const vData = await vRes.json();
-              feedback.textContent = vData.feedback;
+              const vData = await safeJson(vRes);
+              feedback.className = vData.verified ? "status-msg" : "status-msg err";
+              feedback.textContent = vData.feedback || vData.detail || "Verification failed";
               if (vData.verified) refreshState();
             });
             card.appendChild(form);
@@ -472,18 +757,40 @@
       e.preventDefault();
       setPipeline(2);
       const status = document.getElementById("formStatus");
+      status.className = "status-msg";
       status.textContent = "OpenCV + Gemini Agents analyzing...";
       const fd = new FormData(e.target);
       if (capturedBlob && !fd.get("image")?.size) {
         fd.set("image", capturedBlob, "camera_capture.jpg");
       }
       const res = await fetch("/api/reports", { method: "POST", body: fd });
-      const data = await res.json();
+      const data = await safeJson(res);
       if (!res.ok) {
+        status.className = "status-msg err";
         status.textContent = data.detail || "Error submitting report";
         return;
       }
+
       status.textContent = `Report ${data.item.id} saved! Clues: ${(data.item.public_clues || []).join(", ")}`;
+
+      const cvBadges = document.getElementById("cvBadges");
+      const cvSharp = document.getElementById("cvSharpnessBadge");
+      const edgeFig = document.getElementById("edgePreviewFigure");
+      const edgeImg = document.getElementById("edgePreviewImg");
+      const cvNote = document.getElementById("cvTelemetryNote");
+
+      if (data.item.edge_img) {
+        cvBadges.style.display = "flex";
+        cvSharp.textContent = `Sharpness: ${data.item.sharpness ?? 0}`;
+        edgeImg.src = data.item.edge_img;
+        edgeFig.style.display = "block";
+        cvNote.textContent = `OpenCV telemetry extracted for report ${data.item.id}.`;
+      } else {
+        cvBadges.style.display = "none";
+        edgeFig.style.display = "none";
+        cvNote.textContent = `Report ${data.item.id} saved without a photo (text-only intake).`;
+      }
+
       capturedBlob = null;
       document.getElementById("capturedPreview").style.display = "none";
       e.target.reset();

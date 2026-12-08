@@ -33,11 +33,11 @@ def shrink_image(image_bytes: bytes, max_size: int = 512) -> bytes:
 
 
 def opencv_analyze(image_bytes: bytes) -> dict[str, Any]:
-    """0-token OpenCV feature extraction: HSV color histogram + blurred preview."""
+    """0-token OpenCV feature extraction: HSV histogram, sharpness, blur, and Canny edge map."""
     arr = np.frombuffer(image_bytes, np.uint8)
     img = cv2.imdecode(arr, cv2.IMREAD_COLOR)
     if img is None:
-        return {"hist": None, "blur_b64": None, "clear_b64": None, "sharpness": 0}
+        return {"hist": None, "blur_b64": None, "clear_b64": None, "edge_b64": None, "sharpness": 0}
 
     resized = cv2.resize(img, (256, 256))
     hsv = cv2.cvtColor(resized, cv2.COLOR_BGR2HSV)
@@ -47,15 +47,18 @@ def opencv_analyze(image_bytes: bytes) -> dict[str, Any]:
     gray = cv2.cvtColor(resized, cv2.COLOR_BGR2GRAY)
     sharpness = round(float(cv2.Laplacian(gray, cv2.CV_64F).var()), 1)
 
+    edges = cv2.Canny(cv2.GaussianBlur(gray, (3, 3), 0), 70, 160)
     blurred = cv2.GaussianBlur(resized, (45, 45), 0)
     _, clear_buf = cv2.imencode(".jpg", resized, [int(cv2.IMWRITE_JPEG_QUALITY), 75])
     _, blur_buf = cv2.imencode(".jpg", blurred, [int(cv2.IMWRITE_JPEG_QUALITY), 65])
+    _, edge_buf = cv2.imencode(".png", edges)
 
     return {
         "hist": hist.flatten().tolist(),
         "sharpness": sharpness,
         "clear_b64": "data:image/jpeg;base64," + base64.b64encode(clear_buf).decode(),
         "blur_b64": "data:image/jpeg;base64," + base64.b64encode(blur_buf).decode(),
+        "edge_b64": "data:image/png;base64," + base64.b64encode(edge_buf).decode(),
     }
 
 
@@ -101,7 +104,11 @@ def intake_agent(
     event_time: str,
     image_bytes: Optional[bytes] = None,
 ) -> dict[str, Any]:
-    cv_data = opencv_analyze(image_bytes) if image_bytes else {"hist": None, "blur_b64": None, "clear_b64": None, "sharpness": 0}
+    cv_data = (
+        opencv_analyze(image_bytes)
+        if image_bytes
+        else {"hist": None, "blur_b64": None, "clear_b64": None, "edge_b64": None, "sharpness": 0}
+    )
 
     if _is_mock():
         return _fallback_intake(report_type, description, location, cv_data, "mock")

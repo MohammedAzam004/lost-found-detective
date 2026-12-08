@@ -99,6 +99,8 @@ async def create_report(
             "questions": found_item["clues"].get("verification_questions", []),
             "status": "pending_verification",
             "preview_img": found_item["clues"]["cv"].get("blur_b64"),
+            "edge_img": found_item["clues"]["cv"].get("edge_b64"),
+            "sharpness": found_item["clues"]["cv"].get("sharpness", 0),
             "recovery": None,
         }
         MATCHES[match_id] = match_record
@@ -112,6 +114,8 @@ async def create_report(
             "report_type": item["report_type"],
             "location": item["location"],
             "public_clues": clues.get("public_clues", []),
+            "edge_img": clues["cv"].get("edge_b64"),
+            "sharpness": clues["cv"].get("sharpness", 0),
         },
         "matches": created_matches,
     }
