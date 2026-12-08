@@ -8,10 +8,9 @@
     :root,
     [data-theme="jarvis"] {
       --bg: #030814;
-      --bg-grid: rgba(0, 229, 255, 0.055);
-      --surface: #081326;
-      --surface-soft: #0d1d38;
-      --surface-elevated: #112445;
+      --bg-grid: rgba(0, 229, 255, 0.06);
+      --surface: #071224;
+      --surface-soft: #0c1c36;
       --text: #e6f6ff;
       --muted: #8ab4d6;
       --primary: #00e5ff;
@@ -22,18 +21,17 @@
       --ok-bg: rgba(16, 185, 129, 0.16);
       --err: #fb7185;
       --err-bg: rgba(251, 113, 133, 0.15);
-      --border: rgba(0, 229, 255, 0.28);
-      --shadow: 0 0 32px rgba(0, 229, 255, 0.16);
+      --border: rgba(0, 229, 255, 0.42);
+      --shadow: 0 0 28px rgba(0, 229, 255, 0.14);
       --btn-text: #020814;
       --hero-bg: radial-gradient(circle at 78% 28%, rgba(0, 229, 255, 0.2), transparent 52%), linear-gradient(135deg, #020612 0%, #081730 55%, #050d1d 100%);
     }
 
     [data-theme="academy"] {
       --bg: #fdf8f8;
-      --bg-grid: rgba(122, 18, 48, 0.035);
+      --bg-grid: rgba(122, 18, 48, 0.04);
       --surface: #ffffff;
       --surface-soft: #fdf0f2;
-      --surface-elevated: #fff7f8;
       --text: #18181b;
       --muted: #52525b;
       --primary: #7a1230;
@@ -44,35 +42,35 @@
       --ok-bg: #dcfce7;
       --err: #b91c1c;
       --err-bg: #fee2e2;
-      --border: #e7d5d9;
-      --shadow: 0 14px 32px rgba(122, 18, 48, 0.12);
+      --border: #9f1239;
+      --shadow: 0 12px 26px rgba(122, 18, 48, 0.12);
       --btn-text: #ffffff;
       --hero-bg: linear-gradient(115deg, #4b091d 0%, #7a1230 52%, #131828 100%);
     }
 
     [data-theme="classic"] {
       --bg: #f4f8fd;
-      --bg-grid: rgba(11, 79, 156, 0.04);
+      --bg-grid: rgba(11, 79, 156, 0.045);
       --surface: #ffffff;
       --surface-soft: #eaf2fc;
-      --surface-elevated: #ffffff;
       --text: #0f172a;
       --muted: #475569;
       --primary: #0b4f9c;
       --primary-dark: #083b75;
       --primary-light: #dbeafe;
-      --accent: #eab308;
+      --accent: #d97706;
       --ok: #15803d;
       --ok-bg: #dcfce7;
       --err: #b91c1c;
       --err-bg: #fee2e2;
-      --border: #cbd5e1;
-      --shadow: 0 12px 28px rgba(11, 79, 156, 0.12);
+      --border: #0b4f9c;
+      --shadow: 0 10px 24px rgba(11, 79, 156, 0.12);
       --btn-text: #ffffff;
       --hero-bg: linear-gradient(125deg, #072d5c 0%, #0b4f9c 55%, #0f172a 100%);
     }
 
-    * { box-sizing: border-box; }
+    /* Sharp edges everywhere with bold outlines */
+    * { box-sizing: border-box; border-radius: 0 !important; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
@@ -85,90 +83,76 @@
       color: var(--text);
       line-height: 1.55;
       overflow-x: hidden;
-      transition: background-color 0.3s ease, color 0.3s ease;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .mono { font-family: Consolas, "Courier New", monospace; }
 
-    /* HUD Corner Bracket Frame */
+    /* Sharp HUD Panels with Bold Borders & Corner Ticks */
     .hud-frame {
       position: relative;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       box-shadow: var(--shadow);
     }
     .hud-frame::before,
     .hud-frame::after {
       content: "";
       position: absolute;
-      width: 12px;
-      height: 12px;
+      width: 10px;
+      height: 10px;
       pointer-events: none;
     }
     .hud-frame::before {
-      top: -1px;
-      left: -1px;
-      border-top: 2px solid var(--primary);
-      border-left: 2px solid var(--primary);
+      top: -2px;
+      left: -2px;
+      border-top: 3px solid var(--primary);
+      border-left: 3px solid var(--primary);
     }
     .hud-frame::after {
-      bottom: -1px;
-      right: -1px;
-      border-bottom: 2px solid var(--primary);
-      border-right: 2px solid var(--primary);
+      bottom: -2px;
+      right: -2px;
+      border-bottom: 3px solid var(--primary);
+      border-right: 3px solid var(--primary);
     }
 
-    /* Sticky Navbar */
+    /* Sticky HUD Navbar */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 50;
       background: var(--surface);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 2px solid var(--primary);
       padding: 0.7rem 1.5rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.85rem;
-      backdrop-filter: blur(10px);
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.6rem;
       text-decoration: none;
       color: var(--text);
       font-weight: 800;
       font-size: 1.05rem;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
     }
-    .reactor-mini {
+    .brand-mark {
       width: 34px;
       height: 34px;
-      border-radius: 50%;
       border: 2px solid var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
       display: grid;
       place-items: center;
-      box-shadow: 0 0 12px var(--primary-light);
-      position: relative;
-      flex-shrink: 0;
-    }
-    .reactor-mini::after {
-      content: "";
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--primary);
-      box-shadow: 0 0 10px var(--primary);
+      font-weight: 900;
+      font-size: 0.85rem;
     }
 
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1rem;
-    }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
     .nav-link {
       color: var(--muted);
       text-decoration: none;
@@ -177,97 +161,95 @@
       letter-spacing: 0.03em;
       padding: 0.25rem 0.1rem;
       border-bottom: 2px solid transparent;
-      transition: color 0.2s ease, border-color 0.2s ease;
+      transition: color 0.18s ease, border-color 0.18s ease;
     }
     .nav-link:hover { color: var(--primary); border-bottom-color: var(--primary); }
 
-    .nav-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-    }
+    .nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; }
     .theme-switch {
       display: inline-flex;
       background: var(--surface-soft);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       padding: 2px;
       gap: 2px;
     }
     .theme-btn {
-      border: none;
+      border: 1px solid transparent;
       background: transparent;
       color: var(--muted);
       font-size: 0.72rem;
-      font-weight: 700;
-      padding: 0.26rem 0.55rem;
+      font-weight: 800;
+      padding: 0.28rem 0.55rem;
       cursor: pointer;
     }
     .theme-btn.active {
       background: var(--primary);
       color: var(--btn-text);
+      border-color: var(--primary);
     }
 
     .pill-status {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      padding: 0.28rem 0.65rem;
+      padding: 0.3rem 0.65rem;
       background: var(--primary-light);
       color: var(--primary);
-      font-size: 0.75rem;
-      font-weight: 700;
-      border: 1px solid var(--border);
+      font-size: 0.74rem;
+      font-weight: 800;
+      border: 2px solid var(--border);
     }
     .pill-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
+      width: 8px;
+      height: 8px;
       background: var(--ok);
       animation: pulseDot 1.6s infinite;
     }
     @keyframes pulseDot {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(1.35); }
+      50% { opacity: 0.4; transform: scale(1.25); }
     }
 
+    /* Sharp Bold Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.4rem;
-      padding: 0.52rem 1rem;
-      font-weight: 700;
+      gap: 0.45rem;
+      padding: 0.56rem 1.05rem;
+      font-weight: 800;
       font-size: 0.84rem;
+      letter-spacing: 0.03em;
       cursor: pointer;
-      border: 1px solid var(--primary);
+      border: 2px solid var(--primary);
       text-decoration: none;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
     }
     .btn-primary {
       background: var(--primary);
       color: var(--btn-text);
+      box-shadow: 3px 3px 0 var(--primary-dark);
     }
     .btn-primary:hover {
       background: var(--primary-dark);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow);
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 var(--primary);
     }
     .btn-ghost {
-      background: transparent;
+      background: var(--surface);
       color: var(--primary);
-      border-color: var(--border);
+      border: 2px solid var(--primary);
     }
     .btn-ghost:hover {
-      border-color: var(--primary);
       background: var(--primary-light);
-      transform: translateY(-2px);
+      transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0 var(--primary);
     }
 
     /* Telemetry Ticker */
     .ticker-bar {
       background: var(--surface-soft);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 2px solid var(--border);
       color: var(--primary);
       font-size: 0.74rem;
       font-weight: 700;
@@ -275,22 +257,19 @@
       white-space: nowrap;
       padding: 0.34rem 0;
     }
-    .ticker-track {
-      display: inline-block;
-      animation: tickerMove 34s linear infinite;
-    }
+    .ticker-track { display: inline-block; animation: tickerMove 34s linear infinite; }
     .ticker-bar:hover .ticker-track { animation-play-state: paused; }
     @keyframes tickerMove {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
 
-    /* Hero HUD Stage */
+    /* Hero HUD */
     .hero-banner {
       background: var(--hero-bg);
       color: #e6f6ff;
-      padding: 3.4rem 1.5rem 5.8rem;
-      border-bottom: 1px solid var(--border);
+      padding: 3.4rem 1.5rem 5.6rem;
+      border-bottom: 2px solid var(--primary);
       position: relative;
       overflow: hidden;
     }
@@ -305,20 +284,18 @@
     @media (max-width: 880px) { .hero-inner { grid-template-columns: 1fr; } }
 
     .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
+      display: inline-block;
       padding: 0.28rem 0.75rem;
       background: rgba(0, 229, 255, 0.12);
-      border: 1px solid rgba(0, 229, 255, 0.35);
+      border: 2px solid #00e5ff;
       color: #67e8f9;
       font-size: 0.74rem;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.08em;
       margin-bottom: 0.9rem;
     }
     .hero-title {
-      font-size: clamp(1.95rem, 3.8vw, 2.95rem);
+      font-size: clamp(1.95rem, 3.8vw, 2.9rem);
       line-height: 1.12;
       margin: 0 0 0.9rem;
       font-weight: 800;
@@ -326,13 +303,8 @@
     .hero-title .accent { color: #38bdf8; }
     [data-theme="academy"] .hero-title .accent { color: #fbbf24; }
 
-    .hero-sub {
-      color: rgba(230, 246, 255, 0.84);
-      max-width: 550px;
-      font-size: 0.96rem;
-      margin: 0 0 1.4rem;
-    }
-    .hero-btns { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.35rem; }
+    .hero-sub { color: rgba(230, 246, 255, 0.86); max-width: 550px; font-size: 0.96rem; margin: 0 0 1.4rem; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.35rem; }
 
     .hud-clock-bar {
       display: inline-flex;
@@ -340,60 +312,34 @@
       align-items: center;
       gap: 0.75rem;
       padding: 0.5rem 0.95rem;
-      background: rgba(3, 8, 20, 0.58);
-      border: 1px solid rgba(0, 229, 255, 0.28);
+      background: rgba(3, 8, 20, 0.65);
+      border: 2px solid rgba(0, 229, 255, 0.45);
       font-size: 0.76rem;
     }
     .hud-clock-bar strong { color: #f59e0b; }
 
-    /* 3D Holographic Arc Reactor + Pipeline Cube */
-    .holo-stage {
-      perspective: 1200px;
-      display: flex;
-      justify-content: center;
-    }
+    /* 3D Holographic Stage */
+    .holo-stage { perspective: 1200px; display: flex; justify-content: center; }
     .holo-panel {
       width: 100%;
       max-width: 440px;
-      background: rgba(8, 19, 38, 0.8);
-      border: 1px solid rgba(0, 229, 255, 0.35);
+      background: rgba(8, 19, 38, 0.88);
+      border: 2px solid #00e5ff;
       padding: 1.4rem;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45), inset 0 0 28px rgba(0, 229, 255, 0.08);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
       transform-style: preserve-3d;
-      transition: transform 0.22s ease;
+      transition: transform 0.2s ease;
     }
-    .holo-flex {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.25rem;
-    }
-    .reactor-svg-wrap {
-      position: relative;
-      width: 128px;
-      height: 128px;
-      flex-shrink: 0;
-    }
+    .holo-flex { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
+    .reactor-svg-wrap { position: relative; width: 124px; height: 124px; flex-shrink: 0; }
     .reactor-svg-wrap svg { width: 100%; height: 100%; }
-    .spin-cw { transform-origin: 64px 64px; animation: spinCW 14s linear infinite; }
-    .spin-ccw { transform-origin: 64px 64px; animation: spinCCW 9s linear infinite; }
+    .spin-cw { transform-origin: 62px 62px; animation: spinCW 14s linear infinite; }
+    .spin-ccw { transform-origin: 62px 62px; animation: spinCCW 9s linear infinite; }
     @keyframes spinCW { to { transform: rotate(360deg); } }
     @keyframes spinCCW { to { transform: rotate(-360deg); } }
 
-    .cube-box {
-      width: 88px;
-      height: 88px;
-      perspective: 650px;
-      flex-shrink: 0;
-      margin: 0.4rem auto;
-    }
-    .cube {
-      width: 100%;
-      height: 100%;
-      position: relative;
-      transform-style: preserve-3d;
-      animation: rotateCube 11s infinite linear;
-    }
+    .cube-box { width: 88px; height: 88px; perspective: 650px; flex-shrink: 0; margin: 0.3rem auto; }
+    .cube { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; animation: rotateCube 11s infinite linear; }
     .cube-box:hover .cube { animation-play-state: paused; }
     @keyframes rotateCube {
       0% { transform: rotateX(-18deg) rotateY(0deg); }
@@ -404,8 +350,8 @@
       position: absolute;
       width: 88px;
       height: 88px;
-      border: 1.5px solid #00e5ff;
-      background: rgba(3, 12, 28, 0.88);
+      border: 2px solid #00e5ff;
+      background: rgba(3, 12, 28, 0.9);
       color: #e6f6ff;
       display: flex;
       flex-direction: column;
@@ -424,52 +370,36 @@
     .f5 { transform: rotateX(90deg) translateZ(44px); }
     .f6 { transform: rotateX(-90deg) translateZ(44px); }
 
-    /* Floating Stats Strip */
+    /* Floating Stats Bar */
     .floating-stats {
       max-width: 980px;
-      margin: -3rem auto 0;
+      margin: -2.8rem auto 0;
       position: relative;
       z-index: 10;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 1.15rem 0.5rem;
+      padding: 1.1rem 0.5rem;
     }
     @media (max-width: 720px) { .floating-stats { grid-template-columns: repeat(2, 1fr); margin: -2rem 1rem 0; gap: 0.75rem; } }
-    .stat-col {
-      text-align: center;
-      padding: 0.35rem 0.9rem;
-      border-right: 1px solid var(--border);
-    }
+    .stat-col { text-align: center; padding: 0.35rem 0.9rem; border-right: 2px solid var(--border); }
     .stat-col:last-child { border-right: none; }
     .stat-col strong { display: block; font-size: 1.7rem; color: var(--primary); }
-    .stat-col span { font-size: 0.74rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat-col span { font-size: 0.74rem; color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
 
     /* Sections */
-    .section { max-width: 1160px; margin: 0 auto; padding: 3.6rem 1.4rem; }
-    .eyebrow {
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 0.4rem;
-    }
-    .sec-title { font-size: clamp(1.5rem, 2.8vw, 2.15rem); margin: 0 0 0.65rem; line-height: 1.2; }
+    .section { max-width: 1160px; margin: 0 auto; padding: 3.4rem 1.4rem; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.72rem; font-weight: 800; color: var(--primary); margin-bottom: 0.4rem; }
+    .sec-title { font-size: clamp(1.5rem, 2.8vw, 2.1rem); margin: 0 0 0.65rem; line-height: 1.2; }
     .sec-title em { color: var(--primary); font-style: normal; }
     .sec-sub { color: var(--muted); max-width: 650px; margin: 0 0 1.35rem; font-size: 0.94rem; }
 
-    /* Story & Bento Matrix */
-    .story-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 2.2rem;
-      align-items: center;
-    }
+    /* Story & Real Photo Bento Grid */
+    .story-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 2.2rem; align-items: center; }
     @media (max-width: 860px) { .story-grid { grid-template-columns: 1fr; } }
 
     .mini-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; margin: 1.25rem 0; }
-    .mini-card { padding: 0.9rem 1rem; transition: transform 0.25s ease; }
-    .mini-card:hover { transform: translateY(-3px); }
+    .mini-card { padding: 0.9rem 1rem; transition: transform 0.2s ease; }
+    .mini-card:hover { transform: translate(-2px, -2px); }
     .mini-card strong { font-size: 1.15rem; color: var(--primary); display: block; }
     .mini-card span { font-size: 0.76rem; color: var(--muted); }
 
@@ -478,19 +408,20 @@
       overflow: hidden;
       min-height: 165px;
       position: relative;
-      transition: transform 0.28s ease;
+      transition: transform 0.25s ease;
       transform-style: preserve-3d;
     }
     .bento-tile:hover { transform: perspective(700px) translateY(-4px) rotateX(4deg) rotateY(-3deg); }
-    .bento-tile img { width: 100%; height: 170px; object-fit: cover; display: block; }
+    .bento-tile img { width: 100%; height: 175px; object-fit: cover; display: block; }
     .bento-caption {
       position: absolute;
       inset: auto 0 0 0;
       padding: 0.5rem 0.75rem;
-      background: linear-gradient(transparent, rgba(3, 8, 20, 0.9));
+      background: rgba(3, 8, 20, 0.86);
+      border-top: 2px solid var(--primary);
       color: #e6f6ff;
-      font-size: 0.76rem;
-      font-weight: 700;
+      font-size: 0.75rem;
+      font-weight: 800;
     }
     .bento-highlight {
       background: var(--surface-soft);
@@ -504,23 +435,18 @@
     .bento-highlight strong { color: var(--primary); font-size: 1.02rem; margin-top: 0.45rem; }
     .bento-highlight span { color: var(--muted); font-size: 0.78rem; margin-top: 0.25rem; }
 
-    /* 3-Column Scoring, Modules & Live Agent Trace */
-    .dash-3col {
-      display: grid;
-      grid-template-columns: 1fr 1.05fr 1.2fr;
-      gap: 1.4rem;
-      align-items: start;
-    }
+    /* 3-Column Scoring, Subsystems & Live Agent Trace */
+    .dash-3col { display: grid; grid-template-columns: 1fr 1.05fr 1.2fr; gap: 1.4rem; align-items: start; }
     @media (max-width: 960px) { .dash-3col { grid-template-columns: 1fr; } }
     .col-heading {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       margin: 0 0 0.9rem;
       padding-bottom: 0.4rem;
       border-bottom: 2px solid var(--primary);
       display: inline-block;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
     }
-    .score-card { padding: 1.6rem 1.2rem; text-align: center; }
+    .score-card { padding: 1.5rem 1.2rem; text-align: center; }
     .ring-wrap { position: relative; width: 132px; height: 132px; margin: 0 auto 0.95rem; }
     .ring-wrap svg { transform: rotate(-90deg); width: 132px; height: 132px; }
     .ring-bg { fill: none; stroke: var(--primary-light); stroke-width: 10; }
@@ -533,34 +459,19 @@
       stroke-dashoffset: 0;
       transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .ring-center {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
+    .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .ring-center strong { font-size: 1.65rem; color: var(--primary); line-height: 1; }
     .ring-center span { font-size: 0.62rem; font-weight: 800; color: var(--muted); letter-spacing: 0.08em; margin-top: 0.25rem; }
 
     .award-stack { display: grid; gap: 0.7rem; }
-    .award-item {
-      padding: 0.85rem 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      font-size: 0.84rem;
-      font-weight: 700;
-      transition: transform 0.2s ease;
-    }
+    .award-item { padding: 0.85rem 1rem; display: flex; align-items: center; gap: 0.75rem; font-size: 0.84rem; font-weight: 700; transition: transform 0.2s ease; }
     .award-item:hover { transform: translateX(4px); }
     .award-dot {
       width: 28px;
       height: 28px;
       background: var(--primary-light);
       color: var(--primary);
-      border: 1px solid var(--border);
+      border: 2px solid var(--primary);
       display: grid;
       place-items: center;
       flex-shrink: 0;
@@ -568,80 +479,23 @@
     }
 
     .notices-card { overflow: hidden; }
-    .notice-row {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.75rem 0.95rem;
-      border-bottom: 1px solid var(--border);
-    }
+    .notice-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 0.95rem; border-bottom: 1px solid var(--border); }
     .notice-row:last-child { border-bottom: none; }
     .notice-badge {
-      width: 54px;
+      width: 56px;
       padding: 0.3rem 0.2rem;
       background: var(--surface-soft);
       color: var(--primary);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       text-align: center;
       font-size: 0.65rem;
       font-weight: 800;
       flex-shrink: 0;
-      line-height: 1.25;
     }
     .notice-text { font-size: 0.8rem; font-weight: 600; color: var(--text); word-break: break-word; }
 
-    /* 4-Step Pipeline Timeline */
-    .timeline-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.2rem;
-      position: relative;
-      margin-top: 1.8rem;
-    }
-    .timeline-row::before {
-      content: "";
-      position: absolute;
-      top: 23px;
-      left: 12%;
-      right: 12%;
-      height: 2px;
-      background: var(--border);
-      z-index: 0;
-    }
-    @media (max-width: 720px) {
-      .timeline-row { grid-template-columns: repeat(2, 1fr); }
-      .timeline-row::before { display: none; }
-    }
-    .step-node { text-align: center; position: relative; z-index: 1; }
-    .step-circle {
-      width: 46px;
-      height: 46px;
-      margin: 0 auto 0.65rem;
-      background: var(--surface);
-      border: 2px solid var(--border);
-      color: var(--muted);
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
-    }
-    .step-node.active .step-circle {
-      background: var(--primary);
-      color: var(--btn-text);
-      border-color: var(--primary);
-      box-shadow: var(--shadow);
-      transform: scale(1.08);
-    }
-    .step-node h4 { margin: 0 0 0.2rem; font-size: 0.9rem; }
-    .step-node p { margin: 0; font-size: 0.76rem; color: var(--muted); }
-
     /* Dual-Card Intake Scanner & OpenCV Telemetry */
-    .dual-cards {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 1.5rem;
-      align-items: start;
-    }
+    .dual-cards { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.5rem; align-items: start; }
     @media (max-width: 860px) { .dual-cards { grid-template-columns: 1fr; } }
     .intake-card, .telemetry-card { padding: 1.5rem; }
 
@@ -650,35 +504,27 @@
       width: 100%;
       margin-top: 0.3rem;
       padding: 0.62rem 0.75rem;
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       background: var(--surface-soft);
       color: var(--text);
       font-size: 0.9rem;
       font-family: inherit;
     }
-    input:focus, select:focus, textarea:focus {
-      outline: 2px solid var(--primary);
-      outline-offset: 1px;
-    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
 
-    .quick-locs { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.45rem; }
+    .quick-locs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
     .loc-chip {
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       background: var(--surface-soft);
       color: var(--primary);
-      padding: 0.22rem 0.55rem;
+      padding: 0.24rem 0.6rem;
       font-size: 0.74rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
-    .loc-chip:hover { background: var(--primary); color: var(--btn-text); }
+    .loc-chip:hover { background: var(--primary); color: var(--btn-text); border-color: var(--primary); }
 
-    .cam-box {
-      margin-top: 0.6rem;
-      display: none;
-      background: #000000;
-      border: 1px solid var(--primary);
-    }
+    .cam-box { margin-top: 0.6rem; display: none; background: #000000; border: 2px solid var(--primary); }
     .scan-wrap { position: relative; overflow: hidden; }
     .scan-wrap.scanning::after {
       content: "";
@@ -690,54 +536,34 @@
       box-shadow: 0 0 14px var(--primary);
       animation: scanLaser 1.3s linear infinite;
     }
-    @keyframes scanLaser {
-      0% { top: 0; }
-      100% { top: 100%; }
-    }
+    @keyframes scanLaser { 0% { top: 0; } 100% { top: 100%; } }
     .cam-box video, .preview-thumb {
       width: 100%;
       max-height: 230px;
       object-fit: cover;
       display: block;
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       background: var(--surface-soft);
     }
 
-    /* Scrolling College Landmarks Marquee */
-    .marquee-viewport {
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      padding: 0.95rem 0;
-      box-shadow: var(--shadow);
-    }
-    .marquee-track {
-      display: flex;
-      gap: 1rem;
-      width: max-content;
-      animation: scrollCampus 34s linear infinite;
-    }
+    /* Scrolling Real Campus Photo Marquee */
+    .marquee-viewport { overflow: hidden; border: 2px solid var(--border); background: var(--surface); padding: 0.95rem 0; box-shadow: var(--shadow); }
+    .marquee-track { display: flex; gap: 1rem; width: max-content; animation: scrollCampus 32s linear infinite; }
     .marquee-viewport:hover .marquee-track { animation-play-state: paused; }
-    @keyframes scrollCampus {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
+    @keyframes scrollCampus { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
     .campus-card {
-      width: 260px;
+      width: 265px;
       flex-shrink: 0;
       background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-bottom: 3px solid var(--primary);
+      border: 2px solid var(--border);
+      border-bottom: 4px solid var(--primary);
       cursor: pointer;
       padding: 0;
       text-align: left;
-      transition: transform 0.28s ease, box-shadow 0.28s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .campus-card:hover {
-      transform: perspective(700px) translateY(-5px) rotateX(4deg);
-      box-shadow: var(--shadow);
-    }
-    .campus-card img { width: 100%; height: 126px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+    .campus-card:hover { transform: perspective(700px) translateY(-5px) rotateX(4deg); box-shadow: var(--shadow); }
+    .campus-card img { width: 100%; height: 138px; object-fit: cover; display: block; border-bottom: 2px solid var(--border); }
     .campus-card-body { padding: 0.65rem 0.8rem; }
     .campus-card-body strong { display: block; color: var(--primary); font-size: 0.88rem; }
     .campus-card-body span { font-size: 0.75rem; color: var(--muted); }
@@ -745,93 +571,44 @@
     /* Matches & Side-by-Side Visual Verification */
     .match-card { padding: 1.25rem; margin-bottom: 1rem; }
     .badge-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.55rem; }
-    .badge {
-      padding: 0.2rem 0.6rem;
-      font-size: 0.74rem;
-      font-weight: 700;
-      background: var(--primary-light);
-      color: var(--primary);
-      border: 1px solid var(--border);
-    }
+    .badge { padding: 0.22rem 0.6rem; font-size: 0.74rem; font-weight: 800; background: var(--primary-light); color: var(--primary); border: 2px solid var(--border); }
     .badge.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
     .badge.warn { background: rgba(245, 158, 11, 0.16); color: var(--accent); border-color: var(--accent); }
 
-    .visual-pair {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.9rem;
-      margin: 0.85rem 0;
-    }
+    .visual-pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; margin: 0.85rem 0; }
     @media (max-width: 640px) { .visual-pair { grid-template-columns: 1fr; } }
-    .visual-pair figure {
-      margin: 0;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      padding: 0.55rem;
-    }
-    .visual-pair figcaption { margin-top: 0.4rem; font-size: 0.76rem; font-weight: 700; color: var(--muted); }
+    .visual-pair figure { margin: 0; background: var(--surface-soft); border: 2px solid var(--border); padding: 0.55rem; }
+    .visual-pair figcaption { margin-top: 0.4rem; font-size: 0.76rem; font-weight: 800; color: var(--muted); }
 
-    .pickup-pass {
-      margin-top: 0.85rem;
-      padding: 0.85rem 1rem;
-      background: var(--ok-bg);
-      border: 1px solid var(--ok);
-      color: var(--ok);
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
+    .pickup-pass { margin-top: 0.85rem; padding: 0.85rem 1rem; background: var(--ok-bg); border: 2px solid var(--ok); color: var(--ok); font-weight: 800; font-size: 0.92rem; }
 
-    /* Registry & Help Desks */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 0.85fr 1.3fr 0.95fr;
-      gap: 1.25rem;
-      align-items: start;
-    }
-    @media (max-width: 920px) { .contact-grid { grid-template-columns: 1fr; } }
-    .info-card { padding: 0.9rem 1rem; margin-bottom: 0.75rem; }
-    .info-card strong { display: block; font-size: 0.86rem; color: var(--primary); }
-    .info-card span { font-size: 0.78rem; color: var(--muted); }
-
-    .registry-card { padding: 1.2rem; overflow-x: auto; }
-    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; align-items: center; }
+    /* Registry */
+    .registry-card { padding: 1.25rem; overflow-x: auto; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.85rem; align-items: center; }
     .filter-btn {
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       background: var(--surface-soft);
       color: var(--muted);
-      padding: 0.25rem 0.65rem;
+      padding: 0.28rem 0.7rem;
       font-size: 0.75rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
     .filter-btn.active { background: var(--primary); color: var(--btn-text); border-color: var(--primary); }
-    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
-    th, td { padding: 0.52rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; }
-    th { color: var(--primary); font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 0.55rem 0.65rem; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--primary); font-weight: 800; border-bottom: 2px solid var(--primary); }
 
     .status-msg { margin-top: 0.65rem; font-size: 0.86rem; font-weight: 700; color: var(--ok); }
-    .status-msg.err { color: var(--err); background: var(--err-bg); padding: 0.5rem 0.75rem; border: 1px solid var(--err); }
+    .status-msg.err { color: var(--err); background: var(--err-bg); padding: 0.5rem 0.75rem; border: 2px solid var(--err); }
 
     /* Login Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 18, 0.75);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      z-index: 100;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 18, 0.78); display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 100; }
     .modal-backdrop.open { display: flex; }
     .modal-card { width: 100%; max-width: 420px; padding: 1.4rem; }
 
     /* Scroll Reveal 3D */
-    .reveal-3d {
-      opacity: 0;
-      transform: perspective(900px) translateY(18px) rotateX(-4deg);
-      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .reveal-3d { opacity: 0; transform: perspective(900px) translateY(18px) rotateX(-4deg); transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
     .reveal-3d.is-visible { opacity: 1; transform: perspective(900px) translateY(0) rotateX(0deg); }
 
     @media (prefers-reduced-motion: reduce) {
@@ -841,19 +618,18 @@
   </style>
 </head>
 <body>
-  <!-- Sticky HUD Navbar -->
   <header class="navbar">
     <a href="#home" class="brand">
-      <span class="reactor-mini" aria-hidden="true"></span>
+      <span class="brand-mark mono" aria-hidden="true">LF</span>
       <span>J.A.R.V.I.S. <span style="color:var(--primary);">// L&amp;F</span></span>
     </a>
 
     <nav class="nav-links" aria-label="Primary HUD navigation">
       <a href="#home" class="nav-link">HUD</a>
-      <a href="#vision" class="nav-link">Vision Engine</a>
+      <a href="#vision" class="nav-link">Vision</a>
       <a href="#scoring" class="nav-link">Scoring</a>
       <a href="#intake-section" class="nav-link">Intake</a>
-      <a href="#hotspots" class="nav-link">Colleges</a>
+      <a href="#hotspots" class="nav-link">Campus</a>
       <a href="#matches-section" class="nav-link">Matches (<span id="navMatchCount">0</span>)</a>
       <a href="#registry-section" class="nav-link">Registry</a>
     </nav>
@@ -873,10 +649,9 @@
     </div>
   </header>
 
-  <!-- Live Telemetry Ticker -->
   <div class="ticker-bar mono" aria-label="System telemetry ticker">
     <div class="ticker-track">
-      &nbsp;[SYS: ONLINE] &bull; OPENCV CANNY EDGE + 16x16 HSV HISTOGRAM ACTIVE &bull; GEMINI 3.5 FLASH LITE MULTIMODAL VERIFIER &bull; BLIND 45x45 BLUR LOCK ENGAGED &bull; PW- PICKUP PROTOCOL READY &nbsp;&nbsp;|&nbsp;&nbsp; [SYS: ONLINE] &bull; OPENCV CANNY EDGE + 16x16 HSV HISTOGRAM ACTIVE &bull; GEMINI 3.5 FLASH LITE MULTIMODAL VERIFIER &bull; BLIND 45x45 BLUR LOCK ENGAGED &bull; PW- PICKUP PROTOCOL READY
+      &nbsp;[SYS: ONLINE] &bull; OPENCV CANNY EDGE + 16x16 HSV HISTOGRAM ACTIVE &bull; GEMINI 3.5 FLASH LITE VERIFIER &bull; BLIND 45x45 BLUR LOCK ENGAGED &bull; PW- PICKUP PROTOCOL READY &nbsp;&nbsp;|&nbsp;&nbsp; [SYS: ONLINE] &bull; OPENCV CANNY EDGE + 16x16 HSV HISTOGRAM ACTIVE &bull; GEMINI 3.5 FLASH LITE VERIFIER &bull; BLIND 45x45 BLUR LOCK ENGAGED &bull; PW- PICKUP PROTOCOL READY
     </div>
   </div>
 
@@ -889,12 +664,12 @@
           J.A.R.V.I.S. <span class="accent">Lost &amp; Found Intelligence</span>
         </h1>
         <p class="hero-sub">
-          Full-stack visual recognition combining zero-token OpenCV fingerprinting (Canny silhouettes,
-          HSV color correlation, Laplacian focus scoring) with Gemini 3.5 Flash Lite blind ownership verification.
+          Zero-token OpenCV visual fingerprinting (Canny edges, HSV color correlation, Laplacian sharpness)
+          paired with Gemini 3.5 Flash Lite blind ownership verification.
         </p>
         <div class="hero-btns">
           <a href="#intake-section" class="btn btn-primary">Launch Intake Scan &rarr;</a>
-          <button type="button" class="btn btn-ghost" id="heroDemoBtn" style="color:#e6f6ff; border-color:rgba(0,229,255,0.45);">
+          <button type="button" class="btn btn-ghost" id="heroDemoBtn" style="color:#e6f6ff;">
             Run 1-Click Vision Demo
           </button>
         </div>
@@ -909,12 +684,12 @@
         <div class="holo-panel tilt-card">
           <div class="holo-flex">
             <div class="reactor-svg-wrap" aria-hidden="true">
-              <svg viewBox="0 0 128 128">
-                <circle cx="64" cy="64" r="58" fill="none" stroke="rgba(0,229,255,0.25)" stroke-width="2" />
-                <circle class="spin-cw" cx="64" cy="64" r="50" fill="none" stroke="#00e5ff" stroke-width="2.5" stroke-dasharray="18 10 6 10" />
-                <circle class="spin-ccw" cx="64" cy="64" r="38" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="12 8" />
-                <circle cx="64" cy="64" r="24" fill="rgba(0,229,255,0.16)" stroke="#00e5ff" stroke-width="2" />
-                <text x="64" y="68" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#e6f6ff">HUD</text>
+              <svg viewBox="0 0 124 124">
+                <circle cx="62" cy="62" r="56" fill="none" stroke="rgba(0,229,255,0.28)" stroke-width="2" />
+                <circle class="spin-cw" cx="62" cy="62" r="48" fill="none" stroke="#00e5ff" stroke-width="2.5" stroke-dasharray="18 10 6 10" />
+                <circle class="spin-ccw" cx="62" cy="62" r="36" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="12 8" />
+                <circle cx="62" cy="62" r="22" fill="rgba(0,229,255,0.16)" stroke="#00e5ff" stroke-width="2" />
+                <text x="62" y="66" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#e6f6ff">HUD</text>
               </svg>
             </div>
             <div class="cube-box" title="Hover to pause 3D pipeline cube">
@@ -928,15 +703,15 @@
               </div>
             </div>
           </div>
-          <div class="mono" style="margin-top:0.85rem; padding-top:0.7rem; border-top:1px solid rgba(0,229,255,0.2); font-size:0.72rem; color:#8ab4d6;">
-            [HOLOGRAM] Move cursor to tilt 3D HUD &bull; Click 1-Click Vision Demo to upload sample bottle photos and test end-to-end.
+          <div class="mono" style="margin-top:0.85rem; padding-top:0.7rem; border-top:1px solid rgba(0,229,255,0.25); font-size:0.72rem; color:#8ab4d6;">
+            [HOLOGRAM] Move cursor to tilt 3D HUD &bull; Click 1-Click Vision Demo to test real photo recognition end-to-end.
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Overlapping Floating HUD Stats -->
+  <!-- Floating HUD Stats -->
   <div class="floating-stats hud-frame" aria-label="Live telemetry statistics">
     <div class="stat-col"><strong id="statLost">0</strong><span>Lost Reports</span></div>
     <div class="stat-col"><strong id="statFound">0</strong><span>Found Reports</span></div>
@@ -944,15 +719,15 @@
     <div class="stat-col"><strong id="statRecovered">0</strong><span>Verified Pickups</span></div>
   </div>
 
-  <!-- VISION ENGINE & 2x2 BENTO MATRIX -->
+  <!-- Vision Engine & Real Photo Bento Matrix -->
   <section id="vision" class="section reveal-3d">
     <div class="story-grid">
       <div>
         <div class="eyebrow mono">// IMAGE RECOGNITION PIPELINE</div>
         <h2 class="sec-title">Dual-Layer <em>OpenCV + Gemini</em> Recognition</h2>
         <p class="sec-sub">
-          Uploaded photos are resized to 256&times;256 locally. OpenCV extracts color histograms, structural Canny edges,
-          and Laplacian sharpness at zero token cost before Gemini 3.5 Flash Lite generates blind verification questions.
+          Uploaded photos are normalized to 256&times;256 locally. OpenCV extracts color histograms, Canny edges,
+          and Laplacian sharpness at zero token cost before Gemini 3.5 Flash Lite generates blind ownership questions.
         </p>
 
         <div class="mini-stats">
@@ -965,27 +740,27 @@
 
       <div class="bento-grid">
         <div class="bento-tile hud-frame tilt-card">
-          <img id="bentoCampusImg" alt="Hall 15 campus landmark" />
-          <div class="bento-caption">Hall 15 Intake Zone</div>
+          <img src="/static/images/campus_quad.jpg" alt="University engineering campus courtyard" />
+          <div class="bento-caption">Hall 15 &amp; Engineering Quad</div>
         </div>
         <div class="bento-tile hud-frame tilt-card">
-          <img id="bentoLabImg" alt="Science Quad AI laboratory" />
-          <div class="bento-caption">OpenCV + Gemini Core</div>
+          <img src="/static/images/demo_bottle.jpg" alt="Blue water bottle with white cap and sticker" />
+          <div class="bento-caption">Sample Item Vision Input</div>
         </div>
         <div class="bento-tile hud-frame tilt-card">
-          <img id="bentoDeskImg" alt="Main Library help desk" />
-          <div class="bento-caption">Main Library Pickup Desk</div>
+          <img src="/static/images/campus_library.jpg" alt="College library interior atrium" />
+          <div class="bento-caption">Main Library Atrium</div>
         </div>
         <div class="bento-tile hud-frame bento-highlight tilt-card">
-          <div class="mono" style="font-size:1.35rem; color:var(--primary);">[98%+]</div>
-          <strong>Zero-Leak Ranked</strong>
+          <div class="mono" style="font-size:1.35rem; color:var(--primary);">[BLIND LOCK]</div>
+          <strong>Zero-Leak Verification</strong>
           <span>Found photos remain blurred beside their Canny edge map until verification passes.</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3-COLUMN SCORING RING, MODULES & LIVE AGENT TRACE -->
+  <!-- 3-Column Scoring, Subsystems & Live Trace -->
   <section id="scoring" class="section reveal-3d" style="padding-top:1rem;">
     <div class="dash-3col">
       <div>
@@ -1030,21 +805,7 @@
     </div>
   </section>
 
-  <!-- 4-STEP TIMELINE -->
-  <section class="section reveal-3d" style="padding-top:1rem;">
-    <div style="text-align:center;">
-      <div class="eyebrow mono">// END-TO-END PROTOCOL</div>
-      <h2 class="sec-title">4-Stage Recovery Sequence</h2>
-    </div>
-    <div class="timeline-row">
-      <div class="step-node active" id="pipe1"><div class="step-circle mono">01</div><h4>OpenCV Intake</h4><p>HSV, Canny edges &amp; sharpness</p></div>
-      <div class="step-node" id="pipe2"><div class="step-circle mono">02</div><h4>Gemini Matcher</h4><p>Location, time &amp; visual score</p></div>
-      <div class="step-node" id="pipe3"><div class="step-circle mono">03</div><h4>Blind Quiz</h4><p>Secret-clue ownership check</p></div>
-      <div class="step-node" id="pipe4"><div class="step-circle mono">04</div><h4>Pickup Code</h4><p>Clear photo + PW-XXXX pass</p></div>
-    </div>
-  </section>
-
-  <!-- DUAL-CARD INTAKE SCANNER & OPENCV TELEMETRY -->
+  <!-- Dual-Card Intake Scanner & OpenCV Telemetry -->
   <section id="intake-section" class="section reveal-3d">
     <div class="dual-cards">
       <div class="intake-card hud-frame">
@@ -1062,7 +823,7 @@
 
           <label for="description">Item Description (color, brand, unique marks)</label>
           <textarea id="description" name="description" rows="2" minlength="3" maxlength="500" required
-            placeholder="e.g., Blue water bottle with white cap and NASA sticker"></textarea>
+            placeholder="e.g., Blue water bottle with white cap and space mission sticker"></textarea>
 
           <label for="location">Campus Location</label>
           <input id="location" name="location" type="text" minlength="2" maxlength="120" required
@@ -1070,8 +831,8 @@
           <div class="quick-locs">
             <button type="button" class="loc-chip" data-loc="Hall 15">Hall 15</button>
             <button type="button" class="loc-chip" data-loc="Main Library">Main Library</button>
+            <button type="button" class="loc-chip" data-loc="Engineering Quad">Engineering Quad</button>
             <button type="button" class="loc-chip" data-loc="Student Union">Student Union</button>
-            <button type="button" class="loc-chip" data-loc="Science Quad">Science Quad</button>
           </div>
 
           <label for="eventTime">Date &amp; Time</label>
@@ -1111,7 +872,7 @@
           </figcaption>
         </figure>
 
-        <div style="border-top:1px solid var(--border); padding-top:0.9rem; margin-top:0.9rem;">
+        <div style="border-top:2px solid var(--border); padding-top:0.9rem; margin-top:0.9rem;">
           <div class="eyebrow mono">// CAMPUS SESSION</div>
           <p id="sideUserNote" style="margin:0 0 0.75rem; font-size:0.8rem; color:var(--muted);">
             Active Session: Guest. Sign in to attach your Campus ID.
@@ -1122,21 +883,21 @@
     </div>
   </section>
 
-  <!-- SCROLLING COLLEGE LANDMARKS -->
+  <!-- Scrolling Real Campus Photo Marquee -->
   <section id="hotspots" class="section reveal-3d" style="padding-top:0.5rem;">
     <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0.5rem; margin-bottom:0.9rem;">
       <div>
         <div class="eyebrow mono">// CAMPUS SECTORS</div>
-        <h2 class="sec-title" style="margin-bottom:0;">Scrolling College Landmarks</h2>
+        <h2 class="sec-title" style="margin-bottom:0;">Campus Drop-Off &amp; Recovery Zones</h2>
       </div>
-      <span style="font-size:0.8rem; color:var(--muted);">Hover to pause &bull; Click any sector to pre-fill Intake location</span>
+      <span style="font-size:0.8rem; color:var(--muted);">Hover to pause &bull; Click any photo to pre-fill Intake location</span>
     </div>
     <div class="marquee-viewport">
       <div class="marquee-track" id="campusMarquee"></div>
     </div>
   </section>
 
-  <!-- ACTIVE MATCHES & BLIND VERIFICATION -->
+  <!-- Active Matches & Blind Ownership Verification -->
   <section id="matches-section" class="section reveal-3d" style="padding-top:0.5rem;">
     <div class="eyebrow mono">// BLIND OWNERSHIP PROTOCOL</div>
     <h2 class="sec-title">Active Matches &amp; Verification</h2>
@@ -1145,59 +906,38 @@
     </div>
   </section>
 
-  <!-- CAMPUS HELP DESKS & FILTERABLE REGISTRY -->
+  <!-- Public Item Registry -->
   <section id="registry-section" class="section reveal-3d" style="padding-top:0.5rem;">
-    <div class="eyebrow mono">// CAMPUS LOGISTICS</div>
-    <h2 class="sec-title">Help Desks &amp; Public Item Registry</h2>
+    <div class="eyebrow mono">// LIVE DATABASE</div>
+    <h2 class="sec-title">Public Item Registry</h2>
 
-    <div class="contact-grid">
-      <div>
-        <div class="info-card hud-frame">
-          <strong>Hall 15 Help Desk</strong>
-          <span>Engineering Block A &bull; 08:00 &ndash; 20:00</span>
-        </div>
-        <div class="info-card hud-frame">
-          <strong>Main Library Desk</strong>
-          <span>Ground Floor Atrium &amp; Locker Wing</span>
-        </div>
-        <div class="info-card hud-frame">
-          <strong>Security Dispatch</strong>
-          <span>lostfound@campus.edu &bull; Ext. 4410</span>
-        </div>
+    <div class="registry-card hud-frame">
+      <div class="filter-bar">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="lost">Lost</button>
+        <button type="button" class="filter-btn" data-filter="found">Found</button>
+        <button type="button" class="filter-btn" data-filter="recovered">Recovered</button>
       </div>
-
-      <div class="registry-card hud-frame">
-        <div class="filter-bar">
-          <button type="button" class="filter-btn active" data-filter="all">All</button>
-          <button type="button" class="filter-btn" data-filter="lost">Lost</button>
-          <button type="button" class="filter-btn" data-filter="found">Found</button>
-          <button type="button" class="filter-btn" data-filter="recovered">Recovered</button>
-        </div>
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Type</th>
-              <th>Location</th>
-              <th>Public Clues</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="registryBody"></tbody>
-        </table>
-      </div>
-
-      <div class="hud-frame" style="overflow:hidden;">
-        <img id="campusMapImg" alt="Campus pickup desk locator map" style="width:100%; height:265px; object-fit:cover; display:block;" />
-      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Type</th>
+            <th>Location</th>
+            <th>Public Clues</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="registryBody"></tbody>
+      </table>
     </div>
   </section>
 
-  <!-- CAMPUS LOGIN MODAL -->
+  <!-- Campus Login Modal -->
   <div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
     <div class="modal-card hud-frame">
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:0.5rem; margin-bottom:0.75rem;">
-        <h3 id="loginTitle" style="margin:0; font-size:1.15rem; color:var(--primary);">Campus Identity Sign In</h3>
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid var(--border); padding-bottom:0.5rem; margin-bottom:0.75rem;">
+        <h3 id="loginTitle" style="margin:0; font-size:1.15rem; color:var(--primary);">Campus Login</h3>
         <button type="button" class="btn btn-ghost" id="closeModalBtn" style="padding:0.2rem 0.55rem;" aria-label="Close">&times;</button>
       </div>
       <form id="loginForm">
@@ -1207,15 +947,8 @@
         <label for="loginCampusId">Campus Email / ID</label>
         <input id="loginCampusId" type="text" required placeholder="e.g., azam@campus.edu" />
 
-        <label for="loginRole">Clearance Role</label>
-        <select id="loginRole">
-          <option value="Student">Student</option>
-          <option value="Faculty">Faculty</option>
-          <option value="Help Desk Staff">Help Desk Staff</option>
-        </select>
-
-        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1rem;">Authenticate Session</button>
-        <button type="button" class="btn btn-ghost" id="demoLoginBtn" style="width:100%; margin-top:0.5rem;">1-Click Demo Student Login</button>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1rem;">Sign In</button>
+        <button type="button" class="btn btn-ghost" id="demoLoginBtn" style="width:100%; margin-top:0.5rem;">Demo Student Login</button>
         <button type="button" class="btn btn-ghost" id="logoutBtn" style="width:100%; margin-top:0.5rem; display:none;">Sign Out</button>
       </form>
     </div>
@@ -1227,14 +960,12 @@
     let currentFilter = "all";
     let lastState = null;
 
-    /* ---- Live Clock ---- */
     function updateClock() {
       document.getElementById("liveClock").textContent = new Date().toTimeString().slice(0, 8);
     }
     setInterval(updateClock, 1000);
     updateClock();
 
-    /* ---- Theme Switcher ---- */
     function applyTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
       localStorage.setItem("lf_theme", theme);
@@ -1257,10 +988,10 @@
       const logoutBtn = document.getElementById("logoutBtn");
       const sideNote = document.getElementById("sideUserNote");
       if (user && user.name) {
-        label.textContent = `${user.name.toUpperCase()} // ${user.role.toUpperCase()}`;
+        label.textContent = user.name.toUpperCase();
         authBtn.textContent = "Account";
         logoutBtn.style.display = "inline-flex";
-        sideNote.textContent = `Authenticated: ${user.name} (${user.id}) • ${user.role}`;
+        sideNote.textContent = `Signed in: ${user.name} (${user.id})`;
       } else {
         label.textContent = "GUEST";
         authBtn.textContent = "Login";
@@ -1268,10 +999,7 @@
         sideNote.textContent = "Active Session: Guest. Sign in to attach your Campus ID.";
       }
     }
-    function openLogin() {
-      loginModal.classList.add("open");
-      document.getElementById("loginName").focus();
-    }
+    function openLogin() { loginModal.classList.add("open"); document.getElementById("loginName").focus(); }
     function closeLogin() { loginModal.classList.remove("open"); }
     document.getElementById("authBtn").addEventListener("click", openLogin);
     document.getElementById("sideLoginBtn").addEventListener("click", openLogin);
@@ -1283,13 +1011,12 @@
       localStorage.setItem("lf_user", JSON.stringify({
         name: document.getElementById("loginName").value.trim(),
         id: document.getElementById("loginCampusId").value.trim(),
-        role: document.getElementById("loginRole").value,
       }));
       renderAuth();
       closeLogin();
     });
     document.getElementById("demoLoginBtn").addEventListener("click", () => {
-      localStorage.setItem("lf_user", JSON.stringify({ name: "Azam Student", id: "CS2026-041", role: "Student" }));
+      localStorage.setItem("lf_user", JSON.stringify({ name: "Azam Student", id: "CS2026-041" }));
       renderAuth();
       closeLogin();
     });
@@ -1300,49 +1027,24 @@
     });
     renderAuth();
 
-    /* ---- Campus Illustrated SVG Scenes ---- */
-    const CAMPUS_SPOTS = [
-      { name: "Hall 15", sub: "Engineering Annex & Front Desk", sky1: "#071836", sky2: "#0d2854", bldg: "#143c73", acc: "#00e5ff", shape: "clock" },
-      { name: "Main Library", sub: "24/7 Atrium & Study Lockers", sky1: "#081c38", sky2: "#10325e", bldg: "#1b497d", acc: "#38bdf8", shape: "pillars" },
-      { name: "Student Union", sub: "Cafeteria & Courtyard Seating", sky1: "#121a36", sky2: "#1e2c54", bldg: "#2a3c70", acc: "#f59e0b", shape: "arch" },
-      { name: "Science Quad", sub: "AI Lab & Robotics Wing", sky1: "#091b34", sky2: "#113059", bldg: "#1d4675", acc: "#10b981", shape: "dome" },
-      { name: "Athletic Center", sub: "Gym Lobby & Equipment Desk", sky1: "#081a30", sky2: "#102e52", bldg: "#163e6c", acc: "#00e5ff", shape: "pavilion" }
+    /* ---- Real Campus Photo Marquee ---- */
+    const CAMPUS_HOTSPOTS = [
+      { name: "Hall 15", sub: "Engineering Building & Front Desk", img: "/static/images/campus_quad.jpg" },
+      { name: "Main Library", sub: "Reading Atrium & Study Desks", img: "/static/images/campus_library.jpg" },
+      { name: "Engineering Quad", sub: "Courtyard Walkways & Benches", img: "/static/images/campus_quad.jpg" },
+      { name: "Library Study Wing", sub: "Desk Drop-Off & Lost Items", img: "/static/images/campus_library.jpg" }
     ];
-
-    function campusSvgDataUri(spot) {
-      let detail = "";
-      if (spot.shape === "clock") {
-        detail = `<rect x="115" y="18" width="40" height="82" fill="${spot.bldg}" stroke="${spot.acc}" stroke-width="1"/><circle cx="135" cy="36" r="10" fill="#030814" stroke="${spot.acc}" stroke-width="1.5"/><line x1="135" y1="36" x2="135" y2="29" stroke="${spot.acc}" stroke-width="2"/><line x1="135" y1="36" x2="141" y2="38" stroke="${spot.acc}" stroke-width="2"/><rect x="40" y="54" width="190" height="46" fill="${spot.bldg}" stroke="${spot.acc}" stroke-width="1" opacity="0.92"/>`;
-      } else if (spot.shape === "pillars") {
-        detail = `<polygon points="35,48 135,20 235,48" fill="${spot.bldg}" stroke="${spot.acc}" stroke-width="1"/><rect x="45" y="48" width="180" height="52" fill="${spot.bldg}" stroke="${spot.acc}" stroke-width="1"/><rect x="64" y="54" width="10" height="46" fill="${spot.acc}" opacity="0.8"/><rect x="102" y="54" width="10" height="46" fill="${spot.acc}" opacity="0.8"/><rect x="140" y="54" width="10" height="46" fill="${spot.acc}" opacity="0.8"/><rect x="178" y="54" width="10" height="46" fill="${spot.acc}" opacity="0.8"/>`;
-      } else if (spot.shape === "arch") {
-        detail = `<rect x="35" y="42" width="200" height="58" fill="${spot.bldg}" stroke="${spot.acc}" stroke-width="1"/><rect x="112" y="60" width="46" height="40" fill="${spot.acc}" opacity="0.85"/><rect x="52" y="56" width="38" height="22" fill="${spot.acc}" opacity="0.4"/><rect x="180" y="56" width="38" height="22" fill="${spot.acc}" opacity="0.4"/>`;
-      } else if (spot.shape === "dome") {
-        detail = `<path d="M85,54 Q135,10 185,54 Z" fill="${spot.acc}" opacity="0.45" stroke="${spot.acc}" stroke-width="1.5"/><rect x="44" y="54" width="182" height="46" fill="${spot.bldg}" stroke="${spot.acc}" stroke-width="1"/><rect x="68" y="64" width="24" height="22" fill="${spot.acc}" opacity="0.75"/><rect x="123" y="64" width="24" height="22" fill="${spot.acc}" opacity="0.75"/><rect x="178" y="64" width="24" height="22" fill="${spot.acc}" opacity="0.75"/>`;
-      } else {
-        detail = `<polygon points="28,55 135,28 242,55" fill="${spot.acc}" opacity="0.4" stroke="${spot.acc}" stroke-width="1.5"/><rect x="38" y="55" width="194" height="45" fill="${spot.bldg}" stroke="${spot.acc}" stroke-width="1"/><rect x="55" y="65" width="160" height="14" fill="${spot.acc}" opacity="0.7"/>`;
-      }
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 132"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${spot.sky1}"/><stop offset="100%" stop-color="${spot.sky2}"/></linearGradient></defs><rect width="270" height="132" fill="url(#g)"/><circle cx="228" cy="24" r="14" fill="${spot.acc}" opacity="0.35"/>${detail}<rect x="0" y="100" width="270" height="32" fill="#040b18" opacity="0.65"/><line x1="0" y1="100" x2="270" y2="100" stroke="${spot.acc}" stroke-width="1" opacity="0.6"/></svg>`;
-      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
-    }
-
-    document.getElementById("bentoCampusImg").src = campusSvgDataUri(CAMPUS_SPOTS[0]);
-    document.getElementById("bentoLabImg").src = campusSvgDataUri(CAMPUS_SPOTS[3]);
-    document.getElementById("bentoDeskImg").src = campusSvgDataUri(CAMPUS_SPOTS[1]);
-    document.getElementById("campusMapImg").src = "data:image/svg+xml;utf8," + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260"><rect width="360" height="260" fill="#061224"/><path d="M0,70 L360,120 M90,0 L140,260 M250,0 L210,260" stroke="#11284a" stroke-width="12"/><path d="M0,70 L360,120 M90,0 L140,260" stroke="#00e5ff" stroke-width="1.2" opacity="0.65"/><rect x="112" y="88" width="102" height="30" fill="#0b2342" stroke="#00e5ff" stroke-width="1.5"/><text x="163" y="107" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#00e5ff">HALL 15 DESK</text><circle cx="163" cy="138" r="8" fill="#00e5ff" stroke="#030814" stroke-width="3"/><text x="58" y="210" font-family="Consolas, monospace" font-size="10" fill="#8ab4d6">MAIN LIBRARY</text><text x="232" y="185" font-family="Consolas, monospace" font-size="10" fill="#8ab4d6">STUDENT UNION</text></svg>`
-    );
 
     function buildCampusMarquee() {
       const track = document.getElementById("campusMarquee");
       track.replaceChildren();
-      [...CAMPUS_SPOTS, ...CAMPUS_SPOTS].forEach((spot) => {
+      [...CAMPUS_HOTSPOTS, ...CAMPUS_HOTSPOTS].forEach((spot) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "campus-card";
         const img = document.createElement("img");
-        img.src = campusSvgDataUri(spot);
-        img.alt = `${spot.name} campus sector`;
+        img.src = spot.img;
+        img.alt = spot.name;
         const body = document.createElement("div");
         body.className = "campus-card-body";
         const st = document.createElement("strong");
@@ -1382,7 +1084,6 @@
       document.querySelectorAll(".reveal-3d").forEach((n) => n.classList.add("is-visible"));
     }
 
-    /* ---- Registry Filters ---- */
     document.querySelectorAll(".filter-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         currentFilter = btn.dataset.filter;
@@ -1391,7 +1092,6 @@
       });
     });
 
-    /* ---- Helpers ---- */
     document.querySelectorAll(".loc-chip").forEach((chip) => {
       chip.addEventListener("click", () => { document.getElementById("location").value = chip.dataset.loc; });
     });
@@ -1410,46 +1110,25 @@
       return node;
     }
 
-    function setPipeline(stage) {
-      [1, 2, 3, 4].forEach((n) => {
-        document.getElementById("pipe" + n).classList.toggle("active", n <= stage);
-      });
-    }
-
     async function safeJson(res) {
       const raw = await res.text();
       try { return JSON.parse(raw); } catch { return { detail: raw || `HTTP ${res.status}` }; }
     }
 
-    /* ---- Sample Canvas Bottle Photo Generator for 1-Click Vision Demo ---- */
-    function generateDemoBottleBlob(shiftX, isFound) {
-      return new Promise((resolve) => {
-        const canvas = document.createElement("canvas");
-        canvas.width = 256;
-        canvas.height = 256;
-        const ctx = canvas.getContext("2d");
-        ctx.fillStyle = isFound ? "#cbd5e1" : "#e2e8f0";
-        ctx.fillRect(0, 0, 256, 256);
-        ctx.fillStyle = "#1d4ed8";
-        ctx.fillRect(88 + shiftX, 74, 80, 152);
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(105 + shiftX, 42, 46, 32);
-        ctx.strokeStyle = "#334155";
-        ctx.lineWidth = 2;
-        ctx.strokeRect(105 + shiftX, 42, 46, 32);
-        ctx.fillStyle = "#ef4444";
-        ctx.beginPath();
-        ctx.arc(128 + shiftX, 140, 20, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 10px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("NASA", 128 + shiftX, 144);
-        canvas.toBlob((blob) => resolve(blob), "image/jpeg", 0.9);
-      });
+    /* ---- Load Real Demo Photo & Cropped Second Angle ---- */
+    async function loadDemoPhotoBlobs() {
+      const resp = await fetch("/static/images/demo_bottle.jpg");
+      const lostBlob = await resp.blob();
+      const bmp = await createImageBitmap(lostBlob);
+      const canvas = document.createElement("canvas");
+      canvas.width = bmp.width;
+      canvas.height = bmp.height;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(bmp, 14, 8, bmp.width - 28, bmp.height - 16, 0, 0, canvas.width, canvas.height);
+      const foundBlob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.88));
+      return { lostBlob, foundBlob };
     }
 
-    /* ---- Camera & File Preview ---- */
     document.getElementById("image").addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
       const prev = document.getElementById("capturedPreview");
@@ -1558,9 +1237,6 @@
       document.getElementById("navMatchCount").textContent = data.stats.matches;
       document.getElementById("statRecovered").textContent = data.stats.recovered;
 
-      if (data.stats.recovered > 0) setPipeline(4);
-      else if (data.stats.matches > 0) setPipeline(3);
-
       updateScoreRing(data.matches || []);
       renderRegistry(data.items || []);
 
@@ -1667,7 +1343,6 @@
 
     document.getElementById("reportForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      setPipeline(2);
       const status = document.getElementById("formStatus");
       const scanWrap = document.getElementById("scanWrap");
       status.className = "status-msg";
@@ -1722,21 +1397,20 @@
       btn.textContent = "Scanning Demo Photos...";
       btn.disabled = true;
       try {
-        const lostBlob = await generateDemoBottleBlob(0, false);
-        const foundBlob = await generateDemoBottleBlob(10, true);
+        const { lostBlob, foundBlob } = await loadDemoPhotoBlobs();
 
         const fd1 = new FormData();
         fd1.append("report_type", "lost");
-        fd1.append("description", "Blue water bottle with white cap and red NASA sticker");
-        fd1.append("location", "Hall 15");
+        fd1.append("description", "Blue stainless steel water bottle with white cap and space mission sticker");
+        fd1.append("location", "Main Library");
         fd1.append("event_time", "2026-12-08T10:00");
         fd1.append("image", lostBlob, "lost_bottle.jpg");
         await fetch("/api/reports", { method: "POST", body: fd1 });
 
         const fd2 = new FormData();
         fd2.append("report_type", "found");
-        fd2.append("description", "Found blue water bottle with white cap and red NASA sticker near front desk");
-        fd2.append("location", "Hall 15");
+        fd2.append("description", "Found blue water bottle with white screw cap and space sticker on library desk");
+        fd2.append("location", "Main Library");
         fd2.append("event_time", "2026-12-08T11:30");
         fd2.append("image", foundBlob, "found_bottle.jpg");
         const r2 = await fetch("/api/reports", { method: "POST", body: fd2 });

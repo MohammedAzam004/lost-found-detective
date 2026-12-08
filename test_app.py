@@ -134,3 +134,49 @@ def test_home_ui_served():
     assert "J.A.R.V.I.S." in res.text
     assert "scoreRing" in res.text
     assert "campusMarquee" in res.text
+    for img_path in [
+        "/static/images/campus_quad.jpg",
+        "/static/images/campus_library.jpg",
+        "/static/images/demo_bottle.jpg",
+    ]:
+        assert img_path in res.text
+        img_res = client.get(img_path)
+        assert img_res.status_code == 200
+        assert img_res.headers["content-type"].startswith("image/jpeg")
+        assert len(img_res.content) > 10000
+
+
+def test_real_demo_bottle_opencv_flow():
+    with open("static/images/demo_bottle.jpg", "rb") as f:
+        bottle_bytes = f.read()
+
+    r1 = client.post(
+        "/api/reports",
+        data={
+            "report_type": "lost",
+            "description": "Blue water bottle with white cap",
+            "location": "Main Library",
+            "event_time": "2026-12-08T10:00",
+        },
+        files={"image": ("lost.jpg", bottle_bytes, "image/jpeg")},
+    )
+    assert r1.status_code == 200
+    assert r1.json()["item"]["sharpness"] > 0
+    assert r1.json()["item"]["edge_img"].startswith("data:image/png;base64,")
+
+    r2 = client.post(
+        "/api/reports",
+        data={
+            "report_type": "found",
+            "description": "Found blue water bottle on library desk",
+            "location": "Main Library",
+            "event_time": "2026-12-08T11:30",
+        },
+        files={"image": ("found.jpg", bottle_bytes, "image/jpeg")},
+    )
+    assert r2.status_code == 200
+    match = r2.json()["matches"][0]
+    assert match["cv_sim"] == 100
+    assert match["score"] >= 80
+    assert match["preview_img"].startswith("data:image/jpeg;base64,")
+    assert match["edge_img"].startswith("data:image/png;base64,")
