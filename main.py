@@ -12,7 +12,7 @@ from agents import intake_agent, matching_agent, recovery_agent, verification_ag
 
 env_path = Path(".env")
 if env_path.exists():
-    for line in env_path.read_text(encoding="utf-8").splitlines():
+    for line in env_path.read_text(encoding="utf-8-sig").splitlines():
         if "=" in line and not line.strip().startswith("#"):
             k, v = line.split("=", 1)
             os.environ.setdefault(k.strip(), v.strip())

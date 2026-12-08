@@ -12,7 +12,7 @@ from google import genai
 from google.genai import types
 from PIL import Image
 
-MODEL_NAME = "gemini-2.5-flash"
+MODEL_NAME = "gemini-3.5-flash-lite"
 
 
 def _is_mock() -> bool:
@@ -21,7 +21,7 @@ def _is_mock() -> bool:
 
 def _get_client() -> genai.Client:
     key = os.getenv("GEMINI_API_KEY", "").strip()
-    return genai.Client(vertexai=key.startswith("AQ."), api_key=key)
+    return genai.Client(api_key=key)
 
 
 def shrink_image(image_bytes: bytes, max_size: int = 512) -> bytes:
