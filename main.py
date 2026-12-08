@@ -1,4 +1,4 @@
-﻿import os
+import os
 import uuid
 from pathlib import Path
 from typing import Optional
@@ -126,6 +126,9 @@ def verify_match(payload: VerifyRequest):
     match = MATCHES.get(payload.match_id)
     if not match:
         raise HTTPException(status_code=404, detail="Match not found")
+
+    if match["status"] == "recovered" and match.get("recovery"):
+        return {"verified": True, "feedback": "Match already verified.", "recovery": match["recovery"]}
 
     found_item = ITEMS[match["found_id"]]
     result = verification_agent(found_item, payload.answers)

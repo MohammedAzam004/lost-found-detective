@@ -1,4 +1,4 @@
-﻿import base64
+import base64
 import io
 import json
 import os
@@ -116,10 +116,11 @@ def intake_agent(
     prompt = (
         f"Extract lost/found item clues as JSON. Report type: {report_type}. "
         f"Text: '{description}'. Location: '{location}'. Time: '{event_time}'. "
+        "Base all clues ONLY on details explicitly present in the text or image (do not invent unmentioned details). "
         'Keys: "category" (1 word), "color" (1 word), "brand", '
         '"public_clues" (max 3 short strings, no IDs/secrets), '
-        '"secret_clues" (max 2 hidden details), '
-        '"verification_questions" (2 short questions if report_type=="found", else []).'
+        '"secret_clues" (max 2 observable details for ownership check), '
+        '"verification_questions" (2 short answerable questions if report_type=="found", else []).'
     )
     contents: list[Any] = [prompt]
     if image_bytes:
@@ -136,8 +137,17 @@ def intake_agent(
             ),
         )
         data = _parse_json(resp.text)
+        data["category"] = str(data.get("category") or "item").strip().lower()
+        data["color"] = str(data.get("color") or "unknown").strip().lower()
+        data["public_clues"] = [str(x) for x in (data.get("public_clues") or [])][:3]
+        data["secret_clues"] = [str(x) for x in (data.get("secret_clues") or [])][:2]
+        data["verification_questions"] = (
+            [str(x) for x in (data.get("verification_questions") or [])][:2]
+            if report_type == "found"
+            else []
+        )
         data["cv"] = cv_data
-        data["agent_log"] = f"Intake + OpenCV Agent (Gemini): {data.get('category', 'item')} (sharpness={cv_data['sharpness']})"
+        data["agent_log"] = f"Intake + OpenCV Agent (Gemini): {data['category']} (sharpness={cv_data['sharpness']})"
         return data
     except Exception as exc:
         return _fallback_intake(report_type, description, location, cv_data, f"fallback: {type(exc).__name__}")
@@ -216,7 +226,9 @@ def verification_agent(found_item: dict[str, Any], answers: list[str]) -> dict[s
         }
 
     prompt = (
-        "Check if claimant's answers match the found item's secret clues. "
+        "Check if the claimant's answers reasonably match the found item's description, secret clues, and questions. "
+        "Accept if core identifying features match; do not reject for unmentioned extra details. "
+        "Reject vague, contradictory, or wrong answers. "
         'Return JSON: {"verified": true/false, "feedback": "1 short sentence"}.\n'
         f"Found description: {found_item['description']}\n"
         f"Secret clues: {found_item['clues'].get('secret_clues')}\n"
@@ -233,7 +245,11 @@ def verification_agent(found_item: dict[str, Any], answers: list[str]) -> dict[s
                 response_mime_type="application/json",
             ),
         )
-        return _parse_json(resp.text)
+        parsed = _parse_json(resp.text)
+        return {
+            "verified": bool(parsed.get("verified", False)),
+            "feedback": str(parsed.get("feedback") or "Verification evaluated."),
+        }
     except Exception:
         passed = all(len(a.strip()) >= 3 for a in answers)
         return {

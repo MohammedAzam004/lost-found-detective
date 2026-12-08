@@ -1,553 +1,1400 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-theme="jarvis">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lost &amp; Found Detective | Campus AI</title>
+  <title>J.A.R.V.I.S. // Lost &amp; Found Detective</title>
   <style>
-    :root {
+    :root,
+    [data-theme="jarvis"] {
+      --bg: #030814;
+      --bg-grid: rgba(0, 229, 255, 0.055);
+      --surface: #081326;
+      --surface-soft: #0d1d38;
+      --surface-elevated: #112445;
+      --text: #e6f6ff;
+      --muted: #8ab4d6;
+      --primary: #00e5ff;
+      --primary-dark: #00b4d8;
+      --primary-light: rgba(0, 229, 255, 0.14);
+      --accent: #f59e0b;
+      --ok: #10b981;
+      --ok-bg: rgba(16, 185, 129, 0.16);
+      --err: #fb7185;
+      --err-bg: rgba(251, 113, 133, 0.15);
+      --border: rgba(0, 229, 255, 0.28);
+      --shadow: 0 0 32px rgba(0, 229, 255, 0.16);
+      --btn-text: #020814;
+      --hero-bg: radial-gradient(circle at 78% 28%, rgba(0, 229, 255, 0.2), transparent 52%), linear-gradient(135deg, #020612 0%, #081730 55%, #050d1d 100%);
+    }
+
+    [data-theme="academy"] {
+      --bg: #fdf8f8;
+      --bg-grid: rgba(122, 18, 48, 0.035);
+      --surface: #ffffff;
+      --surface-soft: #fdf0f2;
+      --surface-elevated: #fff7f8;
+      --text: #18181b;
+      --muted: #52525b;
+      --primary: #7a1230;
+      --primary-dark: #5b0c23;
+      --primary-light: #fbe4ea;
+      --accent: #d97706;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --border: #e7d5d9;
+      --shadow: 0 14px 32px rgba(122, 18, 48, 0.12);
+      --btn-text: #ffffff;
+      --hero-bg: linear-gradient(115deg, #4b091d 0%, #7a1230 52%, #131828 100%);
+    }
+
+    [data-theme="classic"] {
       --bg: #f4f8fd;
+      --bg-grid: rgba(11, 79, 156, 0.04);
       --surface: #ffffff;
       --surface-soft: #eaf2fc;
+      --surface-elevated: #ffffff;
       --text: #0f172a;
       --muted: #475569;
       --primary: #0b4f9c;
-      --primary-hover: #083b75;
-      --light-blue: #dbeafe;
+      --primary-dark: #083b75;
+      --primary-light: #dbeafe;
+      --accent: #eab308;
       --ok: #15803d;
       --ok-bg: #dcfce7;
       --err: #b91c1c;
       --err-bg: #fee2e2;
       --border: #cbd5e1;
+      --shadow: 0 12px 28px rgba(11, 79, 156, 0.12);
+      --btn-text: #ffffff;
+      --hero-bg: linear-gradient(125deg, #072d5c 0%, #0b4f9c 55%, #0f172a 100%);
     }
-    * { box-sizing: border-box; border-radius: 0; }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+      background-size: 28px 28px;
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
-    header {
+
+    .mono { font-family: Consolas, "Courier New", monospace; }
+
+    /* HUD Corner Bracket Frame */
+    .hud-frame {
+      position: relative;
       background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .hud-frame::before,
+    .hud-frame::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      pointer-events: none;
+    }
+    .hud-frame::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid var(--primary);
+      border-left: 2px solid var(--primary);
+    }
+    .hud-frame::after {
+      bottom: -1px;
+      right: -1px;
       border-bottom: 2px solid var(--primary);
-      padding: 1rem 1.5rem;
+      border-right: 2px solid var(--primary);
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.5rem;
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
+      gap: 0.85rem;
+      backdrop-filter: blur(10px);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+    }
+    .reactor-mini {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--primary);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 12px var(--primary-light);
+      position: relative;
+      flex-shrink: 0;
+    }
+    .reactor-mini::after {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 10px var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 1rem;
     }
-    header h1 {
-      margin: 0;
-      font-size: 1.4rem;
-      color: var(--primary);
-      letter-spacing: -0.01em;
-    }
-    header p {
-      margin: 0.15rem 0 0;
+    .nav-link {
       color: var(--muted);
-      font-size: 0.9rem;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 0.25rem 0.1rem;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
     }
-    .header-actions {
+    .nav-link:hover { color: var(--primary); border-bottom-color: var(--primary); }
+
+    .nav-actions {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 0.5rem;
     }
-    .btn-primary, .btn-outline {
-      width: auto;
-      margin: 0;
-      padding: 0.55rem 1.05rem;
-      font-weight: 600;
-      font-size: 0.9rem;
+    .theme-switch {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 2px;
+      gap: 2px;
+    }
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.26rem 0.55rem;
+      cursor: pointer;
+    }
+    .theme-btn.active {
+      background: var(--primary);
+      color: var(--btn-text);
+    }
+
+    .pill-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.65rem;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+    }
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      animation: pulseDot 1.6s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.35); }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.52rem 1rem;
+      font-weight: 700;
+      font-size: 0.84rem;
       cursor: pointer;
       border: 1px solid var(--primary);
-      transition: background 0.15s ease;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
     .btn-primary {
       background: var(--primary);
-      color: #ffffff;
+      color: var(--btn-text);
     }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-outline {
-      background: var(--surface);
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+    .btn-ghost {
+      background: transparent;
       color: var(--primary);
+      border-color: var(--border);
     }
-    .btn-outline:hover { background: var(--surface-soft); }
+    .btn-ghost:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      transform: translateY(-2px);
+    }
 
-    .topnav {
+    /* Telemetry Ticker */
+    .ticker-bar {
       background: var(--surface-soft);
       border-bottom: 1px solid var(--border);
-      padding: 0 1.5rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.25rem;
-    }
-    .nav-tab {
-      width: auto;
-      margin: 0;
-      padding: 0.75rem 1.2rem;
-      background: transparent;
-      color: var(--muted);
-      border: none;
-      border-bottom: 3px solid transparent;
-      font-weight: 600;
-      font-size: 0.92rem;
-      cursor: pointer;
-    }
-    .nav-tab:hover { color: var(--primary); }
-    .nav-tab[aria-selected="true"] {
       color: var(--primary);
-      background: var(--surface);
-      border-bottom-color: var(--primary);
+      font-size: 0.74rem;
+      font-weight: 700;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 0.34rem 0;
+    }
+    .ticker-track {
+      display: inline-block;
+      animation: tickerMove 34s linear infinite;
+    }
+    .ticker-bar:hover .ticker-track { animation-play-state: paused; }
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
 
-    .container { max-width: 1080px; margin: 1.25rem auto; padding: 0 1rem 2rem; }
-    .kpi-grid {
+    /* Hero HUD Stage */
+    .hero-banner {
+      background: var(--hero-bg);
+      color: #e6f6ff;
+      padding: 3.4rem 1.5rem 5.8rem;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 2.2rem;
+      align-items: center;
+    }
+    @media (max-width: 880px) { .hero-inner { grid-template-columns: 1fr; } }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.28rem 0.75rem;
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: #67e8f9;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.9rem;
+    }
+    .hero-title {
+      font-size: clamp(1.95rem, 3.8vw, 2.95rem);
+      line-height: 1.12;
+      margin: 0 0 0.9rem;
+      font-weight: 800;
+    }
+    .hero-title .accent { color: #38bdf8; }
+    [data-theme="academy"] .hero-title .accent { color: #fbbf24; }
+
+    .hero-sub {
+      color: rgba(230, 246, 255, 0.84);
+      max-width: 550px;
+      font-size: 0.96rem;
+      margin: 0 0 1.4rem;
+    }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.35rem; }
+
+    .hud-clock-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.5rem 0.95rem;
+      background: rgba(3, 8, 20, 0.58);
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      font-size: 0.76rem;
+    }
+    .hud-clock-bar strong { color: #f59e0b; }
+
+    /* 3D Holographic Arc Reactor + Pipeline Cube */
+    .holo-stage {
+      perspective: 1200px;
+      display: flex;
+      justify-content: center;
+    }
+    .holo-panel {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(8, 19, 38, 0.8);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      padding: 1.4rem;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45), inset 0 0 28px rgba(0, 229, 255, 0.08);
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease;
+    }
+    .holo-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+    .reactor-svg-wrap {
+      position: relative;
+      width: 128px;
+      height: 128px;
+      flex-shrink: 0;
+    }
+    .reactor-svg-wrap svg { width: 100%; height: 100%; }
+    .spin-cw { transform-origin: 64px 64px; animation: spinCW 14s linear infinite; }
+    .spin-ccw { transform-origin: 64px 64px; animation: spinCCW 9s linear infinite; }
+    @keyframes spinCW { to { transform: rotate(360deg); } }
+    @keyframes spinCCW { to { transform: rotate(-360deg); } }
+
+    .cube-box {
+      width: 88px;
+      height: 88px;
+      perspective: 650px;
+      flex-shrink: 0;
+      margin: 0.4rem auto;
+    }
+    .cube {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: rotateCube 11s infinite linear;
+    }
+    .cube-box:hover .cube { animation-play-state: paused; }
+    @keyframes rotateCube {
+      0% { transform: rotateX(-18deg) rotateY(0deg); }
+      50% { transform: rotateX(18deg) rotateY(180deg); }
+      100% { transform: rotateX(-18deg) rotateY(360deg); }
+    }
+    .face {
+      position: absolute;
+      width: 88px;
+      height: 88px;
+      border: 1.5px solid #00e5ff;
+      background: rgba(3, 12, 28, 0.88);
+      color: #e6f6ff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-align: center;
+      padding: 0.25rem;
+    }
+    .face small { color: #f59e0b; font-size: 0.58rem; }
+    .f1 { transform: rotateY(0deg) translateZ(44px); }
+    .f2 { transform: rotateY(180deg) translateZ(44px); }
+    .f3 { transform: rotateY(90deg) translateZ(44px); }
+    .f4 { transform: rotateY(-90deg) translateZ(44px); }
+    .f5 { transform: rotateX(90deg) translateZ(44px); }
+    .f6 { transform: rotateX(-90deg) translateZ(44px); }
+
+    /* Floating Stats Strip */
+    .floating-stats {
+      max-width: 980px;
+      margin: -3rem auto 0;
+      position: relative;
+      z-index: 10;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 0.75rem;
-      margin-bottom: 1rem;
+      padding: 1.15rem 0.5rem;
     }
-    @media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-    .kpi {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
-      padding: 0.75rem 1rem;
+    @media (max-width: 720px) { .floating-stats { grid-template-columns: repeat(2, 1fr); margin: -2rem 1rem 0; gap: 0.75rem; } }
+    .stat-col {
+      text-align: center;
+      padding: 0.35rem 0.9rem;
+      border-right: 1px solid var(--border);
     }
-    .kpi span {
-      display: block;
-      font-size: 0.78rem;
+    .stat-col:last-child { border-right: none; }
+    .stat-col strong { display: block; font-size: 1.7rem; color: var(--primary); }
+    .stat-col span { font-size: 0.74rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* Sections */
+    .section { max-width: 1160px; margin: 0 auto; padding: 3.6rem 1.4rem; }
+    .eyebrow {
       text-transform: uppercase;
-      color: var(--muted);
-      font-weight: 600;
+      letter-spacing: 0.1em;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
     }
-    .kpi strong { font-size: 1.5rem; color: var(--primary); }
+    .sec-title { font-size: clamp(1.5rem, 2.8vw, 2.15rem); margin: 0 0 0.65rem; line-height: 1.2; }
+    .sec-title em { color: var(--primary); font-style: normal; }
+    .sec-sub { color: var(--muted); max-width: 650px; margin: 0 0 1.35rem; font-size: 0.94rem; }
 
-    .pipeline {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.25rem;
+    /* Story & Bento Matrix */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 2.2rem;
+      align-items: center;
     }
-    .step-pill {
-      flex: 1 1 180px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+    @media (max-width: 860px) { .story-grid { grid-template-columns: 1fr; } }
+
+    .mini-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; margin: 1.25rem 0; }
+    .mini-card { padding: 0.9rem 1rem; transition: transform 0.25s ease; }
+    .mini-card:hover { transform: translateY(-3px); }
+    .mini-card strong { font-size: 1.15rem; color: var(--primary); display: block; }
+    .mini-card span { font-size: 0.76rem; color: var(--muted); }
+
+    .bento-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; perspective: 1000px; }
+    .bento-tile {
+      overflow: hidden;
+      min-height: 165px;
+      position: relative;
+      transition: transform 0.28s ease;
+      transform-style: preserve-3d;
+    }
+    .bento-tile:hover { transform: perspective(700px) translateY(-4px) rotateX(4deg) rotateY(-3deg); }
+    .bento-tile img { width: 100%; height: 170px; object-fit: cover; display: block; }
+    .bento-caption {
+      position: absolute;
+      inset: auto 0 0 0;
       padding: 0.5rem 0.75rem;
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 600;
+      background: linear-gradient(transparent, rgba(3, 8, 20, 0.9));
+      color: #e6f6ff;
+      font-size: 0.76rem;
+      font-weight: 700;
     }
-    .step-pill.active {
-      border-color: var(--primary);
-      background: var(--light-blue);
+    .bento-highlight {
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.25rem;
+    }
+    .bento-highlight strong { color: var(--primary); font-size: 1.02rem; margin-top: 0.45rem; }
+    .bento-highlight span { color: var(--muted); font-size: 0.78rem; margin-top: 0.25rem; }
+
+    /* 3-Column Scoring, Modules & Live Agent Trace */
+    .dash-3col {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr 1.2fr;
+      gap: 1.4rem;
+      align-items: start;
+    }
+    @media (max-width: 960px) { .dash-3col { grid-template-columns: 1fr; } }
+    .col-heading {
+      font-size: 1.05rem;
+      margin: 0 0 0.9rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--primary);
+      display: inline-block;
+      letter-spacing: 0.03em;
+    }
+    .score-card { padding: 1.6rem 1.2rem; text-align: center; }
+    .ring-wrap { position: relative; width: 132px; height: 132px; margin: 0 auto 0.95rem; }
+    .ring-wrap svg { transform: rotate(-90deg); width: 132px; height: 132px; }
+    .ring-bg { fill: none; stroke: var(--primary-light); stroke-width: 10; }
+    .ring-fg {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 10;
+      stroke-linecap: butt;
+      stroke-dasharray: 339.292;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .ring-center strong { font-size: 1.65rem; color: var(--primary); line-height: 1; }
+    .ring-center span { font-size: 0.62rem; font-weight: 800; color: var(--muted); letter-spacing: 0.08em; margin-top: 0.25rem; }
+
+    .award-stack { display: grid; gap: 0.7rem; }
+    .award-item {
+      padding: 0.85rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: transform 0.2s ease;
+    }
+    .award-item:hover { transform: translateX(4px); }
+    .award-dot {
+      width: 28px;
+      height: 28px;
+      background: var(--primary-light);
       color: var(--primary);
-    }
-
-    .page { display: none; }
-    .page.active { display: block; }
-
-    section.panel {
-      background: var(--surface);
       border: 1px solid var(--border);
-      padding: 1.5rem;
-    }
-    h2 {
-      margin-top: 0;
-      font-size: 1.15rem;
-      color: var(--primary);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.5rem;
-    }
-    h3 {
-      margin: 0 0 0.4rem;
-      font-size: 1rem;
-      color: var(--primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 0.76rem;
     }
 
-    /* Home Hero & Feature Cards */
-    .hero {
+    .notices-card { overflow: hidden; }
+    .notice-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 0.95rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .notice-row:last-child { border-bottom: none; }
+    .notice-badge {
+      width: 54px;
+      padding: 0.3rem 0.2rem;
+      background: var(--surface-soft);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.65rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      line-height: 1.25;
+    }
+    .notice-text { font-size: 0.8rem; font-weight: 600; color: var(--text); word-break: break-word; }
+
+    /* 4-Step Pipeline Timeline */
+    .timeline-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.2rem;
+      position: relative;
+      margin-top: 1.8rem;
+    }
+    .timeline-row::before {
+      content: "";
+      position: absolute;
+      top: 23px;
+      left: 12%;
+      right: 12%;
+      height: 2px;
+      background: var(--border);
+      z-index: 0;
+    }
+    @media (max-width: 720px) {
+      .timeline-row { grid-template-columns: repeat(2, 1fr); }
+      .timeline-row::before { display: none; }
+    }
+    .step-node { text-align: center; position: relative; z-index: 1; }
+    .step-circle {
+      width: 46px;
+      height: 46px;
+      margin: 0 auto 0.65rem;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      color: var(--muted);
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+    }
+    .step-node.active .step-circle {
+      background: var(--primary);
+      color: var(--btn-text);
+      border-color: var(--primary);
+      box-shadow: var(--shadow);
+      transform: scale(1.08);
+    }
+    .step-node h4 { margin: 0 0 0.2rem; font-size: 0.9rem; }
+    .step-node p { margin: 0; font-size: 0.76rem; color: var(--muted); }
+
+    /* Dual-Card Intake Scanner & OpenCV Telemetry */
+    .dual-cards {
       display: grid;
       grid-template-columns: 1.15fr 1fr;
       gap: 1.5rem;
-      align-items: center;
-      padding: 1.25rem;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--primary);
-      margin-bottom: 1.5rem;
+      align-items: start;
     }
-    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
-    .hero h2 {
-      border-bottom: none;
-      padding-bottom: 0;
-      margin-bottom: 0.5rem;
-      font-size: 1.45rem;
-    }
-    .hero p {
-      margin: 0 0 1rem;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-    .hero-diagram {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 0.75rem;
-    }
-    .hero-diagram svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-    }
-    @media (max-width: 820px) { .feature-grid { grid-template-columns: 1fr; } }
-    .feature-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--primary);
-      padding: 1rem 1.1rem;
-    }
-    .feature-card p {
-      margin: 0.35rem 0 0;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
+    @media (max-width: 860px) { .dual-cards { grid-template-columns: 1fr; } }
+    .intake-card, .telemetry-card { padding: 1.5rem; }
 
-    /* Forms */
-    label { display: block; margin-top: 0.85rem; font-weight: 600; font-size: 0.88rem; }
-    input, select, textarea, button {
+    label { display: block; margin-top: 0.8rem; font-weight: 700; font-size: 0.8rem; color: var(--muted); }
+    input, select, textarea {
       width: 100%;
-      margin-top: 0.35rem;
-      padding: 0.65rem;
+      margin-top: 0.3rem;
+      padding: 0.62rem 0.75rem;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-soft);
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-family: inherit;
     }
-    input:focus, select:focus, textarea:focus, button:focus {
+    input:focus, select:focus, textarea:focus {
       outline: 2px solid var(--primary);
-      outline-offset: 2px;
+      outline-offset: 1px;
     }
-    button[type="submit"] {
-      margin-top: 1rem;
-      background: var(--primary);
-      color: #ffffff;
-      border: 1px solid var(--primary);
+
+    .quick-locs { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.45rem; }
+    .loc-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--primary);
+      padding: 0.22rem 0.55rem;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
     }
-    button[type="submit"]:hover { background: var(--primary-hover); }
-    .btn-secondary {
-      background: var(--surface-soft);
-      color: var(--primary);
-      border: 1px solid var(--primary);
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 0.5rem;
-    }
-    .btn-secondary:hover { background: var(--light-blue); }
-
-    .report-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 1.25rem;
-      align-items: start;
-    }
-    @media (max-width: 820px) { .report-grid { grid-template-columns: 1fr; } }
+    .loc-chip:hover { background: var(--primary); color: var(--btn-text); }
 
     .cam-box {
-      margin-top: 0.65rem;
+      margin-top: 0.6rem;
       display: none;
-      background: #0f172a;
+      background: #000000;
       border: 1px solid var(--primary);
+    }
+    .scan-wrap { position: relative; overflow: hidden; }
+    .scan-wrap.scanning::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--primary);
+      box-shadow: 0 0 14px var(--primary);
+      animation: scanLaser 1.3s linear infinite;
+    }
+    @keyframes scanLaser {
+      0% { top: 0; }
+      100% { top: 100%; }
     }
     .cam-box video, .preview-thumb {
       width: 100%;
-      max-height: 240px;
+      max-height: 230px;
       object-fit: cover;
       display: block;
       border: 1px solid var(--border);
       background: var(--surface-soft);
     }
-    .cv-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 1rem;
-    }
-    .cv-box figure { margin: 0.75rem 0 0; }
-    .cv-box figcaption {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 0.35rem;
-      font-weight: 600;
-    }
 
-    /* Matches & Side-by-side visuals */
-    .card {
-      background: var(--bg);
+    /* Scrolling College Landmarks Marquee */
+    .marquee-viewport {
+      overflow: hidden;
       border: 1px solid var(--border);
-      padding: 1.1rem;
-      margin-top: 0.9rem;
+      background: var(--surface);
+      padding: 0.95rem 0;
+      box-shadow: var(--shadow);
     }
-    .badge-row {
+    .marquee-track {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-bottom: 0.5rem;
+      gap: 1rem;
+      width: max-content;
+      animation: scrollCampus 34s linear infinite;
     }
+    .marquee-viewport:hover .marquee-track { animation-play-state: paused; }
+    @keyframes scrollCampus {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .campus-card {
+      width: 260px;
+      flex-shrink: 0;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-bottom: 3px solid var(--primary);
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+    .campus-card:hover {
+      transform: perspective(700px) translateY(-5px) rotateX(4deg);
+      box-shadow: var(--shadow);
+    }
+    .campus-card img { width: 100%; height: 126px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+    .campus-card-body { padding: 0.65rem 0.8rem; }
+    .campus-card-body strong { display: block; color: var(--primary); font-size: 0.88rem; }
+    .campus-card-body span { font-size: 0.75rem; color: var(--muted); }
+
+    /* Matches & Side-by-Side Visual Verification */
+    .match-card { padding: 1.25rem; margin-bottom: 1rem; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.55rem; }
     .badge {
-      display: inline-block;
-      padding: 0.2rem 0.55rem;
-      font-size: 0.78rem;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      background: var(--light-blue);
+      background: var(--primary-light);
       color: var(--primary);
-      border: 1px solid var(--primary);
+      border: 1px solid var(--border);
     }
     .badge.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+    .badge.warn { background: rgba(245, 158, 11, 0.16); color: var(--accent); border-color: var(--accent); }
+
     .visual-pair {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 0.85rem;
+      gap: 0.9rem;
       margin: 0.85rem 0;
     }
     @media (max-width: 640px) { .visual-pair { grid-template-columns: 1fr; } }
     .visual-pair figure {
       margin: 0;
-      background: var(--surface);
+      background: var(--surface-soft);
       border: 1px solid var(--border);
-      padding: 0.5rem;
+      padding: 0.55rem;
     }
-    .visual-pair figcaption {
-      margin-top: 0.4rem;
-      font-size: 0.8rem;
-      color: var(--muted);
-      font-weight: 600;
+    .visual-pair figcaption { margin-top: 0.4rem; font-size: 0.76rem; font-weight: 700; color: var(--muted); }
+
+    .pickup-pass {
+      margin-top: 0.85rem;
+      padding: 0.85rem 1rem;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok);
+      color: var(--ok);
+      font-weight: 700;
+      font-size: 0.92rem;
     }
 
-    .log-list { list-style: none; padding: 0; margin: 0; font-size: 0.88rem; color: var(--text); }
-    .log-list li { padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
-    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.9rem; }
-    th, td { border: 1px solid var(--border); padding: 0.55rem 0.75rem; text-align: left; }
-    th { background: var(--surface-soft); color: var(--primary); }
-    .status-msg { margin-top: 0.75rem; font-weight: 600; color: var(--ok); font-size: 0.92rem; }
+    /* Registry & Help Desks */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.3fr 0.95fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+    @media (max-width: 920px) { .contact-grid { grid-template-columns: 1fr; } }
+    .info-card { padding: 0.9rem 1rem; margin-bottom: 0.75rem; }
+    .info-card strong { display: block; font-size: 0.86rem; color: var(--primary); }
+    .info-card span { font-size: 0.78rem; color: var(--muted); }
+
+    .registry-card { padding: 1.2rem; overflow-x: auto; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; align-items: center; }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+      padding: 0.25rem 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--primary); color: var(--btn-text); border-color: var(--primary); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { padding: 0.52rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--primary); font-weight: 700; }
+
+    .status-msg { margin-top: 0.65rem; font-size: 0.86rem; font-weight: 700; color: var(--ok); }
     .status-msg.err { color: var(--err); background: var(--err-bg); padding: 0.5rem 0.75rem; border: 1px solid var(--err); }
-    .muted-note { color: var(--muted); font-size: 0.88rem; margin: 0.25rem 0 0; }
+
+    /* Login Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 18, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: 100%; max-width: 420px; padding: 1.4rem; }
+
+    /* Scroll Reveal 3D */
+    .reveal-3d {
+      opacity: 0;
+      transform: perspective(900px) translateY(18px) rotateX(-4deg);
+      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-3d.is-visible { opacity: 1; transform: perspective(900px) translateY(0) rotateX(0deg); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal-3d { opacity: 1; transform: none; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div>
-      <h1>Lost &amp; Found Detective</h1>
-      <p>Campus Recovery Portal &mdash; OpenCV Canny Fingerprinting &amp; Gemini 3.5 Flash Lite Verification</p>
-    </div>
-    <div class="header-actions">
-      <button type="button" class="btn-primary" id="demoBtn" aria-label="Load sample campus lost and found demo">
-        1-Click Campus Demo
-      </button>
+  <!-- Sticky HUD Navbar -->
+  <header class="navbar">
+    <a href="#home" class="brand">
+      <span class="reactor-mini" aria-hidden="true"></span>
+      <span>J.A.R.V.I.S. <span style="color:var(--primary);">// L&amp;F</span></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary HUD navigation">
+      <a href="#home" class="nav-link">HUD</a>
+      <a href="#vision" class="nav-link">Vision Engine</a>
+      <a href="#scoring" class="nav-link">Scoring</a>
+      <a href="#intake-section" class="nav-link">Intake</a>
+      <a href="#hotspots" class="nav-link">Colleges</a>
+      <a href="#matches-section" class="nav-link">Matches (<span id="navMatchCount">0</span>)</a>
+      <a href="#registry-section" class="nav-link">Registry</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="theme-switch" role="group" aria-label="Theme switcher">
+        <button type="button" class="theme-btn active" data-theme-set="jarvis">JARVIS</button>
+        <button type="button" class="theme-btn" data-theme-set="academy">Academy</button>
+        <button type="button" class="theme-btn" data-theme-set="classic">Classic</button>
+      </div>
+      <span class="pill-status" id="userPill">
+        <span class="pill-dot" aria-hidden="true"></span>
+        <span id="userLabel">GUEST</span>
+      </span>
+      <button type="button" class="btn btn-ghost" id="authBtn">Login</button>
+      <button type="button" class="btn btn-primary" id="demoBtn">1-Click Vision Demo</button>
     </div>
   </header>
 
-  <nav class="topnav" role="tablist" aria-label="Main navigation pages">
-    <button type="button" class="nav-tab" id="tab-home" role="tab" aria-selected="true" aria-controls="page-home" data-page="page-home">
-      1. Home
-    </button>
-    <button type="button" class="nav-tab" id="tab-report" role="tab" aria-selected="false" aria-controls="page-report" data-page="page-report">
-      2. Report Item
-    </button>
-    <button type="button" class="nav-tab" id="tab-matches" role="tab" aria-selected="false" aria-controls="page-matches" data-page="page-matches">
-      3. Matches &amp; Verify (<span id="tabMatchCount">0</span>)
-    </button>
-    <button type="button" class="nav-tab" id="tab-trace" role="tab" aria-selected="false" aria-controls="page-trace" data-page="page-trace">
-      4. Agent Trace &amp; Registry
-    </button>
-  </nav>
-
-  <main class="container">
-    <section class="kpi-grid" aria-label="Campus recovery statistics">
-      <div class="kpi"><span>Lost Reports</span><strong id="statLost">0</strong></div>
-      <div class="kpi"><span>Found Reports</span><strong id="statFound">0</strong></div>
-      <div class="kpi"><span>AI Matches</span><strong id="statMatches">0</strong></div>
-      <div class="kpi"><span>Recovered</span><strong id="statRecovered">0</strong></div>
-    </section>
-
-    <div class="pipeline" aria-label="Agent pipeline stages">
-      <div class="step-pill active" id="pipe1">1. OpenCV + Vision Intake</div>
-      <div class="step-pill" id="pipe2">2. Spatio-Temporal Matcher</div>
-      <div class="step-pill" id="pipe3">3. Blind Ownership Quiz</div>
-      <div class="step-pill" id="pipe4">4. Recovery Handoff</div>
+  <!-- Live Telemetry Ticker -->
+  <div class="ticker-bar mono" aria-label="System telemetry ticker">
+    <div class="ticker-track">
+      &nbsp;[SYS: ONLINE] &bull; OPENCV CANNY EDGE + 16x16 HSV HISTOGRAM ACTIVE &bull; GEMINI 3.5 FLASH LITE MULTIMODAL VERIFIER &bull; BLIND 45x45 BLUR LOCK ENGAGED &bull; PW- PICKUP PROTOCOL READY &nbsp;&nbsp;|&nbsp;&nbsp; [SYS: ONLINE] &bull; OPENCV CANNY EDGE + 16x16 HSV HISTOGRAM ACTIVE &bull; GEMINI 3.5 FLASH LITE MULTIMODAL VERIFIER &bull; BLIND 45x45 BLUR LOCK ENGAGED &bull; PW- PICKUP PROTOCOL READY
     </div>
+  </div>
 
-    <!-- PAGE 1: HOME -->
-    <section id="page-home" class="panel page active" role="tabpanel" aria-labelledby="tab-home">
-      <div class="hero">
-        <div>
-          <h2>Recover Campus Items Without Leaking Private Details</h2>
-          <p>
-            Lost &amp; Found Detective pairs zero-token OpenCV visual fingerprinting (HSV color histograms,
-            Laplacian sharpness, and Canny edge maps) with Gemini 3.5 Flash Lite agents to match lost items
-            and verify rightful owners before unlocking found photos or issuing a pickup code.
-          </p>
-          <div class="hero-actions">
-            <button type="button" class="btn-primary" id="heroReportBtn">Report Lost or Found Item</button>
-            <button type="button" class="btn-outline" id="heroMatchesBtn">Inspect Active Matches</button>
-          </div>
+  <!-- Hero HUD -->
+  <section id="home" class="hero-banner">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow mono">// AUTONOMOUS CAMPUS RECOVERY MATRIX</div>
+        <h1 class="hero-title">
+          J.A.R.V.I.S. <span class="accent">Lost &amp; Found Intelligence</span>
+        </h1>
+        <p class="hero-sub">
+          Full-stack visual recognition combining zero-token OpenCV fingerprinting (Canny silhouettes,
+          HSV color correlation, Laplacian focus scoring) with Gemini 3.5 Flash Lite blind ownership verification.
+        </p>
+        <div class="hero-btns">
+          <a href="#intake-section" class="btn btn-primary">Launch Intake Scan &rarr;</a>
+          <button type="button" class="btn btn-ghost" id="heroDemoBtn" style="color:#e6f6ff; border-color:rgba(0,229,255,0.45);">
+            Run 1-Click Vision Demo
+          </button>
         </div>
-        <div class="hero-diagram">
-          <svg viewBox="0 0 420 220" role="img" aria-label="Diagram of 4-step OpenCV and Gemini recovery pipeline">
-            <rect x="4" y="4" width="412" height="212" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
-            <rect x="20" y="24" width="170" height="72" fill="#eaf2fc" stroke="#0b4f9c" stroke-width="1.5" />
-            <text x="105" y="52" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#0b4f9c">1. OpenCV Intake</text>
-            <text x="105" y="72" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#475569">Canny Edge + HSV + Blur</text>
-
-            <line x1="190" y1="60" x2="226" y2="60" stroke="#0b4f9c" stroke-width="2" />
-            <polygon points="226,55 236,60 226,65" fill="#0b4f9c" />
-
-            <rect x="236" y="24" width="164" height="72" fill="#eaf2fc" stroke="#0b4f9c" stroke-width="1.5" />
-            <text x="318" y="52" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#0b4f9c">2. Gemini Matcher</text>
-            <text x="318" y="72" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#475569">Location, Time &amp; Clues</text>
-
-            <line x1="318" y1="96" x2="318" y2="122" stroke="#0b4f9c" stroke-width="2" />
-            <polygon points="313,122 318,132 323,122" fill="#0b4f9c" />
-
-            <rect x="236" y="132" width="164" height="68" fill="#dbeafe" stroke="#0b4f9c" stroke-width="1.5" />
-            <text x="318" y="159" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#0b4f9c">3. Blind Quiz</text>
-            <text x="318" y="178" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#475569">Photo Locked Until Pass</text>
-
-            <line x1="236" y1="166" x2="200" y2="166" stroke="#15803d" stroke-width="2" />
-            <polygon points="200,161 190,166 200,171" fill="#15803d" />
-
-            <rect x="20" y="132" width="170" height="68" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" />
-            <text x="105" y="159" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#15803d">4. Verified Pickup</text>
-            <text x="105" y="178" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#15803d">Clear Photo + PW- Code</text>
-          </svg>
+        <div class="hud-clock-bar mono">
+          <span>CORE: <strong>ONLINE</strong></span>
+          <span>MODEL: <strong>GEMINI-3.5-FLASH-LITE</strong></span>
+          <span>TIME: <strong id="liveClock">00:00:00</strong></span>
         </div>
       </div>
 
-      <div class="feature-grid" aria-label="Core platform capabilities">
-        <article class="feature-card">
-          <h3>OpenCV Canny &amp; Sharpness</h3>
-          <p>Extracts HSV color histograms, Laplacian sharpness scores, Gaussian-blurred previews, and Canny edge maps locally at zero token cost.</p>
-        </article>
-        <article class="feature-card">
-          <h3>Gemini 3.5 Flash Lite Agents</h3>
-          <p>Separates public clues from secret ownership clues, scores candidate matches across campus locations, and grades claimant answers.</p>
-        </article>
-        <article class="feature-card">
-          <h3>Blind Photo Protection</h3>
-          <p>Found item photos stay blurred next to their Canny edge silhouette until verification succeeds, unlocking the clear image and a PW- pickup code.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- PAGE 2: REPORT ITEM -->
-    <section id="page-report" class="panel page" role="tabpanel" aria-labelledby="tab-report">
-      <h2 id="report-heading">Report Lost or Found Item</h2>
-      <div class="report-grid">
-        <div>
-          <form id="reportForm">
-            <label for="reportType">Report Type</label>
-            <select id="reportType" name="report_type" required>
-              <option value="lost">I Lost Something</option>
-              <option value="found">I Found Something</option>
-            </select>
-
-            <label for="description">Item Description (color, brand, unique marks)</label>
-            <textarea id="description" name="description" rows="3" minlength="3" maxlength="500" required
-              placeholder="e.g., Blue water bottle with white cap and NASA sticker"></textarea>
-
-            <label for="location">Campus Location</label>
-            <input id="location" name="location" type="text" minlength="2" maxlength="120" required
-              placeholder="e.g., Hall 15, Cafeteria, Main Library" />
-
-            <label for="eventTime">Date &amp; Time</label>
-            <input id="eventTime" name="event_time" type="datetime-local" required />
-
-            <label for="image">Upload Photo or Capture Live</label>
-            <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" />
-
-            <button type="button" class="btn-secondary" id="openCamBtn">Open Live Camera</button>
-            <div class="cam-box" id="camBox">
-              <video id="camVideo" autoplay playsinline muted></video>
-              <button type="button" id="snapBtn" class="btn-primary" style="width:100%;">Capture Snapshot</button>
+      <div class="holo-stage">
+        <div class="holo-panel tilt-card">
+          <div class="holo-flex">
+            <div class="reactor-svg-wrap" aria-hidden="true">
+              <svg viewBox="0 0 128 128">
+                <circle cx="64" cy="64" r="58" fill="none" stroke="rgba(0,229,255,0.25)" stroke-width="2" />
+                <circle class="spin-cw" cx="64" cy="64" r="50" fill="none" stroke="#00e5ff" stroke-width="2.5" stroke-dasharray="18 10 6 10" />
+                <circle class="spin-ccw" cx="64" cy="64" r="38" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="12 8" />
+                <circle cx="64" cy="64" r="24" fill="rgba(0,229,255,0.16)" stroke="#00e5ff" stroke-width="2" />
+                <text x="64" y="68" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#e6f6ff">HUD</text>
+              </svg>
             </div>
-            <img id="capturedPreview" class="preview-thumb" alt="Selected or captured item preview" style="display:none; margin-top:0.65rem;" />
+            <div class="cube-box" title="Hover to pause 3D pipeline cube">
+              <div class="cube">
+                <div class="face f1">OPENCV<small>Canny+HSV</small></div>
+                <div class="face f2">GEMINI 3.5<small>Flash Lite</small></div>
+                <div class="face f3">HSV 100%<small>Visual Sim</small></div>
+                <div class="face f4">BLUR LOCK<small>45x45px</small></div>
+                <div class="face f5">PW-CODE<small>Help Desk</small></div>
+                <div class="face f6">SHARPNESS<small>Laplacian</small></div>
+              </div>
+            </div>
+          </div>
+          <div class="mono" style="margin-top:0.85rem; padding-top:0.7rem; border-top:1px solid rgba(0,229,255,0.2); font-size:0.72rem; color:#8ab4d6;">
+            [HOLOGRAM] Move cursor to tilt 3D HUD &bull; Click 1-Click Vision Demo to upload sample bottle photos and test end-to-end.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-            <button type="submit">Run Detective Agents</button>
-          </form>
-          <div id="formStatus" class="status-msg" role="status" aria-live="polite"></div>
+  <!-- Overlapping Floating HUD Stats -->
+  <div class="floating-stats hud-frame" aria-label="Live telemetry statistics">
+    <div class="stat-col"><strong id="statLost">0</strong><span>Lost Reports</span></div>
+    <div class="stat-col"><strong id="statFound">0</strong><span>Found Reports</span></div>
+    <div class="stat-col"><strong id="statMatches">0</strong><span>AI Matches</span></div>
+    <div class="stat-col"><strong id="statRecovered">0</strong><span>Verified Pickups</span></div>
+  </div>
+
+  <!-- VISION ENGINE & 2x2 BENTO MATRIX -->
+  <section id="vision" class="section reveal-3d">
+    <div class="story-grid">
+      <div>
+        <div class="eyebrow mono">// IMAGE RECOGNITION PIPELINE</div>
+        <h2 class="sec-title">Dual-Layer <em>OpenCV + Gemini</em> Recognition</h2>
+        <p class="sec-sub">
+          Uploaded photos are resized to 256&times;256 locally. OpenCV extracts color histograms, structural Canny edges,
+          and Laplacian sharpness at zero token cost before Gemini 3.5 Flash Lite generates blind verification questions.
+        </p>
+
+        <div class="mini-stats">
+          <div class="mini-card hud-frame"><strong>16&times;16 HSV</strong><span>Color Histogram Similarity (cv_sim)</span></div>
+          <div class="mini-card hud-frame"><strong>Canny 70/160</strong><span>Zero-PII Edge Silhouette</span></div>
+          <div class="mini-card hud-frame"><strong>Laplacian</strong><span>Focus &amp; Clarity Variance</span></div>
+          <div class="mini-card hud-frame"><strong>45&times;45 Blur</strong><span>Locked Photo Until Verified</span></div>
+        </div>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-tile hud-frame tilt-card">
+          <img id="bentoCampusImg" alt="Hall 15 campus landmark" />
+          <div class="bento-caption">Hall 15 Intake Zone</div>
+        </div>
+        <div class="bento-tile hud-frame tilt-card">
+          <img id="bentoLabImg" alt="Science Quad AI laboratory" />
+          <div class="bento-caption">OpenCV + Gemini Core</div>
+        </div>
+        <div class="bento-tile hud-frame tilt-card">
+          <img id="bentoDeskImg" alt="Main Library help desk" />
+          <div class="bento-caption">Main Library Pickup Desk</div>
+        </div>
+        <div class="bento-tile hud-frame bento-highlight tilt-card">
+          <div class="mono" style="font-size:1.35rem; color:var(--primary);">[98%+]</div>
+          <strong>Zero-Leak Ranked</strong>
+          <span>Found photos remain blurred beside their Canny edge map until verification passes.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-COLUMN SCORING RING, MODULES & LIVE AGENT TRACE -->
+  <section id="scoring" class="section reveal-3d" style="padding-top:1rem;">
+    <div class="dash-3col">
+      <div>
+        <h3 class="col-heading mono">MATCH SCORING</h3>
+        <div class="score-card hud-frame tilt-card">
+          <div class="ring-wrap">
+            <svg viewBox="0 0 132 132">
+              <circle class="ring-bg" cx="66" cy="66" r="54"></circle>
+              <circle class="ring-fg" id="scoreRing" cx="66" cy="66" r="54"></circle>
+            </svg>
+            <div class="ring-center">
+              <strong id="ringPct">100%</strong>
+              <span>CONFIDENCE</span>
+            </div>
+          </div>
+          <strong style="display:block; font-size:0.92rem;">OpenCV + Gemini Score</strong>
+          <p class="sec-sub" id="scoreMeta" style="margin:0.3rem auto 0; font-size:0.78rem;">
+            Ready for Lost &amp; Found visual comparison.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="col-heading mono">VISION SUBSYSTEMS</h3>
+        <div class="award-stack">
+          <div class="award-item hud-frame"><span class="award-dot mono">01</span><span>OpenCV 16&times;16 HSV Color Correlation</span></div>
+          <div class="award-item hud-frame"><span class="award-dot mono">02</span><span>Canny Edge Detection (70 / 160)</span></div>
+          <div class="award-item hud-frame"><span class="award-dot mono">03</span><span>Gemini 3.5 Flash Lite Clue Extraction</span></div>
+          <div class="award-item hud-frame"><span class="award-dot mono">04</span><span>45&times;45 Gaussian Blur Blind Lock</span></div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="col-heading mono">AGENT TRACE STREAM</h3>
+        <div class="notices-card hud-frame" id="liveNotices">
+          <div class="notice-row">
+            <div class="notice-badge mono">IDLE</div>
+            <div class="notice-text">Awaiting report intake or 1-Click Vision Demo...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-STEP TIMELINE -->
+  <section class="section reveal-3d" style="padding-top:1rem;">
+    <div style="text-align:center;">
+      <div class="eyebrow mono">// END-TO-END PROTOCOL</div>
+      <h2 class="sec-title">4-Stage Recovery Sequence</h2>
+    </div>
+    <div class="timeline-row">
+      <div class="step-node active" id="pipe1"><div class="step-circle mono">01</div><h4>OpenCV Intake</h4><p>HSV, Canny edges &amp; sharpness</p></div>
+      <div class="step-node" id="pipe2"><div class="step-circle mono">02</div><h4>Gemini Matcher</h4><p>Location, time &amp; visual score</p></div>
+      <div class="step-node" id="pipe3"><div class="step-circle mono">03</div><h4>Blind Quiz</h4><p>Secret-clue ownership check</p></div>
+      <div class="step-node" id="pipe4"><div class="step-circle mono">04</div><h4>Pickup Code</h4><p>Clear photo + PW-XXXX pass</p></div>
+    </div>
+  </section>
+
+  <!-- DUAL-CARD INTAKE SCANNER & OPENCV TELEMETRY -->
+  <section id="intake-section" class="section reveal-3d">
+    <div class="dual-cards">
+      <div class="intake-card hud-frame">
+        <h2 style="margin:0 0 0.25rem; font-size:1.3rem;">Intake &amp; Vision Scanner</h2>
+        <p style="margin:0 0 0.85rem; font-size:0.82rem; color:var(--muted);">
+          Upload an item photo or capture live via camera to extract Canny edges, sharpness, and AI clues.
+        </p>
+
+        <form id="reportForm">
+          <label for="reportType">Report Type</label>
+          <select id="reportType" name="report_type" required>
+            <option value="lost">Lost Item Report</option>
+            <option value="found">Found Item Report</option>
+          </select>
+
+          <label for="description">Item Description (color, brand, unique marks)</label>
+          <textarea id="description" name="description" rows="2" minlength="3" maxlength="500" required
+            placeholder="e.g., Blue water bottle with white cap and NASA sticker"></textarea>
+
+          <label for="location">Campus Location</label>
+          <input id="location" name="location" type="text" minlength="2" maxlength="120" required
+            placeholder="e.g., Hall 15, Main Library" />
+          <div class="quick-locs">
+            <button type="button" class="loc-chip" data-loc="Hall 15">Hall 15</button>
+            <button type="button" class="loc-chip" data-loc="Main Library">Main Library</button>
+            <button type="button" class="loc-chip" data-loc="Student Union">Student Union</button>
+            <button type="button" class="loc-chip" data-loc="Science Quad">Science Quad</button>
+          </div>
+
+          <label for="eventTime">Date &amp; Time</label>
+          <input id="eventTime" name="event_time" type="datetime-local" required />
+
+          <label for="image">Upload Photo or Capture Live</label>
+          <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" />
+          <button type="button" class="btn btn-ghost" id="openCamBtn" style="width:100%; margin-top:0.5rem;">Open Live Camera</button>
+          <div class="cam-box" id="camBox">
+            <video id="camVideo" autoplay playsinline muted></video>
+            <button type="button" id="snapBtn" class="btn btn-primary" style="width:100%;">Capture Snapshot</button>
+          </div>
+
+          <div class="scan-wrap" id="scanWrap" style="margin-top:0.6rem;">
+            <img id="capturedPreview" class="preview-thumb" alt="Selected or captured preview" style="display:none;" />
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1rem;">Run J.A.R.V.I.S. Analysis &rarr;</button>
+        </form>
+        <div id="formStatus" class="status-msg" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="telemetry-card hud-frame">
+        <h2 style="margin:0 0 0.25rem; font-size:1.3rem;">OpenCV Telemetry Readout</h2>
+        <p id="cvTelemetryNote" style="margin:0 0 0.9rem; font-size:0.82rem; color:var(--muted);">
+          Submit a photo to view its OpenCV Canny Edge Silhouette and Laplacian Sharpness score.
+        </p>
+
+        <div id="cvBadges" style="display:none; margin-bottom:0.75rem;">
+          <span class="badge mono" id="cvSharpnessBadge">SHARPNESS: 0</span>
         </div>
 
-        <aside class="cv-box" aria-label="OpenCV edge map preview panel">
-          <h3>OpenCV Visual Telemetry</h3>
-          <p class="muted-note" id="cvTelemetryNote">
-            Upload or capture a photo and submit the report to inspect its OpenCV Canny edge map and Laplacian sharpness score.
+        <figure id="edgePreviewFigure" style="display:none; margin:0 0 1rem;">
+          <img id="edgePreviewImg" class="preview-thumb" alt="OpenCV Canny edge map" />
+          <figcaption class="mono" style="font-size:0.74rem; margin-top:0.35rem; color:var(--muted);">
+            CANNY EDGE SILHOUETTE (ZERO-PII)
+          </figcaption>
+        </figure>
+
+        <div style="border-top:1px solid var(--border); padding-top:0.9rem; margin-top:0.9rem;">
+          <div class="eyebrow mono">// CAMPUS SESSION</div>
+          <p id="sideUserNote" style="margin:0 0 0.75rem; font-size:0.8rem; color:var(--muted);">
+            Active Session: Guest. Sign in to attach your Campus ID.
           </p>
-          <div class="badge-row" id="cvBadges" style="margin-top:0.6rem; display:none;">
-            <span class="badge" id="cvSharpnessBadge">Sharpness: 0</span>
-          </div>
-          <figure id="edgePreviewFigure" style="display:none;">
-            <img id="edgePreviewImg" class="preview-thumb" alt="OpenCV Canny edge detection map" />
-            <figcaption>OpenCV Canny Edge Map (structural silhouette)</figcaption>
-          </figure>
-        </aside>
+          <button type="button" class="btn btn-ghost" id="sideLoginBtn" style="width:100%;">Open Campus Login</button>
+        </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- PAGE 3: MATCHES & VERIFICATION -->
-    <section id="page-matches" class="panel page" role="tabpanel" aria-labelledby="tab-matches">
-      <h2 id="matches-heading">Matches &amp; Blind Ownership Verification</h2>
-      <div id="matchesList" aria-live="polite">
-        <p class="muted-note">No matches yet. Submit a Lost &amp; Found report or click 1-Click Campus Demo.</p>
+  <!-- SCROLLING COLLEGE LANDMARKS -->
+  <section id="hotspots" class="section reveal-3d" style="padding-top:0.5rem;">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0.5rem; margin-bottom:0.9rem;">
+      <div>
+        <div class="eyebrow mono">// CAMPUS SECTORS</div>
+        <h2 class="sec-title" style="margin-bottom:0;">Scrolling College Landmarks</h2>
       </div>
-    </section>
+      <span style="font-size:0.8rem; color:var(--muted);">Hover to pause &bull; Click any sector to pre-fill Intake location</span>
+    </div>
+    <div class="marquee-viewport">
+      <div class="marquee-track" id="campusMarquee"></div>
+    </div>
+  </section>
 
-    <!-- PAGE 4: AGENT TRACE & REGISTRY -->
-    <section id="page-trace" class="panel page" role="tabpanel" aria-labelledby="tab-trace">
-      <h2 id="trace-heading">Live Multi-Agent Activity Trace</h2>
-      <ul id="agentLogs" class="log-list" aria-live="polite"></ul>
+  <!-- ACTIVE MATCHES & BLIND VERIFICATION -->
+  <section id="matches-section" class="section reveal-3d" style="padding-top:0.5rem;">
+    <div class="eyebrow mono">// BLIND OWNERSHIP PROTOCOL</div>
+    <h2 class="sec-title">Active Matches &amp; Verification</h2>
+    <div id="matchesList" aria-live="polite">
+      <p style="color:var(--muted); font-size:0.9rem;">No matches yet. Submit Lost &amp; Found reports or click <strong>1-Click Vision Demo</strong>.</p>
+    </div>
+  </section>
 
-      <h2 style="margin-top: 1.5rem;">Public Campus Item Registry</h2>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">ID</th>
-            <th scope="col">Type</th>
-            <th scope="col">Location</th>
-            <th scope="col">Public Clues</th>
-            <th scope="col">Status</th>
-          </tr>
-        </thead>
-        <tbody id="registryBody"></tbody>
-      </table>
-    </section>
-  </main>
+  <!-- CAMPUS HELP DESKS & FILTERABLE REGISTRY -->
+  <section id="registry-section" class="section reveal-3d" style="padding-top:0.5rem;">
+    <div class="eyebrow mono">// CAMPUS LOGISTICS</div>
+    <h2 class="sec-title">Help Desks &amp; Public Item Registry</h2>
+
+    <div class="contact-grid">
+      <div>
+        <div class="info-card hud-frame">
+          <strong>Hall 15 Help Desk</strong>
+          <span>Engineering Block A &bull; 08:00 &ndash; 20:00</span>
+        </div>
+        <div class="info-card hud-frame">
+          <strong>Main Library Desk</strong>
+          <span>Ground Floor Atrium &amp; Locker Wing</span>
+        </div>
+        <div class="info-card hud-frame">
+          <strong>Security Dispatch</strong>
+          <span>lostfound@campus.edu &bull; Ext. 4410</span>
+        </div>
+      </div>
+
+      <div class="registry-card hud-frame">
+        <div class="filter-bar">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="lost">Lost</button>
+          <button type="button" class="filter-btn" data-filter="found">Found</button>
+          <button type="button" class="filter-btn" data-filter="recovered">Recovered</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Type</th>
+              <th>Location</th>
+              <th>Public Clues</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="registryBody"></tbody>
+        </table>
+      </div>
+
+      <div class="hud-frame" style="overflow:hidden;">
+        <img id="campusMapImg" alt="Campus pickup desk locator map" style="width:100%; height:265px; object-fit:cover; display:block;" />
+      </div>
+    </div>
+  </section>
+
+  <!-- CAMPUS LOGIN MODAL -->
+  <div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal-card hud-frame">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:0.5rem; margin-bottom:0.75rem;">
+        <h3 id="loginTitle" style="margin:0; font-size:1.15rem; color:var(--primary);">Campus Identity Sign In</h3>
+        <button type="button" class="btn btn-ghost" id="closeModalBtn" style="padding:0.2rem 0.55rem;" aria-label="Close">&times;</button>
+      </div>
+      <form id="loginForm">
+        <label for="loginName">Full Name</label>
+        <input id="loginName" type="text" required placeholder="e.g., Azam Khan" />
+
+        <label for="loginCampusId">Campus Email / ID</label>
+        <input id="loginCampusId" type="text" required placeholder="e.g., azam@campus.edu" />
+
+        <label for="loginRole">Clearance Role</label>
+        <select id="loginRole">
+          <option value="Student">Student</option>
+          <option value="Faculty">Faculty</option>
+          <option value="Help Desk Staff">Help Desk Staff</option>
+        </select>
+
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1rem;">Authenticate Session</button>
+        <button type="button" class="btn btn-ghost" id="demoLoginBtn" style="width:100%; margin-top:0.5rem;">1-Click Demo Student Login</button>
+        <button type="button" class="btn btn-ghost" id="logoutBtn" style="width:100%; margin-top:0.5rem; display:none;">Sign Out</button>
+      </form>
+    </div>
+  </div>
 
   <script>
     let capturedBlob = null;
     let camStream = null;
+    let currentFilter = "all";
+    let lastState = null;
 
-    function switchPage(pageId) {
-      document.querySelectorAll(".page").forEach((p) => p.classList.toggle("active", p.id === pageId));
-      document.querySelectorAll(".nav-tab").forEach((t) => {
-        t.setAttribute("aria-selected", t.dataset.page === pageId ? "true" : "false");
+    /* ---- Live Clock ---- */
+    function updateClock() {
+      document.getElementById("liveClock").textContent = new Date().toTimeString().slice(0, 8);
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    /* ---- Theme Switcher ---- */
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("lf_theme", theme);
+      document.querySelectorAll(".theme-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.themeSet === theme);
       });
     }
+    document.querySelectorAll(".theme-btn").forEach((b) => {
+      b.addEventListener("click", () => applyTheme(b.dataset.themeSet));
+    });
+    applyTheme(localStorage.getItem("lf_theme") || "jarvis");
 
-    document.querySelectorAll(".nav-tab").forEach((tab) => {
-      tab.addEventListener("click", () => switchPage(tab.dataset.page));
+    /* ---- Campus Login ---- */
+    const loginModal = document.getElementById("loginModal");
+    function renderAuth() {
+      let user = null;
+      try { user = JSON.parse(localStorage.getItem("lf_user") || "null"); } catch { user = null; }
+      const label = document.getElementById("userLabel");
+      const authBtn = document.getElementById("authBtn");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const sideNote = document.getElementById("sideUserNote");
+      if (user && user.name) {
+        label.textContent = `${user.name.toUpperCase()} // ${user.role.toUpperCase()}`;
+        authBtn.textContent = "Account";
+        logoutBtn.style.display = "inline-flex";
+        sideNote.textContent = `Authenticated: ${user.name} (${user.id}) • ${user.role}`;
+      } else {
+        label.textContent = "GUEST";
+        authBtn.textContent = "Login";
+        logoutBtn.style.display = "none";
+        sideNote.textContent = "Active Session: Guest. Sign in to attach your Campus ID.";
+      }
+    }
+    function openLogin() {
+      loginModal.classList.add("open");
+      document.getElementById("loginName").focus();
+    }
+    function closeLogin() { loginModal.classList.remove("open"); }
+    document.getElementById("authBtn").addEventListener("click", openLogin);
+    document.getElementById("sideLoginBtn").addEventListener("click", openLogin);
+    document.getElementById("closeModalBtn").addEventListener("click", closeLogin);
+    loginModal.addEventListener("click", (e) => { if (e.target === loginModal) closeLogin(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLogin(); });
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      localStorage.setItem("lf_user", JSON.stringify({
+        name: document.getElementById("loginName").value.trim(),
+        id: document.getElementById("loginCampusId").value.trim(),
+        role: document.getElementById("loginRole").value,
+      }));
+      renderAuth();
+      closeLogin();
+    });
+    document.getElementById("demoLoginBtn").addEventListener("click", () => {
+      localStorage.setItem("lf_user", JSON.stringify({ name: "Azam Student", id: "CS2026-041", role: "Student" }));
+      renderAuth();
+      closeLogin();
+    });
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("lf_user");
+      renderAuth();
+      closeLogin();
+    });
+    renderAuth();
+
+    /* ---- Campus Illustrated SVG Scenes ---- */
+    const CAMPUS_SPOTS = [
+      { name: "Hall 15", sub: "Engineering Annex & Front Desk", sky1: "#071836", sky2: "#0d2854", bldg: "#143c73", acc: "#00e5ff", shape: "clock" },
+      { name: "Main Library", sub: "24/7 Atrium & Study Lockers", sky1: "#081c38", sky2: "#10325e", bldg: "#1b497d", acc: "#38bdf8", shape: "pillars" },
+      { name: "Student Union", sub: "Cafeteria & Courtyard Seating", sky1: "#121a36", sky2: "#1e2c54", bldg: "#2a3c70", acc: "#f59e0b", shape: "arch" },
+      { name: "Science Quad", sub: "AI Lab & Robotics Wing", sky1: "#091b34", sky2: "#113059", bldg: "#1d4675", acc: "#10b981", shape: "dome" },
+      { name: "Athletic Center", sub: "Gym Lobby & Equipment Desk", sky1: "#081a30", sky2: "#102e52", bldg: "#163e6c", acc: "#00e5ff", shape: "pavilion" }
+    ];
+
+    function campusSvgDataUri(spot) {
+      let detail = "";
+      if (spot.shape === "clock") {
+        detail = `<rect x="115" y="18" width="40" height="82" fill="${spot.bldg}" stroke="${spot.acc}" stroke-width="1"/><circle cx="135" cy="36" r="10" fill="#030814" stroke="${spot.acc}" stroke-width="1.5"/><line x1="135" y1="36" x2="135" y2="29" stroke="${spot.acc}" stroke-width="2"/><line x1="135" y1="36" x2="141" y2="38" stroke="${spot.acc}" stroke-width="2"/><rect x="40" y="54" width="190" height="46" fill="${spot.bldg}" stroke="${spot.acc}" stroke-width="1" opacity="0.92"/>`;
+      } else if (spot.shape === "pillars") {
+        detail = `<polygon points="35,48 135,20 235,48" fill="${spot.bldg}" stroke="${spot.acc}" stroke-width="1"/><rect x="45" y="48" width="180" height="52" fill="${spot.bldg}" stroke="${spot.acc}" stroke-width="1"/><rect x="64" y="54" width="10" height="46" fill="${spot.acc}" opacity="0.8"/><rect x="102" y="54" width="10" height="46" fill="${spot.acc}" opacity="0.8"/><rect x="140" y="54" width="10" height="46" fill="${spot.acc}" opacity="0.8"/><rect x="178" y="54" width="10" height="46" fill="${spot.acc}" opacity="0.8"/>`;
+      } else if (spot.shape === "arch") {
+        detail = `<rect x="35" y="42" width="200" height="58" fill="${spot.bldg}" stroke="${spot.acc}" stroke-width="1"/><rect x="112" y="60" width="46" height="40" fill="${spot.acc}" opacity="0.85"/><rect x="52" y="56" width="38" height="22" fill="${spot.acc}" opacity="0.4"/><rect x="180" y="56" width="38" height="22" fill="${spot.acc}" opacity="0.4"/>`;
+      } else if (spot.shape === "dome") {
+        detail = `<path d="M85,54 Q135,10 185,54 Z" fill="${spot.acc}" opacity="0.45" stroke="${spot.acc}" stroke-width="1.5"/><rect x="44" y="54" width="182" height="46" fill="${spot.bldg}" stroke="${spot.acc}" stroke-width="1"/><rect x="68" y="64" width="24" height="22" fill="${spot.acc}" opacity="0.75"/><rect x="123" y="64" width="24" height="22" fill="${spot.acc}" opacity="0.75"/><rect x="178" y="64" width="24" height="22" fill="${spot.acc}" opacity="0.75"/>`;
+      } else {
+        detail = `<polygon points="28,55 135,28 242,55" fill="${spot.acc}" opacity="0.4" stroke="${spot.acc}" stroke-width="1.5"/><rect x="38" y="55" width="194" height="45" fill="${spot.bldg}" stroke="${spot.acc}" stroke-width="1"/><rect x="55" y="65" width="160" height="14" fill="${spot.acc}" opacity="0.7"/>`;
+      }
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 132"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${spot.sky1}"/><stop offset="100%" stop-color="${spot.sky2}"/></linearGradient></defs><rect width="270" height="132" fill="url(#g)"/><circle cx="228" cy="24" r="14" fill="${spot.acc}" opacity="0.35"/>${detail}<rect x="0" y="100" width="270" height="32" fill="#040b18" opacity="0.65"/><line x1="0" y1="100" x2="270" y2="100" stroke="${spot.acc}" stroke-width="1" opacity="0.6"/></svg>`;
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    }
+
+    document.getElementById("bentoCampusImg").src = campusSvgDataUri(CAMPUS_SPOTS[0]);
+    document.getElementById("bentoLabImg").src = campusSvgDataUri(CAMPUS_SPOTS[3]);
+    document.getElementById("bentoDeskImg").src = campusSvgDataUri(CAMPUS_SPOTS[1]);
+    document.getElementById("campusMapImg").src = "data:image/svg+xml;utf8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260"><rect width="360" height="260" fill="#061224"/><path d="M0,70 L360,120 M90,0 L140,260 M250,0 L210,260" stroke="#11284a" stroke-width="12"/><path d="M0,70 L360,120 M90,0 L140,260" stroke="#00e5ff" stroke-width="1.2" opacity="0.65"/><rect x="112" y="88" width="102" height="30" fill="#0b2342" stroke="#00e5ff" stroke-width="1.5"/><text x="163" y="107" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#00e5ff">HALL 15 DESK</text><circle cx="163" cy="138" r="8" fill="#00e5ff" stroke="#030814" stroke-width="3"/><text x="58" y="210" font-family="Consolas, monospace" font-size="10" fill="#8ab4d6">MAIN LIBRARY</text><text x="232" y="185" font-family="Consolas, monospace" font-size="10" fill="#8ab4d6">STUDENT UNION</text></svg>`
+    );
+
+    function buildCampusMarquee() {
+      const track = document.getElementById("campusMarquee");
+      track.replaceChildren();
+      [...CAMPUS_SPOTS, ...CAMPUS_SPOTS].forEach((spot) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "campus-card";
+        const img = document.createElement("img");
+        img.src = campusSvgDataUri(spot);
+        img.alt = `${spot.name} campus sector`;
+        const body = document.createElement("div");
+        body.className = "campus-card-body";
+        const st = document.createElement("strong");
+        st.textContent = spot.name;
+        const sp = document.createElement("span");
+        sp.textContent = spot.sub;
+        body.appendChild(st);
+        body.appendChild(sp);
+        btn.appendChild(img);
+        btn.appendChild(body);
+        btn.addEventListener("click", () => {
+          document.getElementById("location").value = spot.name;
+          document.getElementById("intake-section").scrollIntoView({ behavior: "smooth" });
+        });
+        track.appendChild(btn);
+      });
+    }
+    buildCampusMarquee();
+
+    /* ---- 3D Tilt & Scroll Reveal ---- */
+    document.querySelectorAll(".tilt-card").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateY(-4px)`;
+      });
+      card.addEventListener("mouseleave", () => { card.style.transform = ""; });
     });
 
-    document.getElementById("heroReportBtn").addEventListener("click", () => switchPage("page-report"));
-    document.getElementById("heroMatchesBtn").addEventListener("click", () => switchPage("page-matches"));
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((en) => { if (en.isIntersecting) en.target.classList.add("is-visible"); });
+      }, { threshold: 0.08 });
+      document.querySelectorAll(".reveal-3d").forEach((n) => obs.observe(n));
+    } else {
+      document.querySelectorAll(".reveal-3d").forEach((n) => n.classList.add("is-visible"));
+    }
+
+    /* ---- Registry Filters ---- */
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        if (lastState) renderRegistry(lastState.items || []);
+      });
+    });
+
+    /* ---- Helpers ---- */
+    document.querySelectorAll(".loc-chip").forEach((chip) => {
+      chip.addEventListener("click", () => { document.getElementById("location").value = chip.dataset.loc; });
+    });
 
     function setNow() {
       const now = new Date();
@@ -571,13 +1418,38 @@
 
     async function safeJson(res) {
       const raw = await res.text();
-      try {
-        return JSON.parse(raw);
-      } catch {
-        return { detail: raw || `HTTP ${res.status}` };
-      }
+      try { return JSON.parse(raw); } catch { return { detail: raw || `HTTP ${res.status}` }; }
     }
 
+    /* ---- Sample Canvas Bottle Photo Generator for 1-Click Vision Demo ---- */
+    function generateDemoBottleBlob(shiftX, isFound) {
+      return new Promise((resolve) => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 256;
+        canvas.height = 256;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = isFound ? "#cbd5e1" : "#e2e8f0";
+        ctx.fillRect(0, 0, 256, 256);
+        ctx.fillStyle = "#1d4ed8";
+        ctx.fillRect(88 + shiftX, 74, 80, 152);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(105 + shiftX, 42, 46, 32);
+        ctx.strokeStyle = "#334155";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(105 + shiftX, 42, 46, 32);
+        ctx.fillStyle = "#ef4444";
+        ctx.beginPath();
+        ctx.arc(128 + shiftX, 140, 20, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 10px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("NASA", 128 + shiftX, 144);
+        canvas.toBlob((blob) => resolve(blob), "image/jpeg", 0.9);
+      });
+    }
+
+    /* ---- Camera & File Preview ---- */
     document.getElementById("image").addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
       const prev = document.getElementById("capturedPreview");
@@ -603,7 +1475,7 @@
         camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
         video.srcObject = camStream;
         camBox.style.display = "block";
-      } catch (err) {
+      } catch {
         alert("Camera access unavailable. You can still upload a photo file.");
       }
     });
@@ -627,39 +1499,106 @@
       }, "image/jpeg", 0.85);
     });
 
+    function updateScoreRing(matches) {
+      const pctEl = document.getElementById("ringPct");
+      const ring = document.getElementById("scoreRing");
+      const meta = document.getElementById("scoreMeta");
+      const circ = 339.292;
+      if (!matches.length) {
+        pctEl.textContent = "100%";
+        ring.style.strokeDashoffset = "0";
+        meta.textContent = "Ready for OpenCV HSV + Gemini 3.5 Flash Lite scoring.";
+        return;
+      }
+      const latest = matches[matches.length - 1];
+      const score = Math.max(0, Math.min(100, Number(latest.score || 0)));
+      pctEl.textContent = `${score}%`;
+      ring.style.strokeDashoffset = String(circ * (1 - score / 100));
+      meta.textContent = `Match ${latest.id}: HSV ${latest.cv_sim || 0}% • Sharpness ${latest.sharpness || 0}`;
+    }
+
+    function renderRegistry(items) {
+      const tbody = document.getElementById("registryBody");
+      tbody.replaceChildren();
+      const filtered = items.filter((item) => {
+        if (currentFilter === "all") return true;
+        if (currentFilter === "recovered") return item.status === "recovered";
+        return item.report_type === currentFilter;
+      });
+      if (!filtered.length) {
+        const tr = document.createElement("tr");
+        const td = el("td", "No matching items in registry.");
+        td.colSpan = 5;
+        td.style.color = "var(--muted)";
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+      filtered.forEach((item) => {
+        const tr = document.createElement("tr");
+        tr.appendChild(el("td", item.id, "mono"));
+        tr.appendChild(el("td", item.report_type.toUpperCase()));
+        tr.appendChild(el("td", item.location));
+        tr.appendChild(el("td", (item.public_clues || []).join(", ")));
+        tr.appendChild(el("td", item.status));
+        tbody.appendChild(tr);
+      });
+    }
+
     async function refreshState() {
       const res = await fetch("/api/state");
       if (!res.ok) return;
       const data = await safeJson(res);
       if (!data.stats) return;
+      lastState = data;
 
       document.getElementById("statLost").textContent = data.stats.lost;
       document.getElementById("statFound").textContent = data.stats.found;
       document.getElementById("statMatches").textContent = data.stats.matches;
-      document.getElementById("tabMatchCount").textContent = data.stats.matches;
+      document.getElementById("navMatchCount").textContent = data.stats.matches;
       document.getElementById("statRecovered").textContent = data.stats.recovered;
 
       if (data.stats.recovered > 0) setPipeline(4);
       else if (data.stats.matches > 0) setPipeline(3);
 
+      updateScoreRing(data.matches || []);
+      renderRegistry(data.items || []);
+
+      const notices = document.getElementById("liveNotices");
+      notices.replaceChildren();
+      const logs = (data.agent_logs || []).slice(-5).reverse();
+      if (!logs.length) {
+        const row = el("div", undefined, "notice-row");
+        row.appendChild(el("div", "IDLE", "notice-badge mono"));
+        row.appendChild(el("div", "Awaiting report intake or 1-Click Vision Demo...", "notice-text"));
+        notices.appendChild(row);
+      } else {
+        logs.forEach((entry) => {
+          const row = el("div", undefined, "notice-row");
+          const tag = entry.includes("Recovery") ? "PICKUP" : entry.includes("Verification") ? "VERIFY" : entry.includes("Matching") ? "MATCH" : "INTAKE";
+          row.appendChild(el("div", tag, "notice-badge mono"));
+          row.appendChild(el("div", entry, "notice-text"));
+          notices.appendChild(row);
+        });
+      }
+
       const matchesDiv = document.getElementById("matchesList");
       matchesDiv.replaceChildren();
-
       if (!data.matches.length) {
-        matchesDiv.appendChild(el("p", "No matches yet. Submit a Lost & Found report or click 1-Click Campus Demo.", "muted-note"));
+        matchesDiv.appendChild(el("p", "No matches yet. Submit Lost & Found reports or click 1-Click Vision Demo.", "sec-sub"));
       } else {
         data.matches.forEach((m) => {
-          const card = el("article", undefined, "card");
-          const badges = el("div", undefined, "badge-row");
-          badges.appendChild(el("span", `${m.score}% Match`, m.status === "recovered" ? "badge ok" : "badge"));
-          if (m.cv_sim > 0) badges.appendChild(el("span", `OpenCV ${m.cv_sim}%`, "badge"));
-          if (m.sharpness > 0) badges.appendChild(el("span", `Sharpness ${m.sharpness}`, "badge"));
+          const card = el("article", undefined, "match-card hud-frame");
+          const badges = el("div", undefined, "badge-row mono");
+          badges.appendChild(el("span", `${m.score}% AI MATCH`, m.status === "recovered" ? "badge ok" : "badge"));
+          if (m.cv_sim > 0) badges.appendChild(el("span", `HSV SIM ${m.cv_sim}%`, "badge"));
+          if (m.sharpness > 0) badges.appendChild(el("span", `SHARPNESS ${m.sharpness}`, "badge"));
+          badges.appendChild(el("span", m.status === "recovered" ? "VERIFIED" : "BLUR LOCKED", m.status === "recovered" ? "badge ok" : "badge warn"));
           card.appendChild(badges);
           card.appendChild(el("p", m.reason));
 
           if (m.preview_img || m.edge_img) {
             const pair = el("div", undefined, "visual-pair");
-
             if (m.preview_img) {
               const fig1 = document.createElement("figure");
               const img1 = document.createElement("img");
@@ -667,60 +1606,51 @@
               img1.className = "preview-thumb";
               img1.alt = m.status === "recovered" ? "Unlocked clear found item photo" : "Blurred preview locked until verification";
               fig1.appendChild(img1);
-              fig1.appendChild(
-                el(
-                  "figcaption",
-                  m.status === "recovered"
-                    ? "Unlocked Clear Photo (Owner Verified)"
-                    : "Blurred Preview — Locked Until Verification"
-                )
-              );
+              fig1.appendChild(el("figcaption", m.status === "recovered" ? "UNLOCKED CLEAR PHOTO" : "BLURRED 45x45 (LOCKED)", "mono"));
               pair.appendChild(fig1);
             }
-
             if (m.edge_img) {
               const fig2 = document.createElement("figure");
               const img2 = document.createElement("img");
               img2.src = m.edge_img;
               img2.className = "preview-thumb";
-              img2.alt = "OpenCV Canny edge detection map of found item";
+              img2.alt = "OpenCV Canny edge map";
               fig2.appendChild(img2);
-              fig2.appendChild(el("figcaption", "OpenCV Canny Edge Map (Zero-PII Silhouette)"));
+              fig2.appendChild(el("figcaption", "OPENCV CANNY EDGE MAP", "mono"));
               pair.appendChild(fig2);
             }
-
             card.appendChild(pair);
           }
 
           if (m.status === "recovered" && m.recovery) {
-            card.appendChild(el("p", `Pickup Code: ${m.recovery.pickup_code} | ${m.recovery.pickup_spot}`, "status-msg"));
+            card.appendChild(el("div", `PICKUP CODE: ${m.recovery.pickup_code} | ${m.recovery.pickup_spot} — ${m.recovery.message}`, "pickup-pass mono"));
           } else {
             const form = el("form");
-            form.setAttribute("aria-label", "Ownership verification form");
             const inputs = [];
             (m.questions || []).forEach((q) => {
               const lbl = el("label", q);
               const inp = document.createElement("input");
               inp.type = "text";
               inp.required = true;
-              inp.placeholder = "Your answer...";
-              inp.setAttribute("aria-label", q);
+              inp.placeholder = "Enter ownership verification answer...";
               lbl.appendChild(inp);
               form.appendChild(lbl);
               inputs.push(inp);
             });
-            const btn = el("button", "Verify & Unlock Photo");
+            const btn = el("button", "Verify Ownership & Unlock Photo", "btn btn-primary");
             btn.type = "submit";
+            btn.style.marginTop = "0.8rem";
             form.appendChild(btn);
 
             const feedback = el("p", "", "status-msg");
             form.addEventListener("submit", async (e) => {
               e.preventDefault();
-              const answers = inputs.map((i) => i.value);
+              feedback.className = "status-msg";
+              feedback.textContent = "Verifying answers with Gemini...";
               const vRes = await fetch("/api/verify", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ match_id: m.id, answers }),
+                body: JSON.stringify({ match_id: m.id, answers: inputs.map((i) => i.value) }),
               });
               const vData = await safeJson(vRes);
               feedback.className = vData.verified ? "status-msg" : "status-msg err";
@@ -733,37 +1663,23 @@
           matchesDiv.appendChild(card);
         });
       }
-
-      const logsUl = document.getElementById("agentLogs");
-      logsUl.replaceChildren();
-      data.agent_logs.slice().reverse().forEach((log) => {
-        logsUl.appendChild(el("li", log));
-      });
-
-      const tbody = document.getElementById("registryBody");
-      tbody.replaceChildren();
-      data.items.forEach((item) => {
-        const tr = document.createElement("tr");
-        tr.appendChild(el("td", item.id));
-        tr.appendChild(el("td", item.report_type.toUpperCase()));
-        tr.appendChild(el("td", item.location));
-        tr.appendChild(el("td", (item.public_clues || []).join(", ")));
-        tr.appendChild(el("td", item.status));
-        tbody.appendChild(tr);
-      });
     }
 
     document.getElementById("reportForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       setPipeline(2);
       const status = document.getElementById("formStatus");
+      const scanWrap = document.getElementById("scanWrap");
       status.className = "status-msg";
-      status.textContent = "OpenCV + Gemini Agents analyzing...";
+      status.textContent = "J.A.R.V.I.S. scanning OpenCV + Gemini 3.5 Flash Lite...";
+      scanWrap.classList.add("scanning");
+
       const fd = new FormData(e.target);
       if (capturedBlob && !fd.get("image")?.size) {
         fd.set("image", capturedBlob, "camera_capture.jpg");
       }
       const res = await fetch("/api/reports", { method: "POST", body: fd });
+      scanWrap.classList.remove("scanning");
       const data = await safeJson(res);
       if (!res.ok) {
         status.className = "status-msg err";
@@ -771,8 +1687,7 @@
         return;
       }
 
-      status.textContent = `Report ${data.item.id} saved! Clues: ${(data.item.public_clues || []).join(", ")}`;
-
+      status.textContent = `Report ${data.item.id} logged! Clues: ${(data.item.public_clues || []).join(", ")}`;
       const cvBadges = document.getElementById("cvBadges");
       const cvSharp = document.getElementById("cvSharpnessBadge");
       const edgeFig = document.getElementById("edgePreviewFigure");
@@ -780,15 +1695,15 @@
       const cvNote = document.getElementById("cvTelemetryNote");
 
       if (data.item.edge_img) {
-        cvBadges.style.display = "flex";
-        cvSharp.textContent = `Sharpness: ${data.item.sharpness ?? 0}`;
+        cvBadges.style.display = "block";
+        cvSharp.textContent = `SHARPNESS: ${data.item.sharpness ?? 0}`;
         edgeImg.src = data.item.edge_img;
         edgeFig.style.display = "block";
         cvNote.textContent = `OpenCV telemetry extracted for report ${data.item.id}.`;
       } else {
         cvBadges.style.display = "none";
         edgeFig.style.display = "none";
-        cvNote.textContent = `Report ${data.item.id} saved without a photo (text-only intake).`;
+        cvNote.textContent = `Report ${data.item.id} saved without photo (text-only intake).`;
       }
 
       capturedBlob = null;
@@ -796,26 +1711,55 @@
       e.target.reset();
       setNow();
       await refreshState();
-      if (data.matches && data.matches.length > 0) switchPage("page-matches");
+      if (data.matches && data.matches.length > 0) {
+        document.getElementById("matches-section").scrollIntoView({ behavior: "smooth" });
+      }
     });
 
-    document.getElementById("demoBtn").addEventListener("click", async () => {
-      const fd1 = new FormData();
-      fd1.append("report_type", "lost");
-      fd1.append("description", "Black leather wallet with metro card inside");
-      fd1.append("location", "Hall 15");
-      fd1.append("event_time", "2026-12-08T10:00");
-      await fetch("/api/reports", { method: "POST", body: fd1 });
+    async function runVisionDemo() {
+      const btn = document.getElementById("demoBtn");
+      const prevText = btn.textContent;
+      btn.textContent = "Scanning Demo Photos...";
+      btn.disabled = true;
+      try {
+        const lostBlob = await generateDemoBottleBlob(0, false);
+        const foundBlob = await generateDemoBottleBlob(10, true);
 
-      const fd2 = new FormData();
-      fd2.append("report_type", "found");
-      fd2.append("description", "Found black wallet near front desk with metro card");
-      fd2.append("location", "Hall 15");
-      fd2.append("event_time", "2026-12-08T11:30");
-      await fetch("/api/reports", { method: "POST", body: fd2 });
-      await refreshState();
-      switchPage("page-matches");
-    });
+        const fd1 = new FormData();
+        fd1.append("report_type", "lost");
+        fd1.append("description", "Blue water bottle with white cap and red NASA sticker");
+        fd1.append("location", "Hall 15");
+        fd1.append("event_time", "2026-12-08T10:00");
+        fd1.append("image", lostBlob, "lost_bottle.jpg");
+        await fetch("/api/reports", { method: "POST", body: fd1 });
+
+        const fd2 = new FormData();
+        fd2.append("report_type", "found");
+        fd2.append("description", "Found blue water bottle with white cap and red NASA sticker near front desk");
+        fd2.append("location", "Hall 15");
+        fd2.append("event_time", "2026-12-08T11:30");
+        fd2.append("image", foundBlob, "found_bottle.jpg");
+        const r2 = await fetch("/api/reports", { method: "POST", body: fd2 });
+        const d2 = await safeJson(r2);
+
+        if (d2.item && d2.item.edge_img) {
+          document.getElementById("cvBadges").style.display = "block";
+          document.getElementById("cvSharpnessBadge").textContent = `SHARPNESS: ${d2.item.sharpness ?? 0}`;
+          document.getElementById("edgePreviewImg").src = d2.item.edge_img;
+          document.getElementById("edgePreviewFigure").style.display = "block";
+          document.getElementById("cvTelemetryNote").textContent = `Demo Vision Scan complete for ${d2.item.id}.`;
+        }
+
+        await refreshState();
+        document.getElementById("matches-section").scrollIntoView({ behavior: "smooth" });
+      } finally {
+        btn.textContent = prevText;
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById("demoBtn").addEventListener("click", runVisionDemo);
+    document.getElementById("heroDemoBtn").addEventListener("click", runVisionDemo);
 
     refreshState();
   </script>

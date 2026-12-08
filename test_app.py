@@ -1,4 +1,4 @@
-﻿import io
+import io
 import os
 os.environ["MOCK_AI"] = "true"
 
@@ -121,3 +121,16 @@ def test_opencv_edge_and_blur_unlock():
     unlocked = state["matches"][0]["preview_img"]
     assert unlocked.startswith("data:image/jpeg;base64,")
     assert unlocked != blurred_preview
+
+    again = client.post("/api/verify", json={"match_id": match["id"], "answers": ["Blue cap", "Hall 15 desk"]})
+    assert again.status_code == 200
+    assert again.json()["verified"] is True
+    assert again.json()["recovery"]["pickup_code"] == verified.json()["recovery"]["pickup_code"]
+
+
+def test_home_ui_served():
+    res = client.get("/")
+    assert res.status_code == 200
+    assert "J.A.R.V.I.S." in res.text
+    assert "scoreRing" in res.text
+    assert "campusMarquee" in res.text
