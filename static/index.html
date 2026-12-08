@@ -7,517 +7,515 @@
   <style>
     :root,
     [data-theme="classic"] {
-      --bg: #f4f8fd;
-      --bg-grid: rgba(11, 79, 156, 0.045);
+      --bg: #f8fafc;
       --surface: #ffffff;
-      --surface-soft: #eaf2fc;
+      --surface-soft: #f1f5f9;
       --text: #0f172a;
       --muted: #475569;
-      --primary: #0b4f9c;
-      --primary-dark: #083b75;
-      --primary-light: #dbeafe;
-      --accent: #d97706;
+      --primary: #0f294a;
+      --primary-hover: #1e3a5f;
+      --accent: #1d4ed8;
+      --primary-light: #e8effa;
+      --gold: #c99738;
       --ok: #15803d;
-      --ok-bg: #dcfce7;
+      --ok-bg: #ecfdf5;
       --err: #b91c1c;
-      --err-bg: #fee2e2;
-      --border: #0b4f9c;
-      --shadow: 0 10px 24px rgba(11, 79, 156, 0.12);
+      --err-bg: #fef2f2;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 18px 40px rgba(15, 41, 74, 0.12);
       --btn-text: #ffffff;
-      --hero-bg: linear-gradient(125deg, #072d5c 0%, #0b4f9c 55%, #0f172a 100%);
-      --hero-accent: #7dd3fc;
-      --stage-bg: rgba(7, 25, 52, 0.88);
-      --stage-border: #7dd3fc;
+      --hero-bg: linear-gradient(135deg, #0b1f3a 0%, #13345e 55%, #1d4ed8 100%);
+      --hero-accent: #f3d082;
     }
 
     [data-theme="academy"] {
-      --bg: #fdf8f8;
-      --bg-grid: rgba(122, 18, 48, 0.04);
+      --bg: #fcf9f9;
       --surface: #ffffff;
-      --surface-soft: #fdf0f2;
-      --text: #18181b;
-      --muted: #52525b;
-      --primary: #7a1230;
-      --primary-dark: #5b0c23;
-      --primary-light: #fbe4ea;
-      --accent: #d97706;
+      --surface-soft: #f9f1f3;
+      --text: #1c1917;
+      --muted: #57534e;
+      --primary: #6b102c;
+      --primary-hover: #520b21;
+      --accent: #9f1239;
+      --primary-light: #faebef;
+      --gold: #d99b26;
       --ok: #15803d;
-      --ok-bg: #dcfce7;
+      --ok-bg: #ecfdf5;
       --err: #b91c1c;
-      --err-bg: #fee2e2;
-      --border: #9f1239;
-      --shadow: 0 12px 26px rgba(122, 18, 48, 0.12);
+      --err-bg: #fef2f2;
+      --border: #ede2e5;
+      --border-strong: #dcc6cc;
+      --shadow-sm: 0 2px 8px rgba(107, 16, 44, 0.04);
+      --shadow-md: 0 10px 28px rgba(107, 16, 44, 0.07);
+      --shadow-lg: 0 18px 40px rgba(82, 11, 33, 0.14);
       --btn-text: #ffffff;
-      --hero-bg: linear-gradient(115deg, #4b091d 0%, #7a1230 52%, #131828 100%);
-      --hero-accent: #fbbf24;
-      --stage-bg: rgba(35, 10, 22, 0.88);
-      --stage-border: #fbbf24;
+      --hero-bg: linear-gradient(135deg, #42081a 0%, #6b102c 55%, #1f2437 100%);
+      --hero-accent: #f3d082;
     }
 
-    /* Sharp edges everywhere with bold outlines */
-    * { box-sizing: border-box; border-radius: 0 !important; }
+    * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      background-color: var(--bg);
-      background-image:
-        linear-gradient(var(--bg-grid) 1px, transparent 1px),
-        linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
-      background-size: 28px 28px;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.6;
       overflow-x: hidden;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
+    .serif { font-family: Georgia, "Times New Roman", serif; letter-spacing: -0.01em; }
     .mono { font-family: Consolas, "Courier New", monospace; }
 
-    /* Sharp HUD Panels with Bold Borders & Corner Ticks */
+    /* Refined Classic Surface Cards (No heavy bold edges) */
     .hud-frame {
-      position: relative;
       background: var(--surface);
-      border: 2px solid var(--border);
-      box-shadow: var(--shadow);
-    }
-    .hud-frame::before,
-    .hud-frame::after {
-      content: "";
-      position: absolute;
-      width: 10px;
-      height: 10px;
-      pointer-events: none;
-    }
-    .hud-frame::before {
-      top: -2px;
-      left: -2px;
-      border-top: 3px solid var(--primary);
-      border-left: 3px solid var(--primary);
-    }
-    .hud-frame::after {
-      bottom: -2px;
-      right: -2px;
-      border-bottom: 3px solid var(--primary);
-      border-right: 3px solid var(--primary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
     }
 
-    /* Sticky HUD Navbar */
+    /* Sticky Classic Navbar */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: var(--surface);
-      border-bottom: 2px solid var(--primary);
-      padding: 0.7rem 1.5rem;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.8rem 1.8rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.85rem;
+      gap: 1rem;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.65rem;
       text-decoration: none;
-      color: var(--text);
-      font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: 0.05em;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1.15rem;
     }
     .brand-mark {
       width: 34px;
       height: 34px;
-      border: 2px solid var(--primary);
-      background: var(--primary-light);
-      color: var(--primary);
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
       display: grid;
       place-items: center;
-      font-weight: 900;
-      font-size: 0.85rem;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
     }
 
-    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1.35rem; }
     .nav-link {
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.84rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      padding: 0.25rem 0.1rem;
-      border-bottom: 2px solid transparent;
-      transition: color 0.18s ease, border-color 0.18s ease;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 0.25rem 0;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
     }
     .nav-link:hover { color: var(--primary); border-bottom-color: var(--primary); }
 
-    .nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; }
+    .nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
     .theme-switch {
       display: inline-flex;
       background: var(--surface-soft);
-      border: 2px solid var(--border);
+      border: 1px solid var(--border);
+      border-radius: 999px;
       padding: 2px;
       gap: 2px;
     }
     .theme-btn {
-      border: 1px solid transparent;
+      border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 0.28rem 0.55rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
       cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
     }
-    .theme-btn.active {
-      background: var(--primary);
-      color: var(--btn-text);
-      border-color: var(--primary);
-    }
+    .theme-btn.active { background: var(--primary); color: var(--btn-text); }
 
     .pill-status {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      padding: 0.3rem 0.65rem;
-      background: var(--primary-light);
-      color: var(--primary);
-      font-size: 0.74rem;
-      font-weight: 800;
-      border: 2px solid var(--border);
+      gap: 0.45rem;
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
     }
     .pill-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
       background: var(--ok);
-      animation: pulseDot 1.6s infinite;
+      animation: pulseDot 2s infinite;
     }
     @keyframes pulseDot {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(1.25); }
+      50% { opacity: 0.45; transform: scale(1.25); }
     }
 
-    /* Sharp Bold Buttons */
+    /* Clean Classic Buttons (Zero heavy outlines) */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.45rem;
-      padding: 0.56rem 1.05rem;
-      font-weight: 800;
-      font-size: 0.84rem;
-      letter-spacing: 0.03em;
+      padding: 0.56rem 1.15rem;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.86rem;
       cursor: pointer;
-      border: 2px solid var(--primary);
+      border: 1px solid transparent;
       text-decoration: none;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
     }
     .btn-primary {
       background: var(--primary);
       color: var(--btn-text);
-      box-shadow: 3px 3px 0 var(--primary-dark);
+      box-shadow: 0 2px 6px rgba(15, 41, 74, 0.18);
     }
     .btn-primary:hover {
-      background: var(--primary-dark);
-      transform: translate(-2px, -2px);
-      box-shadow: 5px 5px 0 var(--primary);
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(15, 41, 74, 0.22);
     }
     .btn-ghost {
       background: var(--surface);
-      color: var(--primary);
-      border: 2px solid var(--primary);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
     }
     .btn-ghost:hover {
-      background: var(--primary-light);
-      transform: translate(-2px, -2px);
-      box-shadow: 4px 4px 0 var(--primary);
+      background: var(--surface-soft);
+      border-color: var(--muted);
+      transform: translateY(-1px);
     }
 
-    /* Telemetry Ticker */
+    /* Subtle Announcement Bar */
     .ticker-bar {
-      background: var(--surface-soft);
-      border-bottom: 2px solid var(--border);
-      color: var(--primary);
-      font-size: 0.74rem;
-      font-weight: 700;
+      background: var(--primary);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.75rem;
+      font-weight: 500;
       overflow: hidden;
       white-space: nowrap;
-      padding: 0.34rem 0;
+      padding: 0.36rem 0;
     }
-    .ticker-track { display: inline-block; animation: tickerMove 34s linear infinite; }
+    .ticker-track { display: inline-block; animation: tickerMove 38s linear infinite; }
     .ticker-bar:hover .ticker-track { animation-play-state: paused; }
-    @keyframes tickerMove {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
+    @keyframes tickerMove { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-    /* Hero HUD */
+    /* Classic Executive Hero */
     .hero-banner {
       background: var(--hero-bg);
-      color: #e6f6ff;
-      padding: 3.4rem 1.5rem 5.6rem;
-      border-bottom: 2px solid var(--primary);
+      color: #ffffff;
+      padding: 4rem 1.5rem 6.2rem;
       position: relative;
       overflow: hidden;
     }
     .hero-inner {
-      max-width: 1160px;
+      max-width: 1140px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: 1.15fr 0.95fr;
-      gap: 2.2rem;
+      gap: 2.5rem;
       align-items: center;
     }
     @media (max-width: 880px) { .hero-inner { grid-template-columns: 1fr; } }
 
     .hero-eyebrow {
       display: inline-block;
-      padding: 0.28rem 0.75rem;
-      background: rgba(255, 255, 255, 0.1);
-      border: 2px solid var(--stage-border);
+      padding: 0.28rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: var(--hero-accent);
       font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      margin-bottom: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
     }
     .hero-title {
-      font-size: clamp(1.95rem, 3.8vw, 2.9rem);
-      line-height: 1.12;
-      margin: 0 0 0.9rem;
-      font-weight: 800;
+      font-size: clamp(2rem, 4vw, 3.05rem);
+      line-height: 1.14;
+      margin: 0 0 1rem;
+      font-weight: 700;
     }
-    .hero-title .accent { color: var(--hero-accent); }
+    .hero-title .accent { color: var(--hero-accent); display: block; }
 
-    .hero-sub { color: rgba(230, 246, 255, 0.88); max-width: 550px; font-size: 0.96rem; margin: 0 0 1.4rem; }
-    .hero-btns { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.35rem; }
+    .hero-sub {
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 540px;
+      font-size: 1rem;
+      margin: 0 0 1.6rem;
+    }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.45rem; }
+    .btn-hero-white { background: #ffffff; color: var(--primary); }
+    .btn-hero-white:hover { background: #f8fafc; transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); }
+    .btn-hero-outline { background: rgba(255, 255, 255, 0.1); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.35); }
+    .btn-hero-outline:hover { background: rgba(255, 255, 255, 0.18); }
 
     .hud-clock-bar {
       display: inline-flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.75rem;
-      padding: 0.5rem 0.95rem;
-      background: rgba(3, 8, 20, 0.65);
-      border: 2px solid var(--stage-border);
+      gap: 0.85rem;
+      padding: 0.48rem 1rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       font-size: 0.76rem;
     }
     .hud-clock-bar strong { color: var(--hero-accent); }
 
-    /* 3D Pipeline Stage */
+    /* Refined 3D Stage */
     .holo-stage { perspective: 1200px; display: flex; justify-content: center; }
     .holo-panel {
       width: 100%;
-      max-width: 440px;
-      background: var(--stage-bg);
-      border: 2px solid var(--stage-border);
-      padding: 1.4rem;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+      max-width: 430px;
+      background: rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
       transform-style: preserve-3d;
-      transition: transform 0.2s ease;
+      transition: transform 0.25s ease;
     }
     .holo-flex { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
-    .reactor-svg-wrap { position: relative; width: 124px; height: 124px; flex-shrink: 0; }
+    .reactor-svg-wrap { position: relative; width: 120px; height: 120px; flex-shrink: 0; }
     .reactor-svg-wrap svg { width: 100%; height: 100%; }
-    .spin-cw { transform-origin: 62px 62px; animation: spinCW 14s linear infinite; }
-    .spin-ccw { transform-origin: 62px 62px; animation: spinCCW 9s linear infinite; }
+    .spin-cw { transform-origin: 60px 60px; animation: spinCW 18s linear infinite; }
+    .spin-ccw { transform-origin: 60px 60px; animation: spinCCW 12s linear infinite; }
     @keyframes spinCW { to { transform: rotate(360deg); } }
     @keyframes spinCCW { to { transform: rotate(-360deg); } }
 
-    .cube-box { width: 88px; height: 88px; perspective: 650px; flex-shrink: 0; margin: 0.3rem auto; }
-    .cube { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; animation: rotateCube 11s infinite linear; }
+    .cube-box { width: 86px; height: 86px; perspective: 650px; flex-shrink: 0; margin: 0.3rem auto; }
+    .cube { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; animation: rotateCube 12s infinite linear; }
     .cube-box:hover .cube { animation-play-state: paused; }
     @keyframes rotateCube {
-      0% { transform: rotateX(-18deg) rotateY(0deg); }
-      50% { transform: rotateX(18deg) rotateY(180deg); }
-      100% { transform: rotateX(-18deg) rotateY(360deg); }
+      0% { transform: rotateX(-16deg) rotateY(0deg); }
+      50% { transform: rotateX(16deg) rotateY(180deg); }
+      100% { transform: rotateX(-16deg) rotateY(360deg); }
     }
     .face {
       position: absolute;
-      width: 88px;
-      height: 88px;
-      border: 2px solid var(--stage-border);
-      background: var(--stage-bg);
+      width: 86px;
+      height: 86px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(15, 41, 74, 0.78);
       color: #ffffff;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 0.66rem;
-      font-weight: 800;
+      font-size: 0.65rem;
+      font-weight: 700;
       text-align: center;
       padding: 0.25rem;
     }
-    .face small { color: var(--hero-accent); font-size: 0.58rem; }
-    .f1 { transform: rotateY(0deg) translateZ(44px); }
-    .f2 { transform: rotateY(180deg) translateZ(44px); }
-    .f3 { transform: rotateY(90deg) translateZ(44px); }
-    .f4 { transform: rotateY(-90deg) translateZ(44px); }
-    .f5 { transform: rotateX(90deg) translateZ(44px); }
-    .f6 { transform: rotateX(-90deg) translateZ(44px); }
+    .face small { color: var(--hero-accent); font-size: 0.58rem; margin-top: 2px; }
+    .f1 { transform: rotateY(0deg) translateZ(43px); }
+    .f2 { transform: rotateY(180deg) translateZ(43px); }
+    .f3 { transform: rotateY(90deg) translateZ(43px); }
+    .f4 { transform: rotateY(-90deg) translateZ(43px); }
+    .f5 { transform: rotateX(90deg) translateZ(43px); }
+    .f6 { transform: rotateX(-90deg) translateZ(43px); }
 
-    /* Floating Stats Bar */
+    /* Overlapping Classic Stats Bar */
     .floating-stats {
-      max-width: 980px;
-      margin: -2.8rem auto 0;
+      max-width: 960px;
+      margin: -3.1rem auto 0;
       position: relative;
       z-index: 10;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 1.1rem 0.5rem;
+      padding: 1.25rem 0.5rem;
+      box-shadow: var(--shadow-lg);
     }
     @media (max-width: 720px) { .floating-stats { grid-template-columns: repeat(2, 1fr); margin: -2rem 1rem 0; gap: 0.75rem; } }
-    .stat-col { text-align: center; padding: 0.35rem 0.9rem; border-right: 2px solid var(--border); }
+    .stat-col { text-align: center; padding: 0.35rem 0.9rem; border-right: 1px solid var(--border); }
     .stat-col:last-child { border-right: none; }
-    .stat-col strong { display: block; font-size: 1.7rem; color: var(--primary); }
-    .stat-col span { font-size: 0.74rem; color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat-col strong { display: block; font-size: 1.75rem; color: var(--primary); font-family: Georgia, serif; }
+    .stat-col span { font-size: 0.75rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
 
     /* Sections */
-    .section { max-width: 1160px; margin: 0 auto; padding: 3.4rem 1.4rem; }
-    .eyebrow { text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.72rem; font-weight: 800; color: var(--primary); margin-bottom: 0.4rem; }
-    .sec-title { font-size: clamp(1.5rem, 2.8vw, 2.1rem); margin: 0 0 0.65rem; line-height: 1.2; }
+    .section { max-width: 1140px; margin: 0 auto; padding: 4rem 1.5rem; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 0.09em; font-size: 0.73rem; font-weight: 700; color: var(--accent); margin-bottom: 0.4rem; }
+    .sec-title { font-size: clamp(1.6rem, 2.8vw, 2.2rem); margin: 0 0 0.65rem; line-height: 1.2; font-family: Georgia, serif; }
     .sec-title em { color: var(--primary); font-style: normal; }
-    .sec-sub { color: var(--muted); max-width: 650px; margin: 0 0 1.35rem; font-size: 0.94rem; }
+    .sec-sub { color: var(--muted); max-width: 640px; margin: 0 0 1.4rem; font-size: 0.95rem; }
 
-    /* Story & Real Photo Bento Grid */
-    .story-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 2.2rem; align-items: center; }
+    /* Story & Bento Photo Grid */
+    .story-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 2.4rem; align-items: center; }
     @media (max-width: 860px) { .story-grid { grid-template-columns: 1fr; } }
 
-    .mini-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; margin: 1.25rem 0; }
-    .mini-card { padding: 0.9rem 1rem; transition: transform 0.2s ease; }
-    .mini-card:hover { transform: translate(-2px, -2px); }
-    .mini-card strong { font-size: 1.15rem; color: var(--primary); display: block; }
-    .mini-card span { font-size: 0.76rem; color: var(--muted); }
+    .mini-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; margin: 1.35rem 0; }
+    .mini-card { padding: 0.95rem 1.05rem; }
+    .mini-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .mini-card strong { font-size: 1.15rem; color: var(--primary); font-family: Georgia, serif; display: block; }
+    .mini-card span { font-size: 0.78rem; color: var(--muted); }
 
-    .bento-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; perspective: 1000px; }
+    .bento-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; perspective: 1000px; }
     .bento-tile {
       overflow: hidden;
-      min-height: 165px;
+      min-height: 168px;
       position: relative;
-      transition: transform 0.25s ease;
       transform-style: preserve-3d;
     }
-    .bento-tile:hover { transform: perspective(700px) translateY(-4px) rotateX(4deg) rotateY(-3deg); }
-    .bento-tile img { width: 100%; height: 175px; object-fit: cover; display: block; }
+    .bento-tile:hover { transform: perspective(800px) translateY(-4px) rotateX(3deg); box-shadow: var(--shadow-md); }
+    .bento-tile img { width: 100%; height: 180px; object-fit: cover; display: block; }
     .bento-caption {
       position: absolute;
       inset: auto 0 0 0;
-      padding: 0.5rem 0.75rem;
-      background: rgba(3, 8, 20, 0.86);
-      border-top: 2px solid var(--primary);
-      color: #e6f6ff;
-      font-size: 0.75rem;
-      font-weight: 800;
+      padding: 0.6rem 0.85rem;
+      background: linear-gradient(transparent, rgba(15, 23, 42, 0.85));
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
     }
     .bento-highlight {
-      background: var(--surface-soft);
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 1.25rem;
+      padding: 1.35rem;
     }
-    .bento-highlight strong { color: var(--primary); font-size: 1.02rem; margin-top: 0.45rem; }
-    .bento-highlight span { color: var(--muted); font-size: 0.78rem; margin-top: 0.25rem; }
+    .bento-highlight strong { font-size: 1.05rem; margin-top: 0.45rem; font-family: Georgia, serif; }
+    .bento-highlight span { font-size: 0.78rem; opacity: 0.88; margin-top: 0.3rem; }
 
-    /* 3-Column Scoring, Subsystems & Live Agent Trace */
-    .dash-3col { display: grid; grid-template-columns: 1fr 1.05fr 1.2fr; gap: 1.4rem; align-items: start; }
+    /* 3-Column Scoring, Modules & Live Trace */
+    .dash-3col { display: grid; grid-template-columns: 1fr 1.05fr 1.2fr; gap: 1.5rem; align-items: start; }
     @media (max-width: 960px) { .dash-3col { grid-template-columns: 1fr; } }
     .col-heading {
-      font-size: 1.02rem;
-      margin: 0 0 0.9rem;
-      padding-bottom: 0.4rem;
-      border-bottom: 2px solid var(--primary);
+      font-family: Georgia, serif;
+      font-size: 1.15rem;
+      margin: 0 0 1rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1.5px solid var(--primary);
       display: inline-block;
-      letter-spacing: 0.04em;
     }
-    .score-card { padding: 1.5rem 1.2rem; text-align: center; }
-    .ring-wrap { position: relative; width: 132px; height: 132px; margin: 0 auto 0.95rem; }
+    .score-card { padding: 1.7rem 1.25rem; text-align: center; }
+    .ring-wrap { position: relative; width: 132px; height: 132px; margin: 0 auto 1rem; }
     .ring-wrap svg { transform: rotate(-90deg); width: 132px; height: 132px; }
-    .ring-bg { fill: none; stroke: var(--primary-light); stroke-width: 10; }
+    .ring-bg { fill: none; stroke: var(--primary-light); stroke-width: 9; }
     .ring-fg {
       fill: none;
       stroke: var(--primary);
-      stroke-width: 10;
-      stroke-linecap: butt;
+      stroke-width: 9;
+      stroke-linecap: round;
       stroke-dasharray: 339.292;
       stroke-dashoffset: 0;
       transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .ring-center strong { font-size: 1.65rem; color: var(--primary); line-height: 1; }
-    .ring-center span { font-size: 0.62rem; font-weight: 800; color: var(--muted); letter-spacing: 0.08em; margin-top: 0.25rem; }
+    .ring-center strong { font-size: 1.65rem; color: var(--primary); font-family: Georgia, serif; line-height: 1; }
+    .ring-center span { font-size: 0.62rem; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; margin-top: 0.25rem; }
 
-    .award-stack { display: grid; gap: 0.7rem; }
-    .award-item { padding: 0.85rem 1rem; display: flex; align-items: center; gap: 0.75rem; font-size: 0.84rem; font-weight: 700; transition: transform 0.2s ease; }
-    .award-item:hover { transform: translateX(4px); }
+    .award-stack { display: grid; gap: 0.75rem; }
+    .award-item { padding: 0.9rem 1rem; display: flex; align-items: center; gap: 0.8rem; font-size: 0.86rem; font-weight: 600; }
+    .award-item:hover { transform: translateX(3px); box-shadow: var(--shadow-md); }
     .award-dot {
       width: 28px;
       height: 28px;
+      border-radius: 6px;
       background: var(--primary-light);
       color: var(--primary);
-      border: 2px solid var(--primary);
       display: grid;
       place-items: center;
       flex-shrink: 0;
       font-size: 0.76rem;
+      font-weight: 700;
     }
 
     .notices-card { overflow: hidden; }
-    .notice-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 0.95rem; border-bottom: 1px solid var(--border); }
+    .notice-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.8rem 1rem; border-bottom: 1px solid var(--border); }
     .notice-row:last-child { border-bottom: none; }
     .notice-badge {
-      width: 56px;
-      padding: 0.3rem 0.2rem;
+      width: 54px;
+      padding: 0.28rem 0.2rem;
+      border-radius: 6px;
       background: var(--surface-soft);
       color: var(--primary);
-      border: 2px solid var(--border);
+      border: 1px solid var(--border);
       text-align: center;
       font-size: 0.65rem;
-      font-weight: 800;
+      font-weight: 700;
       flex-shrink: 0;
     }
-    .notice-text { font-size: 0.8rem; font-weight: 600; color: var(--text); word-break: break-word; }
+    .notice-text { font-size: 0.82rem; font-weight: 500; color: var(--text); word-break: break-word; }
 
     /* Dual-Card Intake Scanner & OpenCV Telemetry */
-    .dual-cards { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.5rem; align-items: start; }
+    .dual-cards { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.6rem; align-items: start; }
     @media (max-width: 860px) { .dual-cards { grid-template-columns: 1fr; } }
-    .intake-card, .telemetry-card { padding: 1.5rem; }
+    .intake-card, .telemetry-card { padding: 1.65rem; }
 
-    label { display: block; margin-top: 0.8rem; font-weight: 700; font-size: 0.8rem; color: var(--muted); }
+    label { display: block; margin-top: 0.85rem; font-weight: 600; font-size: 0.82rem; color: var(--text); }
     input, select, textarea {
       width: 100%;
-      margin-top: 0.3rem;
+      margin-top: 0.35rem;
       padding: 0.62rem 0.75rem;
-      border: 2px solid var(--border);
-      background: var(--surface-soft);
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
       color: var(--text);
       font-size: 0.9rem;
       font-family: inherit;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
 
     .quick-locs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
     .loc-chip {
-      border: 2px solid var(--border);
+      border: 1px solid var(--border-strong);
       background: var(--surface-soft);
       color: var(--primary);
-      padding: 0.24rem 0.6rem;
+      border-radius: 999px;
+      padding: 0.22rem 0.65rem;
       font-size: 0.74rem;
-      font-weight: 800;
+      font-weight: 600;
       cursor: pointer;
     }
     .loc-chip:hover { background: var(--primary); color: var(--btn-text); border-color: var(--primary); }
 
-    .cam-box { margin-top: 0.6rem; display: none; background: #000000; border: 2px solid var(--primary); }
-    .scan-wrap { position: relative; overflow: hidden; }
+    .cam-box { margin-top: 0.6rem; display: none; border-radius: 8px; overflow: hidden; background: #000000; border: 1px solid var(--border); }
+    .scan-wrap { position: relative; overflow: hidden; border-radius: 8px; }
     .scan-wrap.scanning::after {
       content: "";
       position: absolute;
       left: 0;
       right: 0;
-      height: 3px;
-      background: var(--primary);
-      box-shadow: 0 0 14px var(--primary);
+      height: 2px;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
       animation: scanLaser 1.3s linear infinite;
     }
     @keyframes scanLaser { 0% { top: 0; } 100% { top: 100%; } }
@@ -525,75 +523,95 @@
       width: 100%;
       max-height: 230px;
       object-fit: cover;
+      border-radius: 8px;
       display: block;
-      border: 2px solid var(--border);
+      border: 1px solid var(--border);
       background: var(--surface-soft);
     }
 
     /* Scrolling Real Campus Photo Marquee */
-    .marquee-viewport { overflow: hidden; border: 2px solid var(--border); background: var(--surface); padding: 0.95rem 0; box-shadow: var(--shadow); }
-    .marquee-track { display: flex; gap: 1rem; width: max-content; animation: scrollCampus 32s linear infinite; }
+    .marquee-viewport {
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1rem 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .marquee-track { display: flex; gap: 1rem; width: max-content; animation: scrollCampus 34s linear infinite; }
     .marquee-viewport:hover .marquee-track { animation-play-state: paused; }
     @keyframes scrollCampus { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
     .campus-card {
       width: 265px;
       flex-shrink: 0;
-      background: var(--surface-soft);
-      border: 2px solid var(--border);
-      border-bottom: 4px solid var(--primary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
       cursor: pointer;
       padding: 0;
       text-align: left;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .campus-card:hover { transform: perspective(700px) translateY(-5px) rotateX(4deg); box-shadow: var(--shadow); }
-    .campus-card img { width: 100%; height: 138px; object-fit: cover; display: block; border-bottom: 2px solid var(--border); }
-    .campus-card-body { padding: 0.65rem 0.8rem; }
-    .campus-card-body strong { display: block; color: var(--primary); font-size: 0.88rem; }
-    .campus-card-body span { font-size: 0.75rem; color: var(--muted); }
+    .campus-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .campus-card img { width: 100%; height: 138px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+    .campus-card-body { padding: 0.7rem 0.85rem; }
+    .campus-card-body strong { display: block; color: var(--primary); font-size: 0.9rem; }
+    .campus-card-body span { font-size: 0.76rem; color: var(--muted); }
 
     /* Matches & Side-by-Side Visual Verification */
-    .match-card { padding: 1.25rem; margin-bottom: 1rem; }
-    .badge-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.55rem; }
-    .badge { padding: 0.22rem 0.6rem; font-size: 0.74rem; font-weight: 800; background: var(--primary-light); color: var(--primary); border: 2px solid var(--border); }
-    .badge.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
-    .badge.warn { background: rgba(245, 158, 11, 0.16); color: var(--accent); border-color: var(--accent); }
+    .match-card { padding: 1.35rem; margin-bottom: 1rem; }
+    .match-card:hover { box-shadow: var(--shadow-md); }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.6rem; }
+    .badge { padding: 0.2rem 0.65rem; border-radius: 999px; font-size: 0.74rem; font-weight: 600; background: var(--primary-light); color: var(--primary); }
+    .badge.ok { background: var(--ok-bg); color: var(--ok); }
+    .badge.warn { background: #fef3c7; color: #92400e; }
 
-    .visual-pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; margin: 0.85rem 0; }
+    .visual-pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.95rem; margin: 0.9rem 0; }
     @media (max-width: 640px) { .visual-pair { grid-template-columns: 1fr; } }
-    .visual-pair figure { margin: 0; background: var(--surface-soft); border: 2px solid var(--border); padding: 0.55rem; }
-    .visual-pair figcaption { margin-top: 0.4rem; font-size: 0.76rem; font-weight: 800; color: var(--muted); }
+    .visual-pair figure { margin: 0; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 8px; padding: 0.55rem; }
+    .visual-pair figcaption { margin-top: 0.45rem; font-size: 0.76rem; font-weight: 600; color: var(--muted); }
 
-    .pickup-pass { margin-top: 0.85rem; padding: 0.85rem 1rem; background: var(--ok-bg); border: 2px solid var(--ok); color: var(--ok); font-weight: 800; font-size: 0.92rem; }
+    .pickup-pass {
+      margin-top: 0.9rem;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      background: var(--ok-bg);
+      border: 1px solid #a7f3d0;
+      color: var(--ok);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
 
     /* Registry */
-    .registry-card { padding: 1.25rem; overflow-x: auto; }
-    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.85rem; align-items: center; }
+    .registry-card { padding: 1.35rem; overflow-x: auto; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; align-items: center; }
     .filter-btn {
-      border: 2px solid var(--border);
+      border: 1px solid var(--border-strong);
       background: var(--surface-soft);
       color: var(--muted);
-      padding: 0.28rem 0.7rem;
-      font-size: 0.75rem;
-      font-weight: 800;
+      border-radius: 999px;
+      padding: 0.28rem 0.75rem;
+      font-size: 0.76rem;
+      font-weight: 600;
       cursor: pointer;
     }
     .filter-btn.active { background: var(--primary); color: var(--btn-text); border-color: var(--primary); }
-    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-    th, td { padding: 0.55rem 0.65rem; border-bottom: 1px solid var(--border); text-align: left; }
-    th { color: var(--primary); font-weight: 800; border-bottom: 2px solid var(--primary); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 0.6rem 0.7rem; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--primary); font-weight: 700; }
 
-    .status-msg { margin-top: 0.65rem; font-size: 0.86rem; font-weight: 700; color: var(--ok); }
-    .status-msg.err { color: var(--err); background: var(--err-bg); padding: 0.5rem 0.75rem; border: 2px solid var(--err); }
+    .status-msg { margin-top: 0.65rem; font-size: 0.86rem; font-weight: 600; color: var(--ok); }
+    .status-msg.err { color: var(--err); background: var(--err-bg); padding: 0.5rem 0.75rem; border-radius: 6px; border: 1px solid #fecaca; }
 
     /* Login Modal */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 18, 0.78); display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 100; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 100; }
     .modal-backdrop.open { display: flex; }
-    .modal-card { width: 100%; max-width: 420px; padding: 1.4rem; }
+    .modal-card { width: 100%; max-width: 420px; padding: 1.5rem; box-shadow: var(--shadow-lg); }
 
-    /* Scroll Reveal 3D */
-    .reveal-3d { opacity: 0; transform: perspective(900px) translateY(18px) rotateX(-4deg); transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
-    .reveal-3d.is-visible { opacity: 1; transform: perspective(900px) translateY(0) rotateX(0deg); }
+    /* Scroll Reveal */
+    .reveal-3d { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal-3d.is-visible { opacity: 1; transform: translateY(0); }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -604,8 +622,8 @@
 <body>
   <header class="navbar">
     <a href="#home" class="brand">
-      <span class="brand-mark mono" aria-hidden="true">LF</span>
-      <span>Lost &amp; Found <span style="color:var(--primary);">Detective</span></span>
+      <span class="brand-mark serif" aria-hidden="true">LF</span>
+      <span class="serif">Lost &amp; Found Detective</span>
     </a>
 
     <nav class="nav-links" aria-label="Primary navigation">
@@ -625,36 +643,34 @@
       </div>
       <span class="pill-status" id="userPill">
         <span class="pill-dot" aria-hidden="true"></span>
-        <span id="userLabel">GUEST</span>
+        <span id="userLabel">Guest</span>
       </span>
       <button type="button" class="btn btn-ghost" id="authBtn">Login</button>
       <button type="button" class="btn btn-primary" id="demoBtn">1-Click Vision Demo</button>
     </div>
   </header>
 
-  <div class="ticker-bar mono" aria-label="System telemetry ticker">
+  <div class="ticker-bar" aria-label="System status ticker">
     <div class="ticker-track">
-      &nbsp;[STATUS: ONLINE] &bull; OPENCV CANNY EDGE + 16x16 HSV HISTOGRAM ACTIVE &bull; GEMINI 3.5 FLASH LITE VERIFIER &bull; BLIND 45x45 BLUR LOCK ENGAGED &bull; PW- PICKUP PROTOCOL READY &nbsp;&nbsp;|&nbsp;&nbsp; [STATUS: ONLINE] &bull; OPENCV CANNY EDGE + 16x16 HSV HISTOGRAM ACTIVE &bull; GEMINI 3.5 FLASH LITE VERIFIER &bull; BLIND 45x45 BLUR LOCK ENGAGED &bull; PW- PICKUP PROTOCOL READY
+      &nbsp;Campus AI Online &bull; OpenCV Canny Edge &amp; 16&times;16 HSV Histogram Matching &bull; Gemini 3.5 Flash Lite Ownership Verification &bull; Blind Blur Protection &bull; Instant PW- Pickup Codes &nbsp;&nbsp;|&nbsp;&nbsp; Campus AI Online &bull; OpenCV Canny Edge &amp; 16&times;16 HSV Histogram Matching &bull; Gemini 3.5 Flash Lite Ownership Verification &bull; Blind Blur Protection &bull; Instant PW- Pickup Codes
     </div>
   </div>
 
-  <!-- Hero Section -->
+  <!-- Classic Executive Hero -->
   <section id="home" class="hero-banner">
     <div class="hero-inner">
       <div>
-        <div class="hero-eyebrow mono">// CAMPUS VISION RECOVERY PORTAL</div>
-        <h1 class="hero-title">
-          Lost &amp; Found Detective <span class="accent">Campus AI Recovery</span>
+        <div class="hero-eyebrow">Campus Vision &amp; Recovery Portal</div>
+        <h1 class="hero-title serif">
+          Lost &amp; Found Detective <span class="accent">Intelligent Campus Recovery</span>
         </h1>
         <p class="hero-sub">
-          Zero-token OpenCV visual fingerprinting (Canny edges, HSV color correlation, Laplacian sharpness)
-          paired with Gemini 3.5 Flash Lite blind ownership verification.
+          Combining zero-token OpenCV visual fingerprinting (Canny edges, HSV color correlation, Laplacian sharpness)
+          with Gemini 3.5 Flash Lite blind ownership verification.
         </p>
         <div class="hero-btns">
-          <a href="#intake-section" class="btn btn-primary">Launch Intake Scan &rarr;</a>
-          <button type="button" class="btn btn-ghost" id="heroDemoBtn" style="color:#ffffff; border-color:#ffffff; background:rgba(255,255,255,0.08);">
-            Run 1-Click Vision Demo
-          </button>
+          <a href="#intake-section" class="btn btn-hero-white">Report Lost or Found &rarr;</a>
+          <button type="button" class="btn btn-hero-outline" id="heroDemoBtn">Run 1-Click Vision Demo</button>
         </div>
         <div class="hud-clock-bar mono">
           <span>SYSTEM: <strong>ONLINE</strong></span>
@@ -667,12 +683,12 @@
         <div class="holo-panel tilt-card">
           <div class="holo-flex">
             <div class="reactor-svg-wrap" aria-hidden="true">
-              <svg viewBox="0 0 124 124">
-                <circle cx="62" cy="62" r="56" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
-                <circle class="spin-cw" cx="62" cy="62" r="48" fill="none" stroke="#7dd3fc" stroke-width="2.5" stroke-dasharray="18 10 6 10" />
-                <circle class="spin-ccw" cx="62" cy="62" r="36" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="12 8" />
-                <circle cx="62" cy="62" r="22" fill="rgba(255,255,255,0.14)" stroke="#7dd3fc" stroke-width="2" />
-                <text x="62" y="66" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#ffffff">AI</text>
+              <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+                <circle class="spin-cw" cx="60" cy="60" r="46" fill="none" stroke="#93c5fd" stroke-width="2" stroke-dasharray="18 10 6 10" />
+                <circle class="spin-ccw" cx="60" cy="60" r="35" fill="none" stroke="#f3d082" stroke-width="1.8" stroke-dasharray="12 8" />
+                <circle cx="60" cy="60" r="22" fill="rgba(255,255,255,0.12)" stroke="#ffffff" stroke-width="1.5" />
+                <text x="60" y="64" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="700" fill="#ffffff">AI</text>
               </svg>
             </div>
             <div class="cube-box" title="Hover to pause 3D pipeline cube">
@@ -686,16 +702,16 @@
               </div>
             </div>
           </div>
-          <div class="mono" style="margin-top:0.85rem; padding-top:0.7rem; border-top:1px solid rgba(255,255,255,0.22); font-size:0.72rem; color:rgba(255,255,255,0.82);">
-            [3D PIPELINE] Move cursor to tilt 3D card &bull; Click 1-Click Vision Demo to test real photo recognition end-to-end.
-          </div>
+          <p style="margin:0.9rem 0 0; padding-top:0.75rem; border-top:1px solid rgba(255,255,255,0.18); font-size:0.76rem; color:rgba(255,255,255,0.84);">
+            Interactive 3D pipeline preview &mdash; click <strong>1-Click Vision Demo</strong> to test real photo matching end-to-end.
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Floating HUD Stats -->
-  <div class="floating-stats hud-frame" aria-label="Live telemetry statistics">
+  <!-- Overlapping Stats Strip -->
+  <div class="floating-stats hud-frame" aria-label="Live recovery statistics">
     <div class="stat-col"><strong id="statLost">0</strong><span>Lost Reports</span></div>
     <div class="stat-col"><strong id="statFound">0</strong><span>Found Reports</span></div>
     <div class="stat-col"><strong id="statMatches">0</strong><span>AI Matches</span></div>
@@ -706,7 +722,7 @@
   <section id="vision" class="section reveal-3d">
     <div class="story-grid">
       <div>
-        <div class="eyebrow mono">// IMAGE RECOGNITION PIPELINE</div>
+        <div class="eyebrow">Image Recognition Architecture</div>
         <h2 class="sec-title">Dual-Layer <em>OpenCV + Gemini</em> Recognition</h2>
         <p class="sec-sub">
           Uploaded photos are normalized to 256&times;256 locally. OpenCV extracts color histograms, Canny edges,
@@ -735,7 +751,7 @@
           <div class="bento-caption">Main Library Atrium</div>
         </div>
         <div class="bento-tile hud-frame bento-highlight tilt-card">
-          <div class="mono" style="font-size:1.35rem; color:var(--primary);">[BLIND LOCK]</div>
+          <div class="mono" style="font-size:1.25rem;">100% Blind Lock</div>
           <strong>Zero-Leak Verification</strong>
           <span>Found photos remain blurred beside their Canny edge map until verification passes.</span>
         </div>
@@ -744,10 +760,10 @@
   </section>
 
   <!-- 3-Column Scoring, Subsystems & Live Trace -->
-  <section id="scoring" class="section reveal-3d" style="padding-top:1rem;">
+  <section id="scoring" class="section reveal-3d" style="padding-top:0.5rem;">
     <div class="dash-3col">
       <div>
-        <h3 class="col-heading mono">MATCH SCORING</h3>
+        <h3 class="col-heading">Match Scoring</h3>
         <div class="score-card hud-frame tilt-card">
           <div class="ring-wrap">
             <svg viewBox="0 0 132 132">
@@ -759,28 +775,28 @@
               <span>CONFIDENCE</span>
             </div>
           </div>
-          <strong style="display:block; font-size:0.92rem;">OpenCV + Gemini Score</strong>
-          <p class="sec-sub" id="scoreMeta" style="margin:0.3rem auto 0; font-size:0.78rem;">
+          <strong style="display:block; font-size:0.94rem;">OpenCV + Gemini Score</strong>
+          <p class="sec-sub" id="scoreMeta" style="margin:0.3rem auto 0; font-size:0.8rem;">
             Ready for Lost &amp; Found visual comparison.
           </p>
         </div>
       </div>
 
       <div>
-        <h3 class="col-heading mono">VISION SUBSYSTEMS</h3>
+        <h3 class="col-heading">Vision Subsystems</h3>
         <div class="award-stack">
-          <div class="award-item hud-frame"><span class="award-dot mono">01</span><span>OpenCV 16&times;16 HSV Color Correlation</span></div>
-          <div class="award-item hud-frame"><span class="award-dot mono">02</span><span>Canny Edge Detection (70 / 160)</span></div>
-          <div class="award-item hud-frame"><span class="award-dot mono">03</span><span>Gemini 3.5 Flash Lite Clue Extraction</span></div>
-          <div class="award-item hud-frame"><span class="award-dot mono">04</span><span>45&times;45 Gaussian Blur Blind Lock</span></div>
+          <div class="award-item hud-frame"><span class="award-dot">01</span><span>OpenCV 16&times;16 HSV Color Correlation</span></div>
+          <div class="award-item hud-frame"><span class="award-dot">02</span><span>Canny Edge Detection (70 / 160)</span></div>
+          <div class="award-item hud-frame"><span class="award-dot">03</span><span>Gemini 3.5 Flash Lite Clue Extraction</span></div>
+          <div class="award-item hud-frame"><span class="award-dot">04</span><span>45&times;45 Gaussian Blur Blind Lock</span></div>
         </div>
       </div>
 
       <div>
-        <h3 class="col-heading mono">AGENT TRACE STREAM</h3>
+        <h3 class="col-heading">Live Agent Trace</h3>
         <div class="notices-card hud-frame" id="liveNotices">
           <div class="notice-row">
-            <div class="notice-badge mono">IDLE</div>
+            <div class="notice-badge">READY</div>
             <div class="notice-text">Awaiting report intake or 1-Click Vision Demo...</div>
           </div>
         </div>
@@ -792,8 +808,8 @@
   <section id="intake-section" class="section reveal-3d">
     <div class="dual-cards">
       <div class="intake-card hud-frame">
-        <h2 style="margin:0 0 0.25rem; font-size:1.3rem;">Intake &amp; Vision Scanner</h2>
-        <p style="margin:0 0 0.85rem; font-size:0.82rem; color:var(--muted);">
+        <h2 class="serif" style="margin:0 0 0.25rem; font-size:1.35rem;">Report Lost or Found Item</h2>
+        <p style="margin:0 0 0.85rem; font-size:0.84rem; color:var(--muted);">
           Upload an item photo or capture live via camera to extract Canny edges, sharpness, and AI clues.
         </p>
 
@@ -826,7 +842,7 @@
           <button type="button" class="btn btn-ghost" id="openCamBtn" style="width:100%; margin-top:0.5rem;">Open Live Camera</button>
           <div class="cam-box" id="camBox">
             <video id="camVideo" autoplay playsinline muted></video>
-            <button type="button" id="snapBtn" class="btn btn-primary" style="width:100%;">Capture Snapshot</button>
+            <button type="button" id="snapBtn" class="btn btn-primary" style="width:100%; border-radius:0;">Capture Snapshot</button>
           </div>
 
           <div class="scan-wrap" id="scanWrap" style="margin-top:0.6rem;">
@@ -839,25 +855,25 @@
       </div>
 
       <div class="telemetry-card hud-frame">
-        <h2 style="margin:0 0 0.25rem; font-size:1.3rem;">OpenCV Telemetry Readout</h2>
-        <p id="cvTelemetryNote" style="margin:0 0 0.9rem; font-size:0.82rem; color:var(--muted);">
+        <h2 class="serif" style="margin:0 0 0.25rem; font-size:1.35rem;">OpenCV Visual Telemetry</h2>
+        <p id="cvTelemetryNote" style="margin:0 0 0.9rem; font-size:0.84rem; color:var(--muted);">
           Submit a photo to view its OpenCV Canny Edge Silhouette and Laplacian Sharpness score.
         </p>
 
         <div id="cvBadges" style="display:none; margin-bottom:0.75rem;">
-          <span class="badge mono" id="cvSharpnessBadge">SHARPNESS: 0</span>
+          <span class="badge mono" id="cvSharpnessBadge">Sharpness: 0</span>
         </div>
 
         <figure id="edgePreviewFigure" style="display:none; margin:0 0 1rem;">
           <img id="edgePreviewImg" class="preview-thumb" alt="OpenCV Canny edge map" />
-          <figcaption class="mono" style="font-size:0.74rem; margin-top:0.35rem; color:var(--muted);">
-            CANNY EDGE SILHOUETTE (ZERO-PII)
+          <figcaption style="font-size:0.76rem; margin-top:0.35rem; color:var(--muted);">
+            OpenCV Canny Edge Silhouette (Zero-PII)
           </figcaption>
         </figure>
 
-        <div style="border-top:2px solid var(--border); padding-top:0.9rem; margin-top:0.9rem;">
-          <div class="eyebrow mono">// CAMPUS SESSION</div>
-          <p id="sideUserNote" style="margin:0 0 0.75rem; font-size:0.8rem; color:var(--muted);">
+        <div style="border-top:1px solid var(--border); padding-top:1rem; margin-top:1rem;">
+          <div class="eyebrow" style="margin-bottom:0.25rem;">Campus Session</div>
+          <p id="sideUserNote" style="margin:0 0 0.75rem; font-size:0.82rem; color:var(--muted);">
             Active Session: Guest. Sign in to attach your Campus ID.
           </p>
           <button type="button" class="btn btn-ghost" id="sideLoginBtn" style="width:100%;">Open Campus Login</button>
@@ -868,12 +884,12 @@
 
   <!-- Scrolling Real Campus Photo Marquee -->
   <section id="hotspots" class="section reveal-3d" style="padding-top:0.5rem;">
-    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0.5rem; margin-bottom:0.9rem;">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0.5rem; margin-bottom:1rem;">
       <div>
-        <div class="eyebrow mono">// CAMPUS SECTORS</div>
+        <div class="eyebrow">Campus Sectors</div>
         <h2 class="sec-title" style="margin-bottom:0;">Campus Drop-Off &amp; Recovery Zones</h2>
       </div>
-      <span style="font-size:0.8rem; color:var(--muted);">Hover to pause &bull; Click any photo to pre-fill Intake location</span>
+      <span style="font-size:0.82rem; color:var(--muted);">Hover to pause &bull; Click any photo to pre-fill location</span>
     </div>
     <div class="marquee-viewport">
       <div class="marquee-track" id="campusMarquee"></div>
@@ -882,16 +898,16 @@
 
   <!-- Active Matches & Blind Ownership Verification -->
   <section id="matches-section" class="section reveal-3d" style="padding-top:0.5rem;">
-    <div class="eyebrow mono">// BLIND OWNERSHIP PROTOCOL</div>
+    <div class="eyebrow">Blind Ownership Verification</div>
     <h2 class="sec-title">Active Matches &amp; Verification</h2>
     <div id="matchesList" aria-live="polite">
-      <p style="color:var(--muted); font-size:0.9rem;">No matches yet. Submit Lost &amp; Found reports or click <strong>1-Click Vision Demo</strong>.</p>
+      <p style="color:var(--muted); font-size:0.92rem;">No matches yet. Submit Lost &amp; Found reports or click <strong>1-Click Vision Demo</strong>.</p>
     </div>
   </section>
 
   <!-- Public Item Registry -->
   <section id="registry-section" class="section reveal-3d" style="padding-top:0.5rem;">
-    <div class="eyebrow mono">// LIVE DATABASE</div>
+    <div class="eyebrow">Live Database</div>
     <h2 class="sec-title">Public Item Registry</h2>
 
     <div class="registry-card hud-frame">
@@ -919,9 +935,9 @@
   <!-- Campus Login Modal -->
   <div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
     <div class="modal-card hud-frame">
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid var(--border); padding-bottom:0.5rem; margin-bottom:0.75rem;">
-        <h3 id="loginTitle" style="margin:0; font-size:1.15rem; color:var(--primary);">Campus Login</h3>
-        <button type="button" class="btn btn-ghost" id="closeModalBtn" style="padding:0.2rem 0.55rem;" aria-label="Close">&times;</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:0.5rem; margin-bottom:0.75rem;">
+        <h3 id="loginTitle" class="serif" style="margin:0; font-size:1.2rem; color:var(--primary);">Campus Login</h3>
+        <button type="button" class="btn btn-ghost" id="closeModalBtn" style="padding:0.2rem 0.6rem;" aria-label="Close">&times;</button>
       </div>
       <form id="loginForm">
         <label for="loginName">Full Name</label>
@@ -972,12 +988,12 @@
       const logoutBtn = document.getElementById("logoutBtn");
       const sideNote = document.getElementById("sideUserNote");
       if (user && user.name) {
-        label.textContent = user.name.toUpperCase();
+        label.textContent = user.name;
         authBtn.textContent = "Account";
         logoutBtn.style.display = "inline-flex";
         sideNote.textContent = `Signed in: ${user.name} (${user.id})`;
       } else {
-        label.textContent = "GUEST";
+        label.textContent = "Guest";
         authBtn.textContent = "Login";
         logoutBtn.style.display = "none";
         sideNote.textContent = "Active Session: Guest. Sign in to attach your Campus ID.";
@@ -1048,13 +1064,13 @@
     }
     buildCampusMarquee();
 
-    /* ---- 3D Tilt & Scroll Reveal ---- */
+    /* ---- Subtle 3D Tilt & Scroll Reveal ---- */
     document.querySelectorAll(".tilt-card").forEach((card) => {
       card.addEventListener("mousemove", (e) => {
         const r = card.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - 0.5;
         const y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = `perspective(900px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateY(-4px)`;
+        card.style.transform = `perspective(950px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateY(-3px)`;
       });
       card.addEventListener("mouseleave", () => { card.style.transform = ""; });
     });
@@ -1099,7 +1115,6 @@
       try { return JSON.parse(raw); } catch { return { detail: raw || `HTTP ${res.status}` }; }
     }
 
-    /* ---- Load Real Demo Photo & Cropped Second Angle ---- */
     async function loadDemoPhotoBlobs() {
       const resp = await fetch("/static/images/demo_bottle.jpg");
       const lostBlob = await resp.blob();
@@ -1229,14 +1244,14 @@
       const logs = (data.agent_logs || []).slice(-5).reverse();
       if (!logs.length) {
         const row = el("div", undefined, "notice-row");
-        row.appendChild(el("div", "IDLE", "notice-badge mono"));
+        row.appendChild(el("div", "READY", "notice-badge"));
         row.appendChild(el("div", "Awaiting report intake or 1-Click Vision Demo...", "notice-text"));
         notices.appendChild(row);
       } else {
         logs.forEach((entry) => {
           const row = el("div", undefined, "notice-row");
           const tag = entry.includes("Recovery") ? "PICKUP" : entry.includes("Verification") ? "VERIFY" : entry.includes("Matching") ? "MATCH" : "INTAKE";
-          row.appendChild(el("div", tag, "notice-badge mono"));
+          row.appendChild(el("div", tag, "notice-badge"));
           row.appendChild(el("div", entry, "notice-text"));
           notices.appendChild(row);
         });
@@ -1249,11 +1264,11 @@
       } else {
         data.matches.forEach((m) => {
           const card = el("article", undefined, "match-card hud-frame");
-          const badges = el("div", undefined, "badge-row mono");
-          badges.appendChild(el("span", `${m.score}% AI MATCH`, m.status === "recovered" ? "badge ok" : "badge"));
-          if (m.cv_sim > 0) badges.appendChild(el("span", `HSV SIM ${m.cv_sim}%`, "badge"));
-          if (m.sharpness > 0) badges.appendChild(el("span", `SHARPNESS ${m.sharpness}`, "badge"));
-          badges.appendChild(el("span", m.status === "recovered" ? "VERIFIED" : "BLUR LOCKED", m.status === "recovered" ? "badge ok" : "badge warn"));
+          const badges = el("div", undefined, "badge-row");
+          badges.appendChild(el("span", `${m.score}% AI Match`, m.status === "recovered" ? "badge ok" : "badge"));
+          if (m.cv_sim > 0) badges.appendChild(el("span", `HSV ${m.cv_sim}%`, "badge"));
+          if (m.sharpness > 0) badges.appendChild(el("span", `Sharpness ${m.sharpness}`, "badge"));
+          badges.appendChild(el("span", m.status === "recovered" ? "Verified" : "Photo Locked", m.status === "recovered" ? "badge ok" : "badge warn"));
           card.appendChild(badges);
           card.appendChild(el("p", m.reason));
 
@@ -1266,7 +1281,7 @@
               img1.className = "preview-thumb";
               img1.alt = m.status === "recovered" ? "Unlocked clear found item photo" : "Blurred preview locked until verification";
               fig1.appendChild(img1);
-              fig1.appendChild(el("figcaption", m.status === "recovered" ? "UNLOCKED CLEAR PHOTO" : "BLURRED 45x45 (LOCKED)", "mono"));
+              fig1.appendChild(el("figcaption", m.status === "recovered" ? "Unlocked Clear Photo" : "Blurred Preview (Locked)"));
               pair.appendChild(fig1);
             }
             if (m.edge_img) {
@@ -1276,14 +1291,14 @@
               img2.className = "preview-thumb";
               img2.alt = "OpenCV Canny edge map";
               fig2.appendChild(img2);
-              fig2.appendChild(el("figcaption", "OPENCV CANNY EDGE MAP", "mono"));
+              fig2.appendChild(el("figcaption", "OpenCV Canny Edge Silhouette"));
               pair.appendChild(fig2);
             }
             card.appendChild(pair);
           }
 
           if (m.status === "recovered" && m.recovery) {
-            card.appendChild(el("div", `PICKUP CODE: ${m.recovery.pickup_code} | ${m.recovery.pickup_spot} — ${m.recovery.message}`, "pickup-pass mono"));
+            card.appendChild(el("div", `Pickup Code: ${m.recovery.pickup_code} | ${m.recovery.pickup_spot} — ${m.recovery.message}`, "pickup-pass"));
           } else {
             const form = el("form");
             const inputs = [];
@@ -1299,7 +1314,7 @@
             });
             const btn = el("button", "Verify Ownership & Unlock Photo", "btn btn-primary");
             btn.type = "submit";
-            btn.style.marginTop = "0.8rem";
+            btn.style.marginTop = "0.85rem";
             form.appendChild(btn);
 
             const feedback = el("p", "", "status-msg");
@@ -1346,7 +1361,7 @@
         return;
       }
 
-      status.textContent = `Report ${data.item.id} logged! Clues: ${(data.item.public_clues || []).join(", ")}`;
+      status.textContent = `Report ${data.item.id} saved! Clues: ${(data.item.public_clues || []).join(", ")}`;
       const cvBadges = document.getElementById("cvBadges");
       const cvSharp = document.getElementById("cvSharpnessBadge");
       const edgeFig = document.getElementById("edgePreviewFigure");
@@ -1355,7 +1370,7 @@
 
       if (data.item.edge_img) {
         cvBadges.style.display = "block";
-        cvSharp.textContent = `SHARPNESS: ${data.item.sharpness ?? 0}`;
+        cvSharp.textContent = `Sharpness: ${data.item.sharpness ?? 0}`;
         edgeImg.src = data.item.edge_img;
         edgeFig.style.display = "block";
         cvNote.textContent = `OpenCV telemetry extracted for report ${data.item.id}.`;
@@ -1402,7 +1417,7 @@
 
         if (d2.item && d2.item.edge_img) {
           document.getElementById("cvBadges").style.display = "block";
-          document.getElementById("cvSharpnessBadge").textContent = `SHARPNESS: ${d2.item.sharpness ?? 0}`;
+          document.getElementById("cvSharpnessBadge").textContent = `Sharpness: ${d2.item.sharpness ?? 0}`;
           document.getElementById("edgePreviewImg").src = d2.item.edge_img;
           document.getElementById("edgePreviewFigure").style.display = "block";
           document.getElementById("cvTelemetryNote").textContent = `Demo Vision Scan complete for ${d2.item.id}.`;
